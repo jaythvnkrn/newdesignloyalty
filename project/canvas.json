@@ -1,0 +1,88 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "radius": 55,
+      "title": "1 · Home Privilege — กด Play เพื่อลองใช้งาน",
+      "w": 402,
+      "x": 0,
+      "y": 0
+    },
+    "Scrolled.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "radius": 55,
+      "title": "2 · เลื่อนลง: Sticky header ย่อ",
+      "w": 402,
+      "x": 482,
+      "y": 0
+    },
+    "Switcher.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "radius": 55,
+      "title": "3 · สลับเบอร์ (bottom sheet)",
+      "w": 402,
+      "x": 964,
+      "y": 0
+    },
+    "TierBenefits.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "radius": 55,
+      "title": "4 · ระดับสมาชิก & สิทธิประโยชน์",
+      "w": 402,
+      "x": 1446,
+      "y": 0
+    },
+    "RewardDetail.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "radius": 55,
+      "title": "5 · รายละเอียดสิทธิพิเศษ — แลกเลย (หน้าร้าน)",
+      "w": 402,
+      "x": 1928,
+      "y": 0
+    },
+    "RewardDetailCart.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "radius": 55,
+      "title": "6 · รายละเอียดสิทธิพิเศษ — ตะกร้า + แลกเลย (ออนไลน์)",
+      "w": 402,
+      "x": 2410,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-19T13:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "pageTitle": {
+      "kind": "title1",
+      "maxW": 2812,
+      "text": "myAIS Privilege — Home (iPhone 18 Pro)",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Scrolled.dc.html",
+    "Switcher.dc.html",
+    "TierBenefits.dc.html",
+    "RewardDetail.dc.html",
+    "RewardDetailCart.dc.html"
+  ],
+  "pages": [],
+  "title": "myAIS Privilege — Home (iPhone 18 Pro)"
+}

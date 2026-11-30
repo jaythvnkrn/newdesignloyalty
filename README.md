@@ -1,0 +1,42 @@
+# myAIS Privilege — New Loyalty (Prototype)
+
+ต้นแบบ UI หน้า **Home Privilege** และหน้าที่เกี่ยวข้องของแอป myAIS (iOS, iPhone 18 Pro · 402×874)
+แนวคิด "Beyond Telco · Beyond Loyalty"
+
+**Live prototype (Claude Design canvas):** https://claude.ai/artifact/DnjNQqcXL5NAQqwpyyMz5R
+กด Play ที่หน้า Home เพื่อลองใช้ flow ทั้งหมด
+
+## หน้าจอ
+
+| # | ไฟล์ | หน้าจอ |
+|---|------|--------|
+| 1 | `project/Main.dc.html` | Home Privilege: การ์ดลูกค้า, เมนูหลัก, Flash Deal, สำหรับคุณ, แบรนด์, แผนที่, สิทธิพิเศษที่น่าสนใจ (filter + sub-category), navbar พร้อมตะกร้า |
+| 2 | `project/Scrolled.dc.html` | Home ตอนเลื่อนลง: sticky header ย่อ + navbar ย่อเหลือไอคอน |
+| 3 | `project/Switcher.dc.html` | Bottom sheet สลับเบอร์ (5 เบอร์) |
+| 4 | `project/TierBenefits.dc.html` | ระดับสมาชิก & สิทธิประโยชน์: บัตรสมาชิก + QR, progress สู่ Platinum+, บริการ Serenade, เปรียบเทียบสิทธิ์แต่ละระดับ |
+| 5 | `project/RewardDetail.dc.html` | รายละเอียดสิทธิพิเศษ (หน้าร้าน) — ปุ่ม แลกเลย / ซื้อเลย, คูปอง QR · Barcode · Code |
+| 6 | `project/RewardDetailCart.dc.html` | รายละเอียดสิทธิพิเศษ (ออนไลน์) — ปุ่ม เพิ่มลงตะกร้า + แลกเลย |
+
+`project/canvas.json` คือตำแหน่งและชื่อของแต่ละ artboard บน canvas
+
+## หมายเหตุ
+
+- ไฟล์ `.dc.html` เป็นซอร์สของ Claude Design canvas — ต้องเปิดผ่าน canvas (ลิงก์ด้านบน) จึงจะรันได้ ไม่ใช่หน้าเว็บที่เปิดตรงจากไฟล์
+- รูปในไฟล์อ้างอิงเป็น `/_blob/<id>` ที่โฮสต์บน canvas ส่วนสำเนารูปอยู่ในโฟลเดอร์ `assets/`:
+
+| `/_blob/` id | ไฟล์ใน `assets/` |
+|---|---|
+| `6da7ba0f731b8105e760abe2ec07bafe` | `starbucks-frappe.jpg` |
+| `009597054e5ab0d90b1aa9f750c5bac8` | `kfc-chicken.jpg` |
+| `2af67b351f1293509854fd8420defe4d` | `hungryhub-logo.jpg` |
+| `0ac19b44b43f50e61086988a2e826683` | `pizza.jpg` |
+| `28277a3ba8ffba9413c9e35521b1d548` | `ais-5g.jpg` |
+| `b5894c5de83d263c0b4ec4fab41f8708` | `airpods-max.jpg` |
+| `85c3c3c181c2ea54ce78614627f79c62` | `major-logo.jpg` |
+| `2a33d7a44f5806c00744ea51efdee690` | `sf-logo.jpg` |
+| `4dcf888501727879c9e7a034c6f68e1f` | `ais-avatar.png` |
+| `fa01bc51353aaaa2ecc6a1c4fd2576b1` | `myais-icon.png` |
+
+- ราคา คะแนน เงื่อนไข สาขา โค้ดคูปอง และจำนวนสิทธิ์ทั้งหมดเป็นข้อมูลตัวอย่าง
+- QR code และ Barcode เป็นลายจำลอง สแกนไม่ได้
+- ฟอนต์ DB Helvethaica X แสดงเมื่อเครื่องที่เปิดมีฟอนต์ติดตั้งอยู่ (fallback: Noto Sans Thai)

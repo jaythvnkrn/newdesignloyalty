@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>myAIS Privilege — ระดับสมาชิก &amp; สิทธิประโยชน์</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Helvethaica X';font-weight:300;src:local('DB Helvethaica X Li'),local('DBHelvethaicaX-Li'),local('DB Helvethaica X Li v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:400;src:local('DB Helvethaica X'),local('DBHelvethaicaX'),local('DBHelvethaicaX-Reg'),local('DB Helvethaica X v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:500;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:600;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:700;src:local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd'),local('DB Helvethaica X Bd v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
+
+  <!-- ============ SCROLL AREA ============ -->
+  <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+    <div style="position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 28px; padding: 116px 0 48px;">
+      <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 520px; z-index: -1; pointer-events: none; background: radial-gradient(130% 70% at 0% 0%, rgba(200,240,105,0.6) 0%, transparent 62%), radial-gradient(90% 60% at 100% 8%, rgba(178,222,255,0.5) 0%, transparent 60%); -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 45%, transparent 100%);"></div>
+
+      <!-- ---------- 1. MEMBERSHIP CARD: name, expiry, QR ---------- -->
+      <section aria-label="บัตรสมาชิก Serenade" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; height: 184px; box-sizing: border-box; padding: 16px 16px 14px; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: #1F2226; background: {{plat.card}}; border: 1px solid rgba(0,0,0,0.08); text-shadow: 0 1px 0 rgba(255,255,255,0.5); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(0,0,0,0.12), 0 18px 30px -20px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.08);">
+          <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; background: {{plat.pattern}}; -webkit-mask-image: {{plat.patternMask}}; mask-image: {{plat.patternMask}}; pointer-events: none;"></span>
+          <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px;">
+              <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #2E3237;">AIS SERENADE</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.1;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>PLATINUM
+              </span>
+            </div>
+            <button onClick="{{openQr}}" aria-label="แสดง QR code รับสิทธิ์" style="flex: none; width: 78px; height: 78px; box-sizing: border-box; padding: 7px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06); background: #FFFFFF; box-shadow: 0 4px 12px -6px rgba(0,0,0,0.25); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+              <svg width="62" height="62" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg>
+            </button>
+          </div>
+          <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+              <span style="font-size: 18px; font-weight: 600; white-space: nowrap;">คุณธนกร แสนศรี</span>
+              <span style="font-size: 13px; color: #2E3237; white-space: nowrap;">092-xxx-9991 · สมาชิกตั้งแต่ 2561</span>
+            </div>
+            <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
+              <span style="font-size: 12px; font-weight: 500; color: #2E3237;">ใช้ได้ถึง</span>
+              <span style="font-size: 15px; font-weight: 700; white-space: nowrap;">31 มี.ค. 2570</span>
+            </div>
+          </div>
+        </div>
+        
+      </section>
+
+      <!-- ---------- 2. PROGRESS TO NEXT TIER + UPGRADE (compact) ---------- -->
+      <section aria-labelledby="h-progress" style="padding: 0 20px;">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <h2 id="h-progress" style="margin: 0; font-size: 15px; font-weight: 600;">
+              <sc-if value="{{notReached}}" hint-placeholder-val="{{true}}">สู่ Platinum+ <span style="font-weight: 500; color: #4A5058;">· อีก {{needFmt}} คะแนน</span></sc-if>
+              <sc-if value="{{reached}}" hint-placeholder-val="{{false}}"><span style="color: #2F7D14;">ถึงเกณฑ์ Platinum+ แล้ว</span></sc-if>
+            </h2>
+            <span style="flex: none; font-size: 13px; font-weight: 600;">{{pct}}%</span>
+          </div>
+          <div role="progressbar" aria-label="ความคืบหน้าสู่ Platinum+" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="position: relative; height: 6px; border-radius: 999px; overflow: hidden; background: #E9EBE6;">
+            <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{barW}}%; border-radius: 999px; background: linear-gradient(90deg, #8FBF2A, #3E4A2A); transition: {{barTransition}};"></span>
+          </div>
+          <span style="font-size: 12px; color: #6A6A6A;"><b style="font-weight: 600; color: #222222;">{{totalFmt}}</b> / 20,480 คะแนน</span>
+          <div style="display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #EEF1EE;">
+            <p style="flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.45; color: #4A5058;"><span style="display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-weight: 700;">พิเศษ</span>อัปเกรดแพ็กเกจ รับสิทธิ์ทันที</p>
+            <button style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"></path><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"></path></svg>
+              Upgrade to Platinum+
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 2b. SERENADE SERVICES: function cards ---------- -->
+      <section aria-labelledby="h-services" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px;">
+        <h2 id="h-services" style="margin: 0 0 2px; font-size: 20px; font-weight: 600;">บริการสุดพิเศษ Serenade</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+          <!-- Call Center -->
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+              <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg></span>
+              <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: #EAF5E3; color: #2F7D14; font-size: 12px; font-weight: 600; white-space: nowrap;"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #2F7D14;"></span>24 ชม.</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 15px; font-weight: 600;">Serenade Call Center</span>
+              <span style="font-size: 12px; line-height: 1.4; color: #6A6A6A;">ทีมดูแลเฉพาะคุณ ไม่ต้องรอสาย</span>
+            </div>
+            <div style="margin-top: auto; display: flex; gap: 6px;">
+              <button style="flex: 1; height: 36px; border-radius: 10px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>โทร</button>
+              <button aria-label="แชทกับ Serenade" style="flex: none; width: 36px; height: 36px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5DCD7; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-4.9A8 8 0 1 1 21 12z"></path></svg></button>
+            </div>
+          </div>
+          <!-- Parking -->
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+              <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; font-family: -apple-system, system-ui, sans-serif;">P</span>
+              <span style="padding: 3px 8px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">เหลือ {{parkLeft}}/6</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 15px; font-weight: 600;">จอดรถฟรี 3 ชม.</span>
+              <span style="font-size: 12px; line-height: 1.4; color: #6A6A6A;">ห้างพาร์ตเนอร์ 15 แห่ง · ต่อเดือน</span>
+            </div>
+            <button onClick="{{openParking}}" style="margin-top: auto; height: 36px; border-radius: 10px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3z"></path><path d="M21 14v7h-7"></path></svg>แสดง QR จอดรถ</button>
+          </div>
+        </div>
+
+        <!-- Serenade Club booking -->
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"></path><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"></path><path d="M5 19v2"></path><path d="M19 19v2"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+              <span style="font-size: 15px; font-weight: 600;">จองบริการ Serenade Club</span>
+              <span style="font-size: 12px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">AIS Shop สยามพารากอน · 1.2 กม.</span>
+            </span>
+            <button style="flex: none; border: none; padding: 6px 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #222222; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">เปลี่ยนสาขา</button>
+          </div>
+          <sc-if value="{{notBooked}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <span style="font-size: 12px; font-weight: 600; color: #4A5058;">วันนี้ · เลือกเวลา</span>
+              <div role="group" aria-label="เลือกเวลา" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
+                <sc-for list="{{slots}}" as="sl" hint-placeholder-count="4">
+                  <button onClick="{{sl.pick}}" disabled="{{sl.disabled}}" aria-pressed="{{sl.pressed}}" aria-label="{{sl.aria}}" style="height: 38px; border-radius: 10px; border: 1px solid {{sl.border}}; background: {{sl.bg}}; color: {{sl.fg}}; font: inherit; font-size: 13px; font-weight: 600; text-decoration: {{sl.deco}}; cursor: {{sl.cursor}};">{{sl.t}}</button>
+                </sc-for>
+              </div>
+              <button onClick="{{book}}" style="height: 40px; border-radius: 10px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;">จองเวลา {{slot}} น.</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{booked}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #EAF5E3;">
+              <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 50%; background: #2F7D14; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+                <span style="font-size: 14px; font-weight: 600; color: #1E5A0C;">จองแล้ว วันนี้ {{slot}} น.</span>
+                <span style="font-size: 12px; color: #2F5A20;">เลขที่ SC-2481 · แสดงบัตรสมาชิกที่เคาน์เตอร์</span>
+              </span>
+              <button onClick="{{cancelBook}}" style="flex: none; border: none; padding: 6px 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #1E5A0C; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">ยกเลิก</button>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Event registration -->
+        <div style="display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4; overflow: hidden;">
+          <div style="position: relative; height: 104px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #1F2226; background: radial-gradient(80% 140% at 0% 0%, rgba(200,240,105,0.75) 0%, transparent 60%), radial-gradient(70% 120% at 100% 100%, rgba(178,222,255,0.8) 0%, transparent 60%), linear-gradient(120deg, #E9ECEF, #F7F8F9);">
+            <span aria-hidden="true" style="position: absolute; inset: 0; background: repeating-radial-gradient(circle at 100% 0%, rgba(255,255,255,0) 0 6px, rgba(255,255,255,0.6) 6px 7px, rgba(255,255,255,0) 7px 9px); -webkit-mask-image: radial-gradient(70% 120% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(70% 120% at 100% 0%, #000 0%, transparent 70%);"></span>
+            <span style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.85); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>SERENADE EXCLUSIVE</span>
+            <span style="position: relative; font-size: 18px; font-weight: 700; line-height: 1.2;">Serenade Private Concert Night</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: #4A5058;">
+              <span>13 ธ.ค. 2569 · 19:00 น.</span>
+              <span>สยามพารากอน ฮอลล์</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="flex: 1; font-size: 12px; color: #6A6A6A;">เหลือ <b style="font-weight: 700; color: #C2410C;">{{seatsLeft}}</b> ที่นั่ง · ฟรีสำหรับ Platinum ขึ้นไป</span>
+              <sc-if value="{{notRegistered}}" hint-placeholder-val="{{true}}">
+                <button onClick="{{register}}" style="flex: none; height: 36px; padding: 0 16px; border-radius: 999px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;">ลงทะเบียน</button>
+              </sc-if>
+              <sc-if value="{{registered}}" hint-placeholder-val="{{false}}">
+                <button onClick="{{unregister}}" aria-label="ลงทะเบียนแล้ว แตะเพื่อยกเลิก" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F7D14; background: #EAF5E3; color: #1E5A0C; font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>ลงทะเบียนแล้ว</button>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 3. PLATINUM BENEFITS ---------- -->
+      <section aria-labelledby="h-benefits" style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+          <h2 id="h-benefits" style="margin: 0; font-size: 20px; font-weight: 600;">สิทธิพิเศษ Platinum ของคุณ</h2>
+          <span style="flex: none; font-size: 12px; color: #6A6A6A;">รีเซ็ต 1 ม.ค. ทุกปี</span>
+        </div>
+        <ul style="margin: 0; padding: 0 16px; list-style: none; border-radius: 20px; background: #FFFFFF; border: 1px solid #E3E8E4;">
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1EE;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><path d="M6 2v2"></path><path d="M10 2v2"></path><path d="M14 2v2"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">เครื่องดื่ม + ขนม ที่เลานจ์สนามบิน</span><span style="font-size: 13px; color: #6A6A6A;">สุวรรณภูมิ · ดอนเมือง · 4 ครั้ง/ปี</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">เหลือ 3/4</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1EE;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2v-4l-2.5-5h-13L3 13v4h2"></path><circle cx="7.5" cy="17" r="2"></circle><circle cx="16.5" cy="17" r="2"></circle><path d="M9.5 17h5"></path><path d="M3 13h18"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">รถรับส่งสนามบิน</span><span style="font-size: 13px; color: #6A6A6A;">กรุงเทพฯ และปริมณฑล · 1 ครั้ง/ปี</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">เหลือ 1/1</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1EE;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">ส่วนลด Gadget 10%</span><span style="font-size: 13px; color: #6A6A6A;">AIS Shop และ AIS Online Store</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">ไม่จำกัด</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1EE;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">ตั๋วหนัง 1 แถม 1</span><span style="font-size: 13px; color: #6A6A6A;">Major Cineplex · SF Cinema · 12 ครั้ง/ปี</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">เหลือ 8/12</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1EE;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"></path><path d="M4 9v11h16V9"></path><path d="M9 20v-6h6v6"></path><path d="M3 9h18"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">Serenade Lounge ที่ AIS Shop</span><span style="font-size: 13px; color: #6A6A6A;">ช่องทางพิเศษ ไม่ต้องรอคิว</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">ไม่จำกัด</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1EE;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">สายด่วน Serenade 24 ชม.</span><span style="font-size: 13px; color: #6A6A6A;">ทีมดูแลเฉพาะ ไม่ต้องรอสาย</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">ไม่จำกัด</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #EEF1EE;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">ของขวัญวันเกิด + คะแนน x2</span><span style="font-size: 13px; color: #6A6A6A;">ตลอดเดือนเกิดของคุณ</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">ปีละครั้ง</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 14px 0;">
+            <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">ซื้อบัตรคอนเสิร์ตก่อนใคร</span><span style="font-size: 13px; color: #6A6A6A;">Serenade Exclusive Events</span></span>
+            <span style="flex: none; padding: 4px 9px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">ไม่จำกัด</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ---------- 4. COMPARE TIERS ---------- -->
+      <section aria-labelledby="h-compare" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="padding: 0 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+          <h2 id="h-compare" style="margin: 0; font-size: 20px; font-weight: 600;">เปรียบเทียบสิทธิ์แต่ละระดับ</h2>
+          <span style="flex: none; font-size: 12px; color: #6A6A6A;">← ปัดเพื่อดูระดับอื่น →</span>
+        </div>
+        <div data-cmp-scroll="1" style="margin: 0 20px; border-radius: 20px; border: 1px solid #E3E8E4; background: #FFFFFF; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: 128px;">
+          <div role="table" aria-label="เปรียบเทียบสิทธิ์ตามระดับสมาชิก" style="width: max-content; min-width: 100%;">
+            <div role="row" style="display: flex; border-bottom: 1px solid #E3E8E4;">
+              <span role="columnheader" style="position: sticky; left: 0; z-index: 1; width: 128px; flex: none; box-sizing: border-box; padding: 12px 10px 12px 14px; background: #FFFFFF; font-size: 12px; font-weight: 600; color: #6A6A6A; display: flex; align-items: flex-end; box-shadow: 1px 0 0 #EEF1EE;">สิทธิ์ / ปี</span>
+              <sc-for list="{{cmpCols}}" as="h" hint-placeholder-count="5">
+                <span role="columnheader" style="scroll-snap-align: start; width: 84px; flex: none; box-sizing: border-box; padding: 10px 4px; background: {{h.bg}}; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;">
+                  <span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: {{h.card}}; color: {{h.ink}}; border: 1px solid rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg></span>
+                  <span style="font-size: 12px; font-weight: 700; white-space: nowrap;">{{h.name}}</span>
+                  <sc-if value="{{h.mine}}" hint-placeholder-val="{{false}}">
+                    <span style="padding: 1px 6px; border-radius: 999px; background: #C8F069; color: #151515; font-size: 12px; font-weight: 600; white-space: nowrap;">ระดับของคุณ</span>
+                  </sc-if>
+                  <sc-if value="{{h.isNext}}" hint-placeholder-val="{{false}}">
+                    <span style="padding: 1px 6px; border-radius: 999px; background: #F3F6F4; color: #4A5058; font-size: 12px; font-weight: 600; white-space: nowrap;">ถัดไป</span>
+                  </sc-if>
+                </span>
+              </sc-for>
+            </div>
+            <sc-for list="{{cmpRows}}" as="r" hint-placeholder-count="9">
+              <div role="row" style="display: flex; border-bottom: {{r.border}};">
+                <span role="rowheader" style="position: sticky; left: 0; z-index: 1; width: 128px; flex: none; box-sizing: border-box; padding: 12px 10px 12px 14px; background: #FFFFFF; font-size: 13px; font-weight: 500; line-height: 1.35; display: flex; align-items: center; box-shadow: 1px 0 0 #EEF1EE;">{{r.label}}</span>
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5">
+                  <span role="cell" aria-label="{{c.aria}}" style="width: 84px; flex: none; box-sizing: border-box; padding: 12px 4px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; text-align: center;">
+                    <sc-if value="{{c.isCheck}}" hint-placeholder-val="{{false}}">
+                      <span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #2F7D14; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+                    </sc-if>
+                    <sc-if value="{{c.isNone}}" hint-placeholder-val="{{false}}">
+                      <span aria-hidden="true" style="font-size: 14px; color: #9AA0A6;">–</span>
+                    </sc-if>
+                    <sc-if value="{{c.isText}}" hint-placeholder-val="{{true}}">
+                      <span aria-hidden="true" style="font-size: 13px; font-weight: {{c.weight}}; white-space: nowrap;">{{c.txt}}</span>
+                    </sc-if>
+                  </span>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 5. SERENADE BY ACCOUNT (entry point only) ---------- -->
+      <section aria-label="Serenade by Account" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px;">
+        <button style="display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 18px; border: 1px solid #E3E8E4; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+          <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><circle cx="8" cy="12" r="2.2"></circle><path d="M13 10h5"></path><path d="M13 14h3"></path></svg></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 15px; font-weight: 600;">Serenade by Account</span>
+            <span style="font-size: 12px; line-height: 1.4; color: #6A6A6A;">รวมเบอร์ภายใต้บัตรประชาชนเดียวกัน เพื่อรับสิทธิ์ Serenade</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6A6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+        <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #6A6A6A;">ข้อมูลตัวอย่างสำหรับต้นแบบ · เงื่อนไขและจำนวนสิทธิ์จริงเป็นไปตามประกาศของ AIS</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 54px 16px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; background: {{headerBg}}; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid {{headerBorder}}; transition: background .2s ease, border-color .2s ease;">
+    <a href="Main.dc.html" aria-label="กลับหน้าหลัก" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </a>
+    <h1 style="flex: 1; margin: 0; font-size: 17px; font-weight: 600; text-align: center;">ระดับสมาชิก &amp; สิทธิประโยชน์</h1>
+    <span aria-hidden="true" style="width: 40px; flex: none;"></span>
+  </header>
+
+  <!-- ============ QR SHEET ============ -->
+  <sc-if value="{{qrOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 10;">
+      <button aria-label="ปิด" onClick="{{closeQr}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(0,0,0,0.4); cursor: pointer;"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="h-qr" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 24px 40px; border-radius: 28px 28px 0 0; background: #FFFFFF; box-shadow: 0 -8px 30px rgba(0,0,0,0.15);">
+        <span aria-hidden="true" style="width: 40px; height: 5px; border-radius: 999px; background: #D5DCD7;"></span>
+        <h2 id="h-qr" style="margin: 0; font-size: 18px; font-weight: 600;">{{qrTitle}}</h2>
+        <div style="padding: 16px; border-radius: 20px; border: 1px solid #E3E8E4; background: #FFFFFF;">
+          <svg width="220" height="220" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR code รับสิทธิ์ ของคุณธนกร แสนศรี"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+          <span style="font-size: 16px; font-weight: 600;">{{qrLine1}}</span>
+          <span style="font-size: 13px; color: #6A6A6A;">{{qrLine2}}</span>
+        </div>
+        <button onClick="{{closeQr}}" style="align-self: stretch; height: 48px; border-radius: 12px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">ปิด</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._cmpT = setTimeout(() => {
+      try {
+        const el = document.querySelector('[data-cmp-scroll]');
+        if (el) el.scrollLeft = Math.min(3 * 84, el.scrollWidth - el.clientWidth);  // current tier (Platinum) first after the sticky column
+      } catch (err) { /* ignore */ }
+    }, 60);
+    try { this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { this._reduce = false; }
+    this._barTimer = setTimeout(() => this.setState({ barIn: true }), this._reduce ? 0 : 450);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._barTimer);
+    clearTimeout(this._cmpT);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const NEXT_AT = 20480;
+
+    // tier skins (same metals as Home)
+    const sk = (a, b, c) => 'linear-gradient(120deg, ' + a + ' 0%, ' + b + ' 55%, ' + c + ' 100%)';
+    const TIERS = {
+      Classic: { card: sk('#6E9BE0', '#D3E3FB', '#8FB3EA'), ink: '#0E2246' },
+      Emerald: { card: sk('#4DB384', '#BFEBD5', '#6CC49B'), ink: '#0B2E1F' },
+      Gold: { card: sk('#CDB077', '#F2E3BC', '#D8BF85'), ink: '#2A1F0A' },
+      Platinum: { card: 'radial-gradient(70% 120% at 88% 0%, rgba(206,216,236,0.75) 0%, transparent 60%), radial-gradient(60% 110% at 8% 100%, rgba(236,230,222,0.7) 0%, transparent 60%), linear-gradient(115deg, rgba(255,255,255,0) 34%, rgba(255,255,255,0.55) 47%, rgba(255,255,255,0) 58%), linear-gradient(125deg, #C3C7CE 0%, #E2E4E8 40%, #EDEEF1 55%, #D3D6DB 78%, #B8BCC4 100%)', ink: '#1F2226' },
+      'Platinum+': { card: sk('#B9B7CE', '#EEEBF6', '#CBC7DD'), ink: '#1E1D2C' },
+    };
+    const plat = { card: TIERS.Platinum.card, pattern: 'repeating-radial-gradient(circle at 104% 118%, rgba(255,255,255,0) 0 5px, rgba(255,255,255,0.7) 5px 6px, rgba(104,110,122,0.13) 6px 6.6px, rgba(255,255,255,0) 6.6px 7.5px)', patternMask: 'radial-gradient(80% 150% at 100% 100%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%)' };
+
+    // ---- Serenade by Account ----
+    const numbers = [
+      { id: 'n1', label: 'มือถือรายเดือน', number: '092-xxx-9991', tier: 'Platinum', points: 12480, primary: true },
+      { id: 'n2', label: 'มือถือเติมเงิน', number: '089-xxx-4321', tier: 'Emerald', points: 2150 },
+      { id: 'n4', label: 'มือถือรายเดือน', number: '081-xxx-2468', tier: 'Gold', points: 5620 },
+      { id: 'n5', label: 'ซิมเน็ต iPad', number: '061-xxx-7788', tier: 'Classic', points: 340 },
+      { id: 'n3', label: 'AIS Fibre', number: '8800-xxx-456', tier: 'Classic', points: 860, fibre: true },
+    ];
+    const linked = s.linked ?? ['n1'];
+    const total = numbers.filter((n) => linked.includes(n.id)).reduce((a, n) => a + n.points, 0);
+    const reached = total >= NEXT_AT;
+    const need = Math.max(0, NEXT_AT - total);
+    const pct = Math.min(100, Math.round((total / NEXT_AT) * 100));
+    const accNums = numbers.map((n, i) => {
+      const on = linked.includes(n.id);
+      return {
+        ...n,
+        mobile: !n.fibre,
+        fibre: !!n.fibre,
+        card: TIERS[n.tier].card,
+        ink: TIERS[n.tier].ink,
+        pointsFmt: n.points.toLocaleString('en-US'),
+        primary: !!n.primary,
+        toggleable: !n.primary,
+        pressed: on ? 'true' : 'false',
+        track: on ? '#2F7D14' : '#D5DCD7',
+        knobX: on ? 23 : 3,
+        border: i === numbers.length - 1 ? 'none' : '1px solid #EEF1EE',
+        toggle: () => this.setState({ linked: on ? linked.filter((x) => x !== n.id) : [...linked, n.id] }),
+      };
+    });
+
+    // ---- compare table ----
+    // columns start from the customer's current tier, then the next tier up, then lower tiers
+    const LADDER = ['Classic', 'Emerald', 'Gold', 'Platinum', 'Platinum+'];
+    const CURRENT = 'Platinum';
+    const ci0 = LADDER.indexOf(CURRENT);
+    const cols = LADDER;  // ascending; the table opens scrolled to the current tier
+    const mineBg = '#F4FADF';
+    const cmpCols = cols.map((c) => ({ name: c, card: TIERS[c].card, ink: TIERS[c].ink, mine: c === CURRENT, isNext: LADDER.indexOf(c) === ci0 + 1, bg: c === CURRENT ? mineBg : '#FFFFFF' }));
+    const ROWS = [
+      ['เลานจ์สนามบิน (เครื่องดื่ม+ขนม)', ['-', '-', '2 ครั้ง', '4 ครั้ง', 'ไม่จำกัด']],
+      ['รถรับส่งสนามบิน', ['-', '-', '-', '1 ครั้ง', '4 ครั้ง']],
+      ['ส่วนลด Gadget', ['-', '3%', '5%', '10%', '15%']],
+      ['Serenade Lounge ที่ AIS Shop', ['-', 'y', 'y', 'y', 'y']],
+      ['สายด่วน Serenade', ['-', 'y', 'y', '24 ชม.', '24 ชม.']],
+      ['ตั๋วหนัง 1 แถม 1', ['-', '4 ครั้ง', '6 ครั้ง', '12 ครั้ง', 'ไม่จำกัด']],
+      ['คะแนนพิเศษเดือนเกิด', ['-', '-', 'x1.5', 'x2', 'x3']],
+      ['บัตรคอนเสิร์ตก่อนใคร', ['-', '-', '-', 'y', 'y']],
+      ['ผู้ดูแลส่วนตัว (Concierge)', ['-', '-', '-', '-', 'y']],
+    ];
+    const cmpRows = ROWS.map(([label, vals], ri) => ({
+      label,
+      border: ri === ROWS.length - 1 ? 'none' : '1px solid #EEF1EE',
+      cells: cols.map((col, ci) => LADDER.indexOf(col)).map((li, ci) => vals[li]).map((v, ci) => ({
+        txt: v,
+        isCheck: v === 'y',
+        isNone: v === '-',
+        isText: v !== 'y' && v !== '-',
+        aria: cols[ci] + ': ' + (v === 'y' ? 'มี' : v === '-' ? 'ไม่มี' : v),
+        weight: cols[ci] === CURRENT ? 700 : 500,
+        bg: cols[ci] === CURRENT ? mineBg : 'transparent',
+      })),
+    }));
+
+    // ---- Serenade services ----
+    const SLOTS = [['13:30', true], ['14:30', true], ['15:30', false], ['17:00', true]];
+    const slot = s.slot ?? '14:30';
+    const slots = SLOTS.map(([t, avail]) => {
+      const on = avail && t === slot;
+      return {
+        t, pressed: on ? 'true' : 'false', disabled: !avail,
+        aria: avail ? 'เวลา ' + t + ' น.' : 'เวลา ' + t + ' น. เต็มแล้ว',
+        bg: on ? '#C8F069' : (avail ? '#FFFFFF' : '#F3F6F4'),
+        fg: on ? '#151515' : (avail ? '#222222' : '#9AA0A6'),
+        border: on ? '#C8F069' : (avail ? '#D5DCD7' : '#F3F6F4'),
+        deco: avail ? 'none' : 'line-through',
+        cursor: avail ? 'pointer' : 'default',
+        pick: () => { if (avail) this.setState({ slot: t }); },
+      };
+    });
+    const booked = !!s.booked;
+    const registered = !!s.registered;
+    const qrMode = s.qrMode ?? 'member';
+
+    const scrolled = !!s.scrolled;
+    return {
+      plat,
+      // progress (driven by linked numbers)
+      total, totalFmt: total.toLocaleString('en-US'), needFmt: need.toLocaleString('en-US'), pct,
+      reached, notReached: !reached,
+      barW: s.barIn ? pct : 0,
+      barTransition: this._reduce ? 'none' : 'width 1.4s cubic-bezier(.22,1.2,.36,1)',
+      // account
+      accNums,
+      linkedCount: linked.length,
+      canLinkAll: linked.length < numbers.length,
+      linkAll: () => this.setState({ linked: numbers.map((n) => n.id) }),
+      // compare
+      cmpCols, cmpRows,
+      // QR
+      qrOpen: !!s.qrOpen,
+      openQr: () => this.setState({ qrOpen: true, qrMode: 'member' }),
+      qrTitle: qrMode === 'parking' ? 'QR จอดรถฟรี' : 'QR รับสิทธิ์ Serenade',
+      qrLine1: qrMode === 'parking' ? 'จอดฟรี 3 ชม. · เหลือ 5/6 ครั้งเดือนนี้' : 'คุณธนกร แสนศรี · Platinum',
+      qrLine2: qrMode === 'parking' ? 'สแกนที่จุดชำระเงินลานจอด ก่อนออกจากห้าง' : 'แสดงให้พนักงานสแกน · รหัสรีเฟรชทุก 5 นาที',
+      // services
+      parkLeft: 5,
+      openParking: () => this.setState({ qrOpen: true, qrMode: 'parking' }),
+      slots, slot,
+      booked, notBooked: !booked,
+      book: () => this.setState({ booked: true }),
+      cancelBook: () => this.setState({ booked: false }),
+      registered, notRegistered: !registered,
+      seatsLeft: registered ? 23 : 24,
+      register: () => this.setState({ registered: true }),
+      unregister: () => this.setState({ registered: false }),
+      closeQr: () => this.setState({ qrOpen: false }),
+      // header
+      onScroll: (e) => { const el = e && (e.currentTarget || e.target); const y = el && el.scrollTop ? el.scrollTop : 0; if ((y > 8) !== scrolled) this.setState({ scrolled: y > 8 }); },
+      headerBg: scrolled ? 'rgba(252,252,252,0.92)' : 'rgba(252,252,252,0)',
+      headerBorder: scrolled ? '#E3E8E4' : 'transparent',
+    };
+  }
+}
+</script>
+</body>
+</html>

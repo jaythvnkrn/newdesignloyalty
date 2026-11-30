@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>myAIS Privilege — รายละเอียดสิทธิพิเศษ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:'Helvethaica X';font-weight:300;src:local('DB Helvethaica X Li'),local('DBHelvethaicaX-Li'),local('DB Helvethaica X Li v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:400;src:local('DB Helvethaica X'),local('DBHelvethaicaX'),local('DBHelvethaicaX-Reg'),local('DB Helvethaica X v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:500;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:600;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:700;src:local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd'),local('DB Helvethaica X Bd v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
+
+  <!-- ============ SCROLL AREA ============ -->
+  <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+    <div style="display: flex; flex-direction: column; gap: 20px; padding: 0 0 {{bottomPad}}px;">
+
+      <!-- ---------- 1. HERO IMAGE ---------- -->
+      <div style="position: relative; height: 300px; background: #F3F6F4; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+        <sc-if value="{{r.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{r.img}}" alt="{{r.title}}" style="width: {{r.imgW}}; height: {{r.imgH}}; object-fit: {{r.imgFit}}; mix-blend-mode: multiply;"></sc-if>
+        <sc-if value="{{r.noImg}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 8px; color: #B0B0B0;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span style="font-size: 13px; font-weight: 500;">รอรูปสินค้า</span></span></sc-if>
+        <span style="position: absolute; left: 20px; bottom: 16px; display: inline-flex; gap: 6px;">
+          <span style="padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); font-size: 12px; font-weight: 700;">{{r.type}}</span>
+          <sc-if value="{{r.hasExclusive}}" hint-placeholder-val="{{false}}">
+            <span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(120deg, #C3C7CE, #EDEEF1 55%, #B8BCC4); color: #1F2226; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.85);"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>Platinum</span>
+          </sc-if>
+        </span>
+        <span style="position: absolute; right: 20px; bottom: 16px; padding: 4px 10px; border-radius: 999px; background: rgba(34,34,34,0.72); color: #FFFFFF; font-size: 12px; font-weight: 600;">1/3</span>
+      </div>
+
+      <!-- ---------- 2. TITLE + LIKE / SHARE ---------- -->
+      <section aria-labelledby="h-title" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px; margin-top: -4px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span aria-hidden="true" style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: {{r.brandBg}}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{r.brandMono}}</span>
+          <span style="font-size: 14px; font-weight: 600; color: #4A5058;">{{r.brand}}</span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+          <h1 id="h-title" style="flex: 1; min-width: 0; margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3;">{{r.title}}</h1>
+          <div style="flex: none; display: flex; gap: 8px;">
+            <button onClick="{{toggleLike}}" aria-pressed="{{likePressed}}" aria-label="ถูกใจ" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: {{likeColor}}; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="{{likeFill}}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path></svg>
+            </button>
+            <button onClick="{{share}}" aria-label="แชร์" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 8 5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>
+            </button>
+          </div>
+        </div>
+        <!-- remaining: only when fewer than 500 left -->
+        <sc-if value="{{showRemaining}}" hint-placeholder-val="{{true}}">
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 999px; background: #FFF1EA; color: #C2410C; font-size: 13px; font-weight: 600;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 3.1-1.4 4.9-2.9 6.6C7.6 10.3 6 12 6 14.6A6 6 0 0 0 18 14.6c0-2.3-1-4.2-2.4-5.6-.2 1.6-1 2.7-2.1 3.1.4-3.4-.4-7.4-1.5-10.1Z"></path></svg>
+            เหลือเพียง {{remainingFmt}} สิทธิ์
+            <span aria-hidden="true" style="position: relative; display: block; width: 48px; height: 4px; border-radius: 999px; overflow: hidden; background: #FBD3C0;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{remainingPct}}%; background: #FF5A22;"></span></span>
+          </span>
+        </sc-if>
+      </section>
+
+      <!-- ---------- 3. KEY INFO (compact list, no card) ---------- -->
+      <section aria-label="ข้อมูลการใช้สิทธิ์" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px; margin-top: -8px;">
+        <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45;">
+          <span aria-hidden="true" style="flex: none; margin-top: 1px; color: #4A5058;">
+            <sc-if value="{{r.isStore}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"></path><path d="M4 9v11h16V9"></path><path d="M9 20v-6h6v6"></path><path d="M3 9h18"></path></svg></sc-if>
+            <sc-if value="{{r.isOnline}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v10H3z"></path><path d="M16 10h3l2 3v4h-5"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17.5" cy="18" r="2"></circle></svg></sc-if>
+          </span>
+          <span style="flex: 1; min-width: 0;"><b style="display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 999px; background: #EEF8D4; font-size: 12px; font-weight: 700;">{{r.whereTag}}</b>{{r.where}}</span>
+          <sc-if value="{{r.isStore}}" hint-placeholder-val="{{true}}">
+            <button style="flex: none; border: none; padding: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #222222; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">ดูสาขา</button>
+          </sc-if>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5058" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px;"><rect x="3" y="4.5" width="18" height="16" rx="2.5"></rect><path d="M3 9.5h18"></path><path d="M8 2.5v4"></path><path d="M16 2.5v4"></path></svg>
+          <span>{{r.period}} <span style="color: #6A6A6A;">· {{r.period2}}</span></span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.45;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5058" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px;"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M17 11l2 2 3.5-3.5"></path></svg>
+          <span>{{r.limit}}</span>
+        </div>
+      </section>
+
+      <!-- ---------- 4. REDEEM SUMMARY: number · method · qty (each opens a sheet) ---------- -->
+      <section aria-labelledby="h-pay" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px;">
+        <h2 id="h-pay" style="margin: 0; font-size: 17px; font-weight: 600;">การแลก</h2>
+        <div style="display: flex; flex-direction: column; padding: 0 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
+          <button onClick="{{openNums}}" aria-label="เปลี่ยนเบอร์ที่ใช้สิทธิ์ ปัจจุบัน {{num.number}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border: none; border-bottom: {{numBorder}}; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+            <span style="width: 56px; flex: none; font-size: 13px; color: #6A6A6A;">เบอร์</span>
+            <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;">
+              <span style="font-size: 15px; font-weight: 600; white-space: nowrap;">{{num.number}}</span>
+              <span style="display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08); background: {{num.card}}; color: {{num.ink}}; font-size: 12px; font-weight: 700; white-space: nowrap;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{num.tier}}</span>
+            </span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6A6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+          <sc-if value="{{r.hasQty}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0;">
+              <span style="width: 56px; flex: none; font-size: 13px; color: #6A6A6A;">จำนวน</span>
+              <span style="flex: 1; font-size: 12px; color: #6A6A6A;">สูงสุด {{r.maxQty}} ชิ้น</span>
+              <span style="display: flex; align-items: center; gap: 4px;">
+                <button onClick="{{dec}}" aria-label="ลดจำนวน" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; border: 1px solid #D5DCD7; background: #FFFFFF; color: {{decColor}}; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 0;">−</button>
+                <span aria-live="polite" style="min-width: 28px; text-align: center; font-size: 16px; font-weight: 600;">{{qty}}</span>
+                <button onClick="{{inc}}" aria-label="เพิ่มจำนวน" style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; border: 1px solid #D5DCD7; background: #FFFFFF; color: {{incColor}}; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 0;">+</button>
+              </span>
+            </div>
+          </sc-if>
+        </div>
+        <span id="h-method" style="margin-top: 4px; font-size: 13px; font-weight: 600; color: #4A5058;">วิธีแลก</span>
+        <div role="radiogroup" aria-labelledby="h-method" style="display: flex; flex-direction: column; gap: 6px;">
+          <sc-for list="{{payOpts}}" as="o" hint-placeholder-count="3">
+            <button role="radio" onClick="{{o.pick}}" aria-checked="{{o.checked}}" aria-disabled="{{o.ariaDisabled}}" style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; font: inherit; color: inherit; text-align: left; cursor: {{o.cursor}}; opacity: {{o.opacity}};">
+              <span aria-hidden="true" style="width: 20px; height: 20px; flex: none; margin-top: 4px; box-sizing: border-box; border-radius: 50%; border: {{o.ring}};"></span>
+              <span aria-hidden="true" style="width: 28px; height: 28px; flex: none; border-radius: 50%; background: {{o.iconBg}}; color: #FFFFFF; font-size: {{o.iconSmall}}px; font-weight: 800; display: flex; align-items: center; justify-content: center;">{{o.mono}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+                <span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span style="font-size: 13px; font-weight: 600;">{{o.name}}</span>
+                  <sc-if value="{{o.linked}}" hint-placeholder-val="{{false}}"><span style="padding: 0 6px; border-radius: 999px; background: #EAF5E3; color: #1E5A0C; font-size: 12px; font-weight: 600;">เชื่อมแล้ว</span></sc-if>
+                </span>
+                <span style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;">
+                  <span style="font-size: 15px; font-weight: 700;">{{o.price}}</span>
+                  <sc-if value="{{o.hasWas}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #6A6A6A; text-decoration: line-through;">{{o.was}}</span></sc-if>
+                </span>
+                <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: {{o.subColor}};">
+                  <sc-if value="{{o.short}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5"></path><path d="M12 16h.01"></path></svg></sc-if>
+                  {{o.sub}}
+                </span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+        <button style="height: 40px; border-radius: 14px; border: 1.5px dashed #B0B5B1; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #222222; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>
+          เชื่อมคะแนนพาร์ตเนอร์
+        </button>
+        <sc-if value="{{notEligible}}" hint-placeholder-val="{{false}}">
+          <div role="alert" style="display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #FFF1EA; border: 1px solid #FBD3C0; font-size: 13px; line-height: 1.45; color: #9A3412;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5"></path><path d="M12 16h.01"></path></svg>
+            <span>สิทธิ์นี้สำหรับ Platinum ขึ้นไป เปลี่ยนเป็นเบอร์ที่เป็น Platinum เพื่อแลก</span>
+          </div>
+        </sc-if>
+      </section>
+
+      <!-- ---------- 5. DESCRIPTION ---------- -->
+      <section aria-labelledby="h-detail" style="padding: 0 20px; display: flex; flex-direction: column; gap: 6px;">
+        <h2 id="h-detail" style="margin: 0; font-size: 17px; font-weight: 600;">รายละเอียด</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F45;">{{r.desc}}</p>
+      </section>
+
+      <!-- ---------- 6. HOW TO USE + T&C (collapsed) ---------- -->
+      <section style="padding: 0 20px;">
+        <div style="border-radius: 16px; border: 1px solid #E3E8E4; background: #FFFFFF; overflow: hidden;">
+          <button onClick="{{toggleSteps}}" aria-expanded="{{stepsExpanded}}" aria-controls="steps-body" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: none; border-bottom: 1px solid #EEF1EE; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+            <span style="font-size: 15px; font-weight: 600;">{{r.stepsTitle}}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{stepsRot}}deg); transition: transform .2s ease;"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{stepsOpen}}" hint-placeholder-val="{{false}}">
+            <div id="steps-body" style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 14px; border-bottom: 1px solid #EEF1EE;">
+              <sc-for list="{{r.steps}}" as="st" hint-placeholder-count="3">
+                <div style="display: flex; align-items: flex-start; gap: 10px;">
+                  <span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: #222222; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{st.n}}</span>
+                  <span style="font-size: 14px; line-height: 1.45; color: #3A3F45;">{{st.text}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <button onClick="{{toggleTerms}}" aria-expanded="{{termsExpanded}}" aria-controls="terms-body" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+            <span style="font-size: 15px; font-weight: 600;">ข้อกำหนดและเงื่อนไข</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{termsRot}}deg); transition: transform .2s ease;"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{termsOpen}}" hint-placeholder-val="{{false}}">
+            <ol id="terms-body" style="margin: 0; padding: 0 16px 16px 36px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.55; color: #4A5058;">
+              <sc-for list="{{r.terms}}" as="t" hint-placeholder-count="8">
+                <li>{{t.text}}</li>
+              </sc-for>
+            </ol>
+          </sc-if>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ TOP BAR (floats over the photo, turns solid on scroll) ============ -->
+  <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 54px 16px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; background: {{headerBg}}; backdrop-filter: {{headerBlur}}; -webkit-backdrop-filter: {{headerBlur}}; border-bottom: 1px solid {{headerBorder}}; transition: background .2s ease, border-color .2s ease;">
+    <a href="Main.dc.html" aria-label="กลับหน้าหลัก" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </a>
+    <span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: {{titleOpacity}}; transition: opacity .2s ease;">{{r.title}}</span>
+    <sc-if value="{{r.hasCart}}" hint-placeholder-val="{{false}}">
+      <button aria-label="ตะกร้า {{cartCount}} รายการ" style="position: relative; width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
+        <sc-if value="{{hasCartItems}}" hint-placeholder-val="{{false}}">
+          <span aria-hidden="true" style="position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #FFFFFF;">{{cartCount}}</span>
+        </sc-if>
+      </button>
+    </sc-if>
+    <sc-if value="{{r.noCart}}" hint-placeholder-val="{{true}}">
+      <span aria-hidden="true" style="width: 40px; flex: none;"></span>
+    </sc-if>
+  </header>
+
+  <!-- ============ TOAST ============ -->
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+    <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: {{toastBottom}}px; z-index: 11; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #222222; color: #FFFFFF; font-size: 14px; font-weight: 500; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8F069" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>
+      {{toast}}
+    </div>
+  </sc-if>
+
+  <!-- ============ STICKY CTA ============ -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; flex-direction: column; gap: 10px; padding: 12px 20px 34px; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #E3E8E4;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
+      <span style="font-size: 12px; color: #6A6A6A;">{{payLabel}}</span>
+      <span style="display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;"><span style="font-size: 13px; font-weight: 500; color: #4A5058;">ราคา</span><span style="font-size: 17px; font-weight: 700;">{{payTotal}}</span></span>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <sc-if value="{{r.hasCart}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{addToCart}}" disabled="{{notEligible}}" style="flex: 1; height: 50px; border-radius: 14px; border: 1px solid {{cartBorder}}; background: #FFFFFF; color: {{cartFg}}; font: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
+          เพิ่มลงตะกร้า
+        </button>
+      </sc-if>
+      <button onClick="{{openConfirm}}" disabled="{{notEligible}}" style="flex: 1; height: 50px; border-radius: 14px; border: none; background: {{ctaBg}}; color: {{ctaFg}}; font: inherit; font-size: 16px; font-weight: 700; cursor: {{ctaCursor}}; box-shadow: {{ctaShadow}};">{{ctaLabel}}</button>
+    </div>
+  </div>
+
+  <!-- ============ NUMBER SHEET ============ -->
+  <sc-if value="{{numsOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 10;">
+      <button aria-label="ปิด" onClick="{{closeNums}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(0,0,0,0.4); cursor: pointer;"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="h-nums" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 12px 0 34px; border-radius: 28px 28px 0 0; background: #FFFFFF; box-shadow: 0 -8px 30px rgba(0,0,0,0.15);">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D5DCD7;"></span>
+        <h2 id="h-nums" style="margin: 12px 24px 4px; font-size: 18px; font-weight: 600;">เลือกเบอร์ที่ใช้สิทธิ์</h2>
+        <div style="display: flex; flex-direction: column; padding: 0 24px;">
+          <sc-for list="{{nums}}" as="n" hint-placeholder-count="5">
+            <button onClick="{{n.pick}}" aria-pressed="{{n.pressed}}" aria-label="{{n.number}} {{n.tier}} {{n.pointsFmt}} คะแนน" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border: none; border-bottom: 1px solid #E3E8E4; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+              <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 12px; border: 1px solid #D5DCD7; color: #222222; display: flex; align-items: center; justify-content: center;">
+                <sc-if value="{{n.fibre}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a14 14 0 0 1 20 0"></path><path d="M5 12.5a10 10 0 0 1 14 0"></path><path d="M8.5 16a5 5 0 0 1 7 0"></path><path d="M12 19.5h.01"></path></svg></sc-if>
+                <sc-if value="{{n.mobile}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg></sc-if>
+              </span>
+              <span aria-hidden="true" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+                <span style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">{{n.number}}</span>
+                  <span style="display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08); background: {{n.card}}; color: {{n.ink}}; font-size: 12px; font-weight: 700; white-space: nowrap;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{n.tier}}</span>
+                </span>
+                <span style="font-size: 13px; color: #6A6A6A; white-space: nowrap;">{{n.label}} · {{n.pointsFmt}} คะแนน</span>
+              </span>
+              <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{n.ring}};"></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ CONFIRM / SUCCESS SHEET ============ -->
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 10;">
+      <button aria-label="ปิด" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(0,0,0,0.4); cursor: pointer;"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="h-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 16px; padding: 12px 20px 36px; border-radius: 28px 28px 0 0; background: #FFFFFF; box-shadow: 0 -8px 30px rgba(0,0,0,0.15);">
+        <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #D5DCD7;"></span>
+
+        <sc-if value="{{confirming}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h2 id="h-sheet" style="margin: 0; font-size: 20px; font-weight: 600;">{{confirmTitle}}</h2>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="width: 64px; height: 64px; flex: none; border-radius: 14px; background: #F3F6F4; display: flex; align-items: center; justify-content: center; overflow: hidden;"><sc-if value="{{r.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{r.img}}" alt="" style="width: 56px; height: 56px; object-fit: contain; mix-blend-mode: multiply;"></sc-if></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 15px; font-weight: 600; line-height: 1.35;">{{r.title}}</span>
+                <span style="font-size: 13px; color: #6A6A6A;">{{r.brand}} · จำนวน {{qty}}</span>
+              </span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #F3F6F4; font-size: 14px;">
+              <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ใช้สิทธิ์กับเบอร์</span><span style="font-weight: 600;">{{num.number}}</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ชำระด้วย</span><span style="font-weight: 600;">{{payName}}</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ยอดที่ใช้</span><span style="font-weight: 700;">{{payTotal}}</span></div>
+              <sc-if value="{{showBalanceAfter}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">คะแนนคงเหลือหลังแลก</span><span style="font-weight: 600;">{{balanceAfter}}</span></div>
+              </sc-if>
+            </div>
+            <span style="font-size: 12px; line-height: 1.45; color: #6A6A6A;">{{confirmNote}}</span>
+            <div style="display: flex; gap: 10px;">
+              <button onClick="{{closeSheet}}" style="flex: 1; height: 50px; border-radius: 14px; border: 1px solid #222222; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #222222; cursor: pointer;">ยกเลิก</button>
+              <button onClick="{{confirm}}" style="flex: 1.4; height: 50px; border-radius: 14px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">ยืนยัน</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{using}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
+            <h2 id="h-sheet" style="margin: 0; font-size: 20px; font-weight: 600;">ใช้คูปอง</h2>
+            <span style="font-size: 14px; color: #4A5058;">{{r.brand}} · {{r.title}}</span>
+            <!-- coupon formats: QR / Barcode / Code -->
+            <div role="tablist" aria-label="รูปแบบคูปอง" style="align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #F3F6F4;">
+              <sc-for list="{{codeTabs}}" as="ct" hint-placeholder-count="3">
+                <button role="tab" onClick="{{ct.pick}}" aria-selected="{{ct.selected}}" style="height: 36px; border-radius: 9px; border: none; background: {{ct.bg}}; box-shadow: {{ct.shadow}}; font: inherit; font-size: 14px; font-weight: 600; color: {{ct.fg}}; cursor: pointer;">{{ct.label}}</button>
+              </sc-for>
+            </div>
+            <div style="align-self: stretch; height: 212px; box-sizing: border-box; border-radius: 20px; border: 1px solid #E3E8E4; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;">
+              <sc-if value="{{showQr}}" hint-placeholder-val="{{true}}">
+                <svg width="180" height="180" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR code คูปอง SB-7K2Q-9X41"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg>
+              </sc-if>
+              <sc-if value="{{showBarcode}}" hint-placeholder-val="{{false}}">
+                <svg width="300" height="96" viewBox="0 0 162 60" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Barcode คูปอง 8850 7214 9921 4103"><path fill="#1A1C1F" d="M0 0h2v60h-2zM3 0h1v60h-1zM6 0h1v60h-1zM8 0h2v60h-2zM11 0h1v60h-1zM15 0h4v60h-4zM20 0h2v60h-2zM24 0h4v60h-4zM32 0h3v60h-3zM36 0h2v60h-2zM39 0h4v60h-4zM44 0h3v60h-3zM50 0h4v60h-4zM57 0h4v60h-4zM63 0h4v60h-4zM69 0h1v60h-1zM73 0h3v60h-3zM79 0h4v60h-4zM85 0h3v60h-3zM89 0h2v60h-2zM95 0h1v60h-1zM98 0h4v60h-4zM106 0h1v60h-1zM110 0h4v60h-4zM116 0h3v60h-3zM120 0h3v60h-3zM126 0h2v60h-2zM130 0h1v60h-1zM133 0h4v60h-4zM141 0h2v60h-2zM144 0h2v60h-2zM147 0h1v60h-1zM149 0h2v60h-2zM154 0h3v60h-3zM158 0h1v60h-1zM160 0h2v60h-2z"></path></svg>
+                <span style="font-size: 15px; font-weight: 600; letter-spacing: 0.24em; font-variant-numeric: tabular-nums;">8850 7214 9921 4103</span>
+              </sc-if>
+              <sc-if value="{{showCode}}" hint-placeholder-val="{{false}}">
+                <span style="font-size: 30px; font-weight: 700; letter-spacing: 0.14em;">SB-7K2Q-9X41</span>
+                <button onClick="{{copyCode}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #222222; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>คัดลอกโค้ด</button>
+                <span style="font-size: 12px; color: #6A6A6A;">สำหรับกรอกที่หน้าร้านหรือช่องทางออนไลน์</span>
+              </sc-if>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #4A5058;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>แสดงให้พนักงานสแกนภายใน 15 นาที</span>
+            <button onClick="{{closeSheet}}" style="align-self: stretch; height: 50px; border-radius: 14px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">เสร็จสิ้น</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
+            <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #2F7D14; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+            <h2 id="h-sheet" style="margin: 0; font-size: 20px; font-weight: 600;">{{doneTitle}}</h2>
+            <span style="font-size: 14px; line-height: 1.5; color: #4A5058;">{{r.doneSub}}</span>
+            <!-- eCoupon: use now or keep for later -->
+            <sc-if value="{{r.hasCode}}" hint-placeholder-val="{{true}}">
+              <div style="align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+                <button onClick="{{useNow}}" style="height: 50px; border-radius: 14px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">ใช้ทันที</button>
+                <button onClick="{{keepLater}}" style="height: 50px; border-radius: 14px; border: 1px solid #222222; background: #FFFFFF; color: #222222; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">เก็บไว้ใช้ภายหลัง</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{r.noCode}}" hint-placeholder-val="{{false}}">
+              <button onClick="{{closeSheet}}" style="align-self: stretch; height: 50px; border-radius: 14px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">{{r.doneCta}}</button>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["redeem","cart"],"default":"redeem"},"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try {
+      const raw = window.sessionStorage.getItem('myais.reward');
+      const pk = raw ? JSON.parse(raw) : null;
+      const variant = this.props.variant ?? 'redeem';
+      if (pk && pk.variant === variant && Date.now() - (pk.at || 0) < 60000) {
+        window.sessionStorage.removeItem('myais.reward');
+        this.setState({ picked: pk });
+      }
+    } catch (err) { /* no storage: keep the sample reward */ }
+  }
+  componentWillUnmount() {
+    clearTimeout(this._toastT);
+    clearTimeout(this._numsT);
+    clearTimeout(this._methodT);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const variant = this.props.variant ?? 'redeem';
+    // asset numbers (same 5 as Home's switcher)
+    const PILL = {
+      Platinum: { card: 'linear-gradient(120deg, #C3C7CE 0%, #EDEEF1 55%, #B8BCC4 100%)', ink: '#1F2226' },
+      Gold: { card: 'linear-gradient(120deg, #CDB077 0%, #F2E3BC 55%, #D8BF85 100%)', ink: '#2A1F0A' },
+      Emerald: { card: 'linear-gradient(120deg, #4DB384 0%, #BFEBD5 55%, #6CC49B 100%)', ink: '#0B2E1F' },
+      Classic: { card: 'linear-gradient(120deg, #6E9BE0 0%, #D3E3FB 55%, #8FB3EA 100%)', ink: '#0E2246' },
+    };
+    const NUMS = [
+      { id: 'n1', label: 'มือถือรายเดือน', number: '092-xxx-9991', tier: 'Platinum', points: 12480 },
+      { id: 'n2', label: 'มือถือเติมเงิน', number: '089-xxx-4321', tier: 'Emerald', points: 2150 },
+      { id: 'n4', label: 'มือถือรายเดือน', number: '081-xxx-2468', tier: 'Gold', points: 5620 },
+      { id: 'n5', label: 'ซิมเน็ต iPad', number: '061-xxx-7788', tier: 'Classic', points: 340 },
+      { id: 'n3', label: 'AIS Fibre', number: '8800-xxx-456', tier: 'Classic', points: 860, fibre: true },
+    ];
+    const numId = s.numId ?? 'n1';
+    const nums = NUMS.map((n) => {
+      const on = n.id === numId;
+      return {
+        ...n, ...PILL[n.tier], fibre: !!n.fibre, mobile: !n.fibre,
+        pointsFmt: n.points.toLocaleString('en-US'),
+        pressed: on ? 'true' : 'false',
+        ring: on ? '7px solid #151515' : '1.5px solid #B0B0B0',
+        pick: () => { this.setState({ numId: n.id }); clearTimeout(this._numsT); this._numsT = setTimeout(() => this.setState({ numsOpen: false }), 220); },
+      };
+    });
+    const num = nums.find((n) => n.id === numId) || nums[0];
+    const BAL = num.points;     // AIS Points of the selected number
+    const PARTNER_BAL = 8450;   // linked partner points
+    const fmt = (n) => n.toLocaleString('en-US');
+
+    const REWARDS = {
+      // use case 1 — in-store eCoupon, redeem only
+      redeem: {
+        img: '/_blob/6da7ba0f731b8105e760abe2ec07bafe', imgW: '78%', imgH: '86%', imgFit: 'contain',
+        type: 'eCoupon', hasExclusive: false,
+        brand: 'Starbucks', brandMono: 'S', brandBg: '#1E6B4F',
+        title: 'เครื่องดื่มไซซ์ Grande ฟรี 1 แก้ว',
+        isStore: true, isOnline: false, whereTag: 'หน้าร้าน', where: 'Starbucks ทุกสาขา ยกเว้นในสนามบิน',
+        period: 'แลกได้ถึง 31 ธ.ค. 2569', period2: 'ใช้ได้ภายใน 30 วันหลังแลก',
+        limit: '1 สิทธิ์ / หมายเลข / เดือน',
+        remaining: 320, total: 2000,
+        hasQty: false, maxQty: 1,
+        hasCart: false, noCart: true,
+        likes: 2418,
+        pay: { points: { pts: 400 }, partner: { pts: 1600 }, cash: { cash: 89, was: 185 } },
+        desc: 'รับเครื่องดื่มเมนูใดก็ได้ ไซซ์ Grande ฟรี 1 แก้ว มูลค่าไม่เกิน 185 บาท เฉพาะลูกค้า AIS ที่แลกผ่าน myAIS',
+        stepsTitle: 'วิธีใช้สิทธิ์',
+        steps: ['แตะ “แลกเลย” แล้วยืนยัน คูปองจะอยู่ในเมนูคูปองของฉัน', 'แสดง QR หรือโค้ดให้พนักงานที่เคาน์เตอร์', 'พนักงานสแกน เครื่องดื่มพร้อมรับได้ทันที'],
+        terms: [
+          'สิทธิ์สำหรับลูกค้า AIS ที่มีคะแนนเพียงพอ และเข้าสู่ระบบ myAIS ด้วยหมายเลขที่แลก',
+          'จำกัด 1 สิทธิ์ต่อหมายเลขต่อเดือน ตลอดระยะเวลารายการ',
+          'ใช้ได้กับเครื่องดื่มทุกเมนู ไซซ์ Grande มูลค่าไม่เกิน 185 บาท หากเกิน ลูกค้าชำระส่วนต่างเอง',
+          'ไม่สามารถใช้ร่วมกับส่วนลด โปรโมชัน หรือสิทธิพิเศษอื่นของร้านค้าได้',
+          'ใช้ได้ที่ Starbucks ทุกสาขาในประเทศไทย ยกเว้นสาขาในสนามบินและสาขาที่ร้านค้ากำหนด',
+          'eCoupon มีอายุ 30 วันนับจากวันที่แลก เมื่อหมดอายุแล้วไม่สามารถขยายเวลาหรือคืนคะแนนได้',
+          'คะแนนหรือเงินที่ใช้แลกแล้ว ไม่สามารถยกเลิก คืน หรือเปลี่ยนเป็นเงินสดได้',
+          'กรณีใช้คะแนนพาร์ตเนอร์ เป็นไปตามอัตราแลกและเงื่อนไขของพาร์ตเนอร์นั้น',
+          'AIS และร้านค้าขอสงวนสิทธิ์ในการเปลี่ยนแปลงเงื่อนไขโดยไม่ต้องแจ้งให้ทราบล่วงหน้า',
+        ],
+        doneTitle: 'แลกสำเร็จ', doneSub: 'คูปองพร้อมใช้ ใช้ได้ถึง 28 ธ.ค. 2569 เลือกใช้ทันทีหรือเก็บไว้ในคูปองของฉัน', hasCode: true, noCode: false, doneCta: 'ไปที่คูปองของฉัน',
+      },
+      // use case 2 — online product, add to cart + redeem
+      cart: {
+        img: '/_blob/b5894c5de83d263c0b4ec4fab41f8708', imgW: '70%', imgH: '80%', imgFit: 'contain',
+        type: 'สินค้า', hasExclusive: true,
+        brand: 'Apple', brandMono: 'A', brandBg: '#3A3F45',
+        title: 'AirPods Max ราคาสมาชิก',
+        isStore: false, isOnline: true, whereTag: 'ออนไลน์', where: 'จัดส่งถึงบ้าน ฟรีทั่วประเทศ',
+        period: 'แลกได้ถึง 31 ม.ค. 2570', period2: 'จัดส่งภายใน 3–5 วันทำการ',
+        limit: 'สูงสุด 2 ชิ้น / หมายเลข',
+        remaining: 1200, total: 1500,
+        hasQty: true, maxQty: 2,
+        hasCart: true, noCart: false,
+        likes: 986,
+        pay: { points: { pts: 8000, cash: 15900 }, partner: { pts: 32000, cash: 15900 }, cash: { cash: 17900, was: 19900 } },
+        desc: 'หูฟังครอบหูไร้สาย ระบบตัดเสียงรบกวน พร้อมเสียง Spatial Audio สินค้าของแท้จาก Apple ประเทศไทย รับประกัน 1 ปี',
+        stepsTitle: 'การจัดส่ง',
+        steps: ['ยืนยันการแลก แล้วกรอกหรือเลือกที่อยู่จัดส่ง', 'ติดตามสถานะได้ที่เมนูประวัติ', 'รับสินค้าภายใน 3–5 วันทำการ ส่งฟรีทั่วประเทศ'],
+        terms: [
+          'สิทธิ์สำหรับลูกค้า AIS Serenade Platinum ขึ้นไป',
+          'จำกัดสูงสุด 2 ชิ้นต่อหมายเลข ตลอดระยะเวลารายการ',
+          'จัดส่งฟรีทั่วประเทศ ภายใน 3–5 วันทำการหลังชำระสำเร็จ',
+          'รับประกันสินค้า 1 ปีจาก Apple ประเทศไทย',
+          'เปลี่ยนหรือคืนสินค้าได้ภายใน 7 วัน เฉพาะกรณีสินค้าชำรุดจากการผลิต',
+          'คะแนนและเงินที่ชำระแล้ว คืนตามนโยบายการคืนสินค้าเท่านั้น',
+          'กรณีใช้คะแนนพาร์ตเนอร์ เป็นไปตามอัตราแลกและเงื่อนไขของพาร์ตเนอร์นั้น',
+          'สินค้ามีจำนวนจำกัด AIS ขอสงวนสิทธิ์ในการเปลี่ยนแปลงเงื่อนไขโดยไม่ต้องแจ้งล่วงหน้า',
+        ],
+        doneTitle: 'แลกสำเร็จ', doneSub: 'เราจะจัดส่งภายใน 3–5 วันทำการ ติดตามสถานะได้ที่เมนูประวัติ', hasCode: false, noCode: true, doneCta: 'ดูสถานะคำสั่งซื้อ',
+      },
+    };
+    let base = REWARDS[variant] || REWARDS.redeem;
+    // a reward tapped on Home replaces the sample content
+    const pk = s.picked;
+    if (pk) {
+      const hash = String(pk.id).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+      const pts = pk.pts || 0, cash = pk.cash || 0;
+      let pay;
+      if (pk.free) pay = { points: { free: true }, partner: null, cash: null };
+      else if (pts && cash) pay = { points: { pts, cash }, partner: { pts: pts * 4, cash }, cash: { cash: cash + Math.round(pts * 0.25), was: pk.was || null } };
+      else if (pts) pay = { points: { pts }, partner: { pts: pts * 4 }, cash: { cash: Math.max(1, Math.round(pts * 0.25)) } };
+      else pay = { points: { pts: cash * 4 }, partner: { pts: cash * 16 }, cash: { cash, was: pk.was || null } };
+      const isCart = variant === 'cart';
+      base = {
+        ...base,
+        img: pk.img || '', imgW: pk.fill ? '100%' : (pk.logo ? '46%' : '78%'), imgH: pk.fill ? '100%' : (pk.logo ? '46%' : '86%'), imgFit: pk.fill ? 'cover' : 'contain',
+        type: pk.type || base.type, hasExclusive: pk.exclusive === 'Platinum',
+        brand: pk.brand || base.brand, brandMono: String(pk.brand || '?').charAt(0).toUpperCase(), brandBg: '#3A3F45',
+        title: pk.title,
+        where: isCart ? base.where : (pk.brand || 'ร้านค้า') + ' สาขาที่ร่วมรายการ',
+        remaining: hash % 2 === 0 ? 120 + (hash % 360) : 1200, total: 2000,
+        likes: 300 + (hash * 37) % 2400,
+        free: !!pk.free,
+        pay,
+        desc: isCart ? pk.title + ' จาก ' + pk.brand + ' สินค้าของแท้ จัดส่งฟรีทั่วประเทศ สำหรับลูกค้า AIS ที่แลกผ่าน myAIS'
+                     : pk.title + ' จาก ' + pk.brand + ' สิทธิพิเศษสำหรับลูกค้า AIS แลกผ่าน myAIS แล้วใช้ที่สาขาที่ร่วมรายการได้ทันที',
+        limit: isCart ? base.limit : '1 สิทธิ์ / หมายเลข / เดือน',
+        terms: isCart ? [
+          'จำกัดสูงสุด 2 ชิ้นต่อหมายเลข ตลอดระยะเวลารายการ',
+          'จัดส่งฟรีทั่วประเทศ ภายใน 3–5 วันทำการหลังชำระสำเร็จ',
+          'รับประกันสินค้าตามเงื่อนไขของผู้ผลิต',
+          'เปลี่ยนหรือคืนสินค้าได้ภายใน 7 วัน เฉพาะกรณีสินค้าชำรุดจากการผลิต',
+          'คะแนนและเงินที่ชำระแล้ว คืนตามนโยบายการคืนสินค้าเท่านั้น',
+          'กรณีใช้คะแนนพาร์ตเนอร์ เป็นไปตามอัตราแลกและเงื่อนไขของพาร์ตเนอร์นั้น',
+          'สินค้ามีจำนวนจำกัด AIS ขอสงวนสิทธิ์ในการเปลี่ยนแปลงเงื่อนไขโดยไม่ต้องแจ้งล่วงหน้า',
+        ] : [
+          'สิทธิ์สำหรับลูกค้า AIS ที่มีคะแนนเพียงพอ และเข้าสู่ระบบ myAIS ด้วยหมายเลขที่แลก',
+          'จำกัด 1 สิทธิ์ต่อหมายเลขต่อเดือน ตลอดระยะเวลารายการ',
+          'ไม่สามารถใช้ร่วมกับส่วนลด โปรโมชัน หรือสิทธิพิเศษอื่นของร้านค้าได้',
+          'ใช้ได้ที่สาขาที่ร่วมรายการ ตามที่ร้านค้ากำหนด',
+          'eCoupon มีอายุ 30 วันนับจากวันที่แลก เมื่อหมดอายุแล้วไม่สามารถขยายเวลาหรือคืนคะแนนได้',
+          'คะแนนหรือเงินที่ใช้แลกแล้ว ไม่สามารถยกเลิก คืน หรือเปลี่ยนเป็นเงินสดได้',
+          'กรณีใช้คะแนนพาร์ตเนอร์ เป็นไปตามอัตราแลกและเงื่อนไขของพาร์ตเนอร์นั้น',
+          'AIS และร้านค้าขอสงวนสิทธิ์ในการเปลี่ยนแปลงเงื่อนไขโดยไม่ต้องแจ้งให้ทราบล่วงหน้า',
+        ],
+      };
+    }
+    const eligible = !base.hasExclusive || num.tier === 'Platinum';
+    const r = {
+      ...base,
+      hasImg: !!base.img, noImg: !base.img,
+      steps: base.steps.map((text, i) => ({ n: i + 1, text })),
+      terms: base.terms.map((text) => ({ text })),
+    };
+
+    // quantity
+    const qty = Math.min(s.qty ?? 1, r.maxQty);
+
+    // pay options
+    const priceStr = (p, q) => {
+      const parts = [];
+      if (p.pts) parts.push(fmt(p.pts * q) + ' คะแนน');
+      if (p.cash) parts.push(fmt(p.cash * q) + ' บาท');
+      return parts.join(' + ');
+    };
+    const OPTS_ALL = [
+      { id: 'points', name: 'AIS Points', mono: 'P', iconBg: '#E6007E', iconSize: 16, bal: BAL, balLabel: 'มี ' + fmt(BAL) + ' คะแนน', linked: false },
+      { id: 'partner', name: 'The 1', mono: 'T1', iconBg: '#3A3F45', iconSize: 12, bal: PARTNER_BAL, balLabel: 'มี ' + fmt(PARTNER_BAL) + ' คะแนน', linked: true },
+      { id: 'cash', name: 'เงินสด / บัตร', mono: '฿', iconBg: '#2F7D14', iconSize: 16, bal: Infinity, balLabel: 'บัตรเครดิต · พร้อมเพย์', linked: false },
+    ];
+    const OPTS = OPTS_ALL.filter((o) => r.pay[o.id]);
+    const enough = (o) => !r.pay[o.id].pts || r.pay[o.id].pts * qty <= o.bal;
+    const firstOk = (OPTS.find((o) => enough(o)) || OPTS[OPTS.length - 1]).id;
+    let payId = s.payId ?? 'points';
+    if (!OPTS.find((o) => o.id === payId) || !enough(OPTS.find((o) => o.id === payId))) payId = firstOk;
+    const payOpts = OPTS.map((o) => {
+      const ok = enough(o);
+      const on = o.id === payId;
+      const p = r.pay[o.id];
+      return {
+        ...o,
+        name: p.free ? 'สิทธิ์ฟรี' : o.name,
+        price: p.free ? 'ฟรี' : priceStr(p, qty),
+        hasWas: !!p.was, was: p.was ? fmt(p.was * qty) + ' บาท' : '',
+        sub: p.free ? 'ไม่ใช้คะแนน' : (ok ? o.balLabel : 'คะแนนไม่พอ · ' + o.balLabel),
+        short: !ok,
+        subColor: ok ? '#6A6A6A' : '#C2410C',
+        checked: on ? 'true' : 'false',
+        ariaDisabled: ok ? 'false' : 'true',
+        ring: on ? '7px solid #151515' : '1.5px solid #B0B0B0',
+        border: on ? '1.5px solid #151515' : '1px solid #E3E8E4',
+        bg: on ? '#FAFDF2' : '#FFFFFF',
+        cursor: ok ? 'pointer' : 'not-allowed',
+        opacity: ok ? 1 : 0.55,
+        pick: () => { if (ok) this.setState({ payId: o.id }); },
+        iconSmall: o.iconSize === 16 ? 14 : 11,
+      };
+    });
+    const sel = payOpts.find((o) => o.id === payId);
+    const selPts = (r.pay[payId].pts || 0) * qty;
+    const usesAisPoints = payId === 'points';
+    const isCash = payId === 'cash';  // paying money → it's a purchase, not a redemption
+
+    // remaining: show only under 500
+    const showRemaining = r.remaining < 500;
+
+    // toast
+    const showToast = (msg) => {
+      clearTimeout(this._toastT);
+      this.setState({ toast: msg });
+      this._toastT = setTimeout(() => this.setState({ toast: '' }), 2200);
+    };
+
+    // like
+    const liked = !!s.liked;
+    const cartCount = s.cartCount ?? 0;
+    const scrolled = !!s.scrolled;
+    const stage = s.stage ?? 'closed';  // closed | confirm | done
+
+    return {
+      r, qty,
+      // asset number
+      num, nums,
+      numsOpen: !!s.numsOpen,
+      pm: sel,
+      numBorder: r.hasQty ? '1px solid #EEF1EE' : 'none',
+      stepsOpen: !!s.stepsOpen,
+      stepsExpanded: s.stepsOpen ? 'true' : 'false',
+      stepsRot: s.stepsOpen ? 180 : 0,
+      toggleSteps: () => this.setState({ stepsOpen: !s.stepsOpen }),
+      openNums: () => this.setState({ numsOpen: true }),
+      closeNums: () => this.setState({ numsOpen: false }),
+      notEligible: !eligible,
+      ctaLabel: r.free ? 'รับสิทธิ์ฟรี' : (isCash ? 'ซื้อเลย' : 'แลกเลย'),
+      confirmTitle: r.free ? 'ยืนยันรับสิทธิ์' : (isCash ? 'ยืนยันการซื้อ' : 'ยืนยันการแลก'),
+      confirmNote: isCash ? 'ชำระผ่านบัตรเครดิตหรือพร้อมเพย์ในขั้นตอนถัดไป' : 'เมื่อยืนยันแล้ว ไม่สามารถยกเลิกหรือคืนคะแนนได้',
+      doneTitle: isCash ? 'ซื้อสำเร็จ' : r.doneTitle,
+      ctaBg: eligible ? '#C8F069' : '#E9EBE6', ctaFg: eligible ? '#151515' : '#8A9096',
+      ctaCursor: eligible ? 'pointer' : 'not-allowed',
+      ctaShadow: eligible ? '0 6px 14px -8px rgba(110,150,20,0.6)' : 'none',
+      cartBorder: eligible ? '#222222' : '#D5DCD7', cartFg: eligible ? '#222222' : '#8A9096',
+      // like / share
+      likePressed: liked ? 'true' : 'false',
+      likeColor: liked ? '#E5484D' : '#222222',
+      likeFill: liked ? '#E5484D' : 'none',
+      likeCount: fmt(r.likes + (liked ? 1 : 0)),
+      toggleLike: () => this.setState({ liked: !liked }),
+      share: () => showToast('คัดลอกลิงก์แล้ว'),
+      // info
+      showRemaining,
+      remainingFmt: fmt(r.remaining), totalFmt: fmt(r.total),
+      remainingPct: Math.round((r.remaining / r.total) * 100),
+      limitBorder: showRemaining ? '1px solid #EEF1EE' : 'none',
+      // qty
+      inc: () => this.setState({ qty: Math.min(qty + 1, r.maxQty) }),
+      dec: () => this.setState({ qty: Math.max(qty - 1, 1) }),
+      incColor: qty >= r.maxQty ? '#B0B5B1' : '#222222',
+      decColor: qty <= 1 ? '#B0B5B1' : '#222222',
+      // pay
+      payOpts,
+      payName: sel.name,
+      payLabel: 'ชำระด้วย ' + sel.name + (qty > 1 ? ' · ' + qty + ' ชิ้น' : ''),
+      payTotal: sel.price,
+      showBalanceAfter: usesAisPoints,
+      balanceAfter: fmt(BAL - selPts) + ' คะแนน',
+      // terms
+      termsOpen: !!s.termsOpen,
+      termsExpanded: s.termsOpen ? 'true' : 'false',
+      termsRot: s.termsOpen ? 180 : 0,
+      toggleTerms: () => this.setState({ termsOpen: !s.termsOpen }),
+      // cart
+      cartCount, hasCartItems: cartCount > 0,
+      addToCart: () => { if (!eligible) return; this.setState({ cartCount: cartCount + qty }); showToast('เพิ่มลงตะกร้าแล้ว ' + qty + ' ชิ้น'); },
+      // toast
+      hasToast: !!s.toast, toast: s.toast || '',
+      toastBottom: 146,
+      // sheet
+      sheetOpen: stage !== 'closed',
+      confirming: stage === 'confirm',
+      done: stage === 'done',
+      openConfirm: () => { if (eligible) this.setState({ stage: 'confirm' }); },
+      confirm: () => this.setState({ stage: 'done' }),
+      using: stage === 'use',
+      codeTabs: [['qr', 'QR Code'], ['barcode', 'Barcode'], ['code', 'Code']].map(([id, label]) => {
+        const on = (s.codeView ?? 'qr') === id;
+        return { id, label, selected: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#151515' : '#4A5058', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', pick: () => this.setState({ codeView: id }) };
+      }),
+      showQr: (s.codeView ?? 'qr') === 'qr',
+      showBarcode: s.codeView === 'barcode',
+      showCode: s.codeView === 'code',
+      copyCode: () => showToast('คัดลอกโค้ดแล้ว'),
+      useNow: () => this.setState({ stage: 'use', codeView: 'qr' }),
+      keepLater: () => { this.setState({ stage: 'closed' }); showToast('เก็บไว้ในคูปองของฉันแล้ว'); },
+      closeSheet: () => this.setState({ stage: 'closed' }),
+      // header
+      onScroll: (e) => { const el = e && (e.currentTarget || e.target); const y = el && el.scrollTop ? el.scrollTop : 0; if ((y > 250) !== scrolled) this.setState({ scrolled: y > 250 }); },
+      headerBg: scrolled ? 'rgba(252,252,252,0.94)' : 'rgba(252,252,252,0)',
+      headerBlur: scrolled ? 'blur(20px)' : 'none',
+      headerBorder: scrolled ? '#E3E8E4' : 'transparent',
+      titleOpacity: scrolled ? 1 : 0,
+      bottomPad: 140,
+    };
+  }
+}
+</script>
+</body>
+</html>
