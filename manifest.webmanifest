@@ -1,0 +1,13 @@
+{
+  "name": "myAIS Privilege",
+  "short_name": "myAIS Privilege",
+  "start_url": "project/Main.dc.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#FCFCFC",
+  "theme_color": "#FCFCFC",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

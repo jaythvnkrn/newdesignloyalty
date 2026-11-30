@@ -24,6 +24,17 @@
     'fa01bc51353aaaa2ecc6a1c4fd2576b1': 'myais-icon.png'
   };
 
+  // Phone-friendly head: real device width, edge-to-edge, and "Add to Home Screen" runs full screen.
+  document.write(
+    '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">' +
+    '<meta name="apple-mobile-web-app-capable" content="yes">' +
+    '<meta name="mobile-web-app-capable" content="yes">' +
+    '<meta name="apple-mobile-web-app-status-bar-style" content="default">' +
+    '<meta name="theme-color" content="#FCFCFC">' +
+    '<link rel="manifest" href="../manifest.webmanifest">' +
+    '<link rel="apple-touch-icon" href="../assets/icon-192.png">'
+  );
+
   // Stop the HTML parser here: the rest of this file arrives as raw text,
   // so the template is never rendered (or its {{holes}} fetched) as live HTML.
   document.write('<plaintext id="__dc_src" style="display:none">');
@@ -295,15 +306,22 @@
   }
 
   // ------------------------------------------------------------- page frame
+  // Desktop: the phone sits centred and scaled to fit the window (no page scroll).
+  // Phone (or narrow window): the screen fills the whole viewport, full screen.
   function frame() {
     var embedded = window.self !== window.top;
     var css = document.createElement('style');
     css.textContent = embedded
-      ? 'html,body{margin:0;background:transparent}#dc-stage{width:402px;height:874px}'
-      : 'html,body{margin:0;min-height:100%;background:#E9ECEF}' +
-        '#dc-stage{display:flex;justify-content:center;align-items:flex-start;padding:16px 0}' +
-        '#dc-frame{width:402px;height:874px;border-radius:56px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 10px #1C1D20}' +
-        '@media (max-width:520px){#dc-stage{padding:0}#dc-frame{border-radius:0;box-shadow:none}}';
+      ? 'html,body{margin:0;background:transparent}#dc-stage{width:402px;height:874px}#dc-frame{width:402px;height:874px}'
+      : 'html,body{margin:0;height:100%;overflow:hidden;background:#E9ECEF;overscroll-behavior:none}' +
+        '#dc-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}' +
+        '#dc-frame{position:relative;width:402px;height:874px;flex:none;border-radius:56px;overflow:hidden;background:#FCFCFC;' +
+        'box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 10px #1C1D20}' +
+        // let the 402x874 artboard roots stretch to the frame height
+        '#dc-frame div[style*="height: 874px"]{height:100% !important}' +
+        'html.dc-phone,html.dc-phone body{background:#FCFCFC}' +
+        'html.dc-phone #dc-stage{align-items:flex-start;justify-content:flex-start}' +
+        'html.dc-phone #dc-frame{border-radius:0;box-shadow:none}';
     document.head.appendChild(css);
     var stage = document.createElement('div');
     stage.id = 'dc-stage';
@@ -313,12 +331,26 @@
     document.body.appendChild(stage);
     function fit() {
       if (embedded) return;
-      var small = window.innerWidth <= 520;
-      var z = small ? window.innerWidth / 402 : Math.min(1, (window.innerHeight - 52) / 874);
-      fr.style.zoom = String(Math.max(0.4, z));
+      var vv = window.visualViewport;
+      var vw = vv ? vv.width : window.innerWidth;
+      var vh = vv ? vv.height : window.innerHeight;
+      var phone = vw <= 540 || (vw < vh && Math.min(vw, vh) <= 820 && ('ontouchstart' in window));
+      document.documentElement.classList.toggle('dc-phone', phone);
+      var z;
+      if (phone) {
+        z = vw / 402;
+        fr.style.zoom = String(z);
+        fr.style.height = (vh / z) + 'px';
+      } else {
+        z = Math.min(1, (vh - 48) / 874, (vw - 48) / 402);
+        fr.style.zoom = String(Math.max(0.35, z));
+        fr.style.height = '874px';
+      }
     }
     fit();
     window.addEventListener('resize', fit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
     return fr;
   }
 

@@ -2,65 +2,12 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>myAIS Privilege — New Loyalty prototype</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
-<style>
-  :root { --scale: 0.62; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #F3F5F2; color: #222222; font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  header { max-width: 1440px; margin: 0 auto; padding: 48px 32px 8px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
-  h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -0.01em; }
-  header p { margin: 6px 0 0; color: #4A5058; font-size: 15px; }
-  .play { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: #C8F069; color: #151515; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 8px 18px -10px rgba(110,150,20,.8); }
-  .play:hover { background: #BCE65A; }
-  main { max-width: 1440px; margin: 0 auto; padding: 24px 32px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(402px * var(--scale)), 1fr)); gap: 40px 28px; }
-  figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .phone { position: relative; width: calc(402px * var(--scale)); height: calc(874px * var(--scale)); border-radius: calc(56px * var(--scale)); overflow: hidden; background: #FFFFFF; box-shadow: 0 18px 40px -18px rgba(0,0,0,.35), 0 0 0 6px #1C1D20; }
-  .phone iframe { position: absolute; top: 0; left: 0; width: 402px; height: 874px; border: 0; transform: scale(var(--scale)); transform-origin: 0 0; }
-  figcaption { display: flex; flex-direction: column; gap: 4px; }
-  figcaption b { font-size: 15px; font-weight: 600; }
-  figcaption a { font-size: 13px; color: #222222; }
-  footer { max-width: 1440px; margin: 0 auto; padding: 0 32px 48px; color: #6A6A6A; font-size: 13px; line-height: 1.6; }
-  @media (max-width: 520px) { :root { --scale: 0.8; } header, main, footer { padding-left: 20px; padding-right: 20px; } main { justify-items: center; } }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>myAIS Privilege — Home</title>
+<meta http-equiv="refresh" content="0; url=project/Main.dc.html">
+<script>location.replace('project/Main.dc.html' + location.search);</script>
 </head>
 <body>
-<header>
-  <div>
-    <h1>myAIS Privilege — New Loyalty</h1>
-    <p>ต้นแบบ UI แอป myAIS (iPhone 18 Pro · 402×874) · Beyond Telco, Beyond Loyalty</p>
-  </div>
-  <a class="play" href="project/Main.dc.html">▶ เปิด Prototype</a>
-</header>
-<main>
-  <figure>
-    <div class="phone"><iframe src="project/Main.dc.html" title="Home Privilege" loading="lazy"></iframe></div>
-    <figcaption><b>1 · Home Privilege</b><a href="project/Main.dc.html">เปิดเต็มจอ</a></figcaption>
-  </figure>
-  <figure>
-    <div class="phone"><iframe src="project/Scrolled.dc.html" title="Home เลื่อนลง" loading="lazy"></iframe></div>
-    <figcaption><b>2 · เลื่อนลง: Sticky header ย่อ</b><a href="project/Scrolled.dc.html">เปิดเต็มจอ</a></figcaption>
-  </figure>
-  <figure>
-    <div class="phone"><iframe src="project/Switcher.dc.html" title="สลับเบอร์" loading="lazy"></iframe></div>
-    <figcaption><b>3 · สลับเบอร์ (bottom sheet)</b><a href="project/Switcher.dc.html">เปิดเต็มจอ</a></figcaption>
-  </figure>
-  <figure>
-    <div class="phone"><iframe src="project/TierBenefits.dc.html" title="ระดับสมาชิก & สิทธิประโยชน์" loading="lazy"></iframe></div>
-    <figcaption><b>4 · ระดับสมาชิก &amp; สิทธิประโยชน์</b><a href="project/TierBenefits.dc.html">เปิดเต็มจอ</a></figcaption>
-  </figure>
-  <figure>
-    <div class="phone"><iframe src="project/RewardDetail.dc.html" title="รายละเอียดสิทธิพิเศษ หน้าร้าน" loading="lazy"></iframe></div>
-    <figcaption><b>5 · รายละเอียดสิทธิพิเศษ — แลกเลย (หน้าร้าน)</b><a href="project/RewardDetail.dc.html">เปิดเต็มจอ</a></figcaption>
-  </figure>
-  <figure>
-    <div class="phone"><iframe src="project/RewardDetailCart.dc.html" title="รายละเอียดสิทธิพิเศษ ออนไลน์" loading="lazy"></iframe></div>
-    <figcaption><b>6 · รายละเอียดสิทธิพิเศษ — ตะกร้า + แลกเลย (ออนไลน์)</b><a href="project/RewardDetailCart.dc.html">เปิดเต็มจอ</a></figcaption>
-  </figure>
-</main>
-<footer>
-  ข้อมูลราคา คะแนน เงื่อนไข และโค้ดคูปองทั้งหมดเป็นตัวอย่าง · QR code และ Barcode เป็นลายจำลอง · ฟอนต์ DB Helvethaica X แสดงเมื่อเครื่องมีฟอนต์ติดตั้ง (สำรอง: Noto Sans Thai)
-</footer>
+<p><a href="project/Main.dc.html">เปิด Home Privilege</a> · <a href="screens.html">ดูทุกหน้าจอ</a></p>
 </body>
 </html>
