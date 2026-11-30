@@ -95,7 +95,7 @@ body{margin:0}
             <span style="width: 56px; flex: none; font-size: 13px; color: #6A6A6A;">เบอร์</span>
             <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;">
               <span style="font-size: 15px; font-weight: 600; white-space: nowrap;">{{num.number}}</span>
-              <span style="display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08); background: {{num.card}}; color: {{num.ink}}; font-size: 12px; font-weight: 700; white-space: nowrap;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{num.tier}}</span>
+              <span style="display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; box-sizing: border-box; border-radius: 999px; border: none; background: {{num.card}}; color: {{num.ink}}; font-size: 12px; font-weight: 500; white-space: nowrap;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{num.tier}}</span>
             </span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6A6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="m9 18 6-6-6-6"></path></svg>
           </button>
@@ -246,7 +246,7 @@ body{margin:0}
               <span aria-hidden="true" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
                 <span style="display: flex; align-items: center; gap: 8px;">
                   <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">{{n.number}}</span>
-                  <span style="display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08); background: {{n.card}}; color: {{n.ink}}; font-size: 12px; font-weight: 700; white-space: nowrap;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{n.tier}}</span>
+                  <span style="display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px 0 5px; box-sizing: border-box; border-radius: 999px; border: none; background: {{n.card}}; color: {{n.ink}}; font-size: 12px; font-weight: 500; white-space: nowrap;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{n.tier}}</span>
                 </span>
                 <span style="font-size: 13px; color: #6A6A6A; white-space: nowrap;">{{n.label}} · {{n.pointsFmt}} คะแนน</span>
               </span>
@@ -365,10 +365,11 @@ class Component extends DCLogic {
     const variant = this.props.variant ?? 'redeem';
     // asset numbers (same 5 as Home's switcher)
     const PILL = {
-      Platinum: { card: 'linear-gradient(120deg, #C3C7CE 0%, #EDEEF1 55%, #B8BCC4 100%)', ink: '#1F2226' },
-      Gold: { card: 'linear-gradient(120deg, #CDB077 0%, #F2E3BC 55%, #D8BF85 100%)', ink: '#2A1F0A' },
-      Emerald: { card: 'linear-gradient(120deg, #4DB384 0%, #BFEBD5 55%, #6CC49B 100%)', ink: '#0B2E1F' },
-      Classic: { card: 'linear-gradient(120deg, #6E9BE0 0%, #D3E3FB 55%, #8FB3EA 100%)', ink: '#0E2246' },
+      Platinum: { card: 'linear-gradient(110deg, #CDCECD 0%, #ECEDEC 58%, #CDCECC 100%)', ink: '#1F2226' },
+      Gold: { card: 'linear-gradient(110deg, #E0BC56 0%, #F7E09E 58%, #E0BC56 100%)', ink: '#2A1F0A' },
+      Emerald: { card: 'linear-gradient(110deg, #5EAB5E 0%, #A7E595 58%, #5DAA5D 100%)', ink: '#0B2E1F' },
+      Classic: { card: 'linear-gradient(110deg, #CFEF55 0%, #F1FFBA 58%, #CFEF53 100%)', ink: '#1E2A06' },
+      Fibre: { card: 'linear-gradient(120deg, #7DC241 0%, #7DC241 62%, #DA971F 100%)', ink: '#10230A' },
     };
     const NUMS = [
       { id: 'n1', label: 'มือถือรายเดือน', number: '092-xxx-9991', tier: 'Platinum', points: 12480 },

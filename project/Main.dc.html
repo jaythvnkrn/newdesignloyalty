@@ -64,7 +64,7 @@ body{margin:0}
             </span>
           </div>
           <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0 0;">
-            <button aria-label="{{num.pointsFmt}} คะแนน ดูประวัติคะแนน" style="min-width: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; border: none; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">{{num.pointsFmt}}</span>
+            <button aria-label="{{num.pointsFmt}} คะแนน ดูประวัติคะแนน" style="min-width: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; border: none; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;"><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums">{{pointsCount}}</span>
               <span style="font-size: 13px; font-weight: 500">คะแนน</span>
             </button>
             <a href="TierBenefits.dc.html" style="flex: none; display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 8px 0 12px; box-sizing: border-box; border-radius: 999px; border: 1px solid {{num.t.pillBorder}}; background: {{num.t.pillBg}}; font: inherit; font-size: 12px; font-weight: 600; color: inherit; white-space: nowrap; text-decoration: none; cursor: pointer;">สิทธิประโยชน์คุณ<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
@@ -73,27 +73,9 @@ body{margin:0}
 
         <!-- status tiles: tier progress + expiring points (expiry tile only inside its 60-day window) -->
         <div style="display: grid; grid-template-columns: {{num.statusCols}}; gap: 8px;">
-          <div style="min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 12px; border-radius: 14px; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222;">
-            <span style="display: flex; align-items: baseline; justify-content: space-between; gap: 6px;">
-              <span style="font-size: 12px; color: #4A5058; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">สู่ {{num.next}}</span>
-              <span style="flex: none; font-size: 12px; font-weight: 600; color: #4A5058;">{{num.pct}}%</span>
-            </span>
-            <span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">อีก {{num.needFmt}} คะแนน</span>
-            <span role="progressbar" aria-label="ความคืบหน้าสู่ {{num.next}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{num.pct}}" style="position: relative; display: block; height: 4px; border-radius: 999px; overflow: hidden; background: {{accentTrack}};">
-              <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{num.barW}}%; border-radius: 999px; background: {{barFill}}; transition: {{barTransition}};"></span>
-            </span>
-          </div>
+          
           <sc-if value="{{num.hasExp}}" hint-placeholder-val="{{true}}">
-            <button style="min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 12px; border-radius: 14px; border: 1px solid #E3E8E4; background: #FFFFFF; font: inherit; color: #222222; text-align: left; cursor: pointer;">
-              <span style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #4A5058; white-space: nowrap;">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-                  ใกล้หมดอายุ
-                </span>
-                <span style="flex: none; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;">ใช้เลย</span>
-              </span>
-              <span style="font-size: 13px; font-weight: 600; color: #C2410C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{num.expiring}} คะแนน · {{num.expDays}} วัน</span>
-            </button>
+            
           </sc-if>
         </div>
         </div>
@@ -508,7 +490,7 @@ body{margin:0}
               <span aria-hidden="true" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
                 <span style="display: flex; align-items: center; gap: 8px; min-width: 0;">
                   <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">{{n.number}}</span>
-                  <span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08); background: {{n.t.card}}; color: {{n.t.ink}}; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);">
+                  <span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 6px; box-sizing: border-box; border-radius: 999px; border: none; background: {{n.seg.bg}}; color: {{n.seg.ink}}; font-size: 12px; font-weight: 500; white-space: nowrap;">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="{{n.t.icon}}"></path></svg>{{n.t.short}}
                   </span>
                 </span>
@@ -597,11 +579,22 @@ class Component extends DCLogic {
     // flash deal countdown: ends 2:14:37 after open, ticks every second
     this._flashEnd = Date.now() + ((2 * 60 + 14) * 60 + 37) * 1000;
     this._tick = setInterval(() => this.setState({ tick: Date.now() }), 1000);
+    // points count up once on first open (skipped for reduced motion)
+    if (!this._reduce) {
+      const start = Date.now() + 250;
+      const step = () => {
+        const t = Math.min(1, Math.max(0, (Date.now() - start) / 700));
+        this.setState({ countT: t });
+        if (t < 1) this._countT = setTimeout(step, 40);
+      };
+      this._countT = setTimeout(step, 250);
+    }
   }
   componentWillUnmount() {
     clearTimeout(this._barTimer);
     clearTimeout(this._sheetT);
     clearInterval(this._tick);
+    clearTimeout(this._countT);
   }
   renderVals() {
     if (this._reduce === undefined) {
@@ -672,11 +665,20 @@ class Component extends DCLogic {
     ];
     const barIn = !!s.barIn;
     const numId = s.numId ?? 'n1';
+    // segment pills in the number switcher (designer palette); AIS Fibre numbers get their own green-orange
+    const SEG = {
+      Platinum: { bg: 'linear-gradient(110deg, #CDCECD 0%, #ECEDEC 58%, #CDCECC 100%)', ink: '#1F2226' },
+      Gold: { bg: 'linear-gradient(110deg, #E0BC56 0%, #F7E09E 58%, #E0BC56 100%)', ink: '#2A1F0A' },
+      Emerald: { bg: 'linear-gradient(110deg, #5EAB5E 0%, #A7E595 58%, #5DAA5D 100%)', ink: '#0B2E1F' },
+      Classic: { bg: 'linear-gradient(110deg, #CFEF55 0%, #F1FFBA 58%, #CFEF53 100%)', ink: '#1E2A06' },
+      Fibre: { bg: 'linear-gradient(120deg, #7DC241 0%, #7DC241 62%, #DA971F 100%)', ink: '#10230A' },
+    };
     const nums = rawNums.map((n) => {
       const selected = n.id === numId;
       return {
         ...n,
         t: tiers[n.tier],
+        seg: SEG[n.tier],  // AIS Fibre uses its tier colour, same as mobile
         mobile: !n.fibre,
         // expiry alert shows only inside the alert window (60 days); otherwise it lives in ประวัติคะแนน
         hasExp: n.expiring !== '0' && n.expDays != null && n.expDays <= 60,
@@ -692,6 +694,11 @@ class Component extends DCLogic {
       };
     });
     const num = nums.find((n) => n.selected) || nums[0];
+    // running number for the points on the card (ease-out, runs once)
+    const countT = this._reduce ? 1 : ((this.state && this.state.countT) ?? 0);
+    // small nudge only: rolls up the last ~3% (at least 30 points) into the real total
+    const countFrom = Math.max(0, num.points - Math.max(30, Math.round(num.points * 0.03)));
+    const pointsCount = Math.round(countFrom + (num.points - countFrom) * (1 - Math.pow(1 - countT, 3))).toLocaleString('en-US');
 
     // ---- overlays / scroll ----
     const sheetOpen = s.sheetOpen ?? (ps === 'switcher');
@@ -1103,6 +1110,7 @@ class Component extends DCLogic {
 
     return {
       accent, accentSoft, accentTint, accentTrack, accentLight, onAccent, accentInk, softBg, softFg, barFill, flashFill, positive, heroWash,
+      pointsCount,
       nums, num,
       barTransition: this._reduce ? 'none' : 'width 1.6s cubic-bezier(.22,1.2,.36,1)',
       sheetOpen,

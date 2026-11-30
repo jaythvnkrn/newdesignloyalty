@@ -28,27 +28,26 @@ body{margin:0}
 
       <!-- ---------- 1. MEMBERSHIP CARD: name, expiry, QR ---------- -->
       <section aria-label="บัตรสมาชิก Serenade" style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px;">
-        <div style="position: relative; height: 184px; box-sizing: border-box; padding: 16px 16px 14px; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: #1F2226; background: {{plat.card}}; border: 1px solid rgba(0,0,0,0.08); text-shadow: 0 1px 0 rgba(255,255,255,0.5); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(0,0,0,0.12), 0 18px 30px -20px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.08);">
+        <div style="position: relative; height: 148px; box-sizing: border-box; padding: 13px 14px 12px; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: #1F2226; background: {{plat.card}}; border: 1px solid rgba(0,0,0,0.08); text-shadow: 0 1px 0 rgba(255,255,255,0.5); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(0,0,0,0.12), 0 18px 30px -20px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.08);">
           <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; background: {{plat.pattern}}; -webkit-mask-image: {{plat.patternMask}}; mask-image: {{plat.patternMask}}; pointer-events: none;"></span>
           <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
-            <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px;">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 1px;">
               <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #2E3237;">AIS SERENADE</span>
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.1;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>PLATINUM
+              <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 17px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.1;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>PLATINUM
               </span>
             </div>
-            <button onClick="{{openQr}}" aria-label="แสดง QR code รับสิทธิ์" style="flex: none; width: 78px; height: 78px; box-sizing: border-box; padding: 7px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06); background: #FFFFFF; box-shadow: 0 4px 12px -6px rgba(0,0,0,0.25); cursor: pointer; display: flex; align-items: center; justify-content: center;">
-              <svg width="62" height="62" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg>
+            <button onClick="{{openQr}}" aria-label="แสดง QR code รับสิทธิ์" style="flex: none; width: 62px; height: 62px; box-sizing: border-box; padding: 5px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.06); background: #FFFFFF; box-shadow: 0 4px 12px -6px rgba(0,0,0,0.25); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+              <svg width="50" height="50" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg>
             </button>
           </div>
           <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;">
-            <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
-              <span style="font-size: 18px; font-weight: 600; white-space: nowrap;">คุณธนกร แสนศรี</span>
-              <span style="font-size: 13px; color: #2E3237; white-space: nowrap;">092-xxx-9991 · สมาชิกตั้งแต่ 2561</span>
+            <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;"><span style="font-size: 16px; font-weight: 600; white-space: nowrap">คุณธนกร แสนศรี</span>
+              <span style="font-size: 12px; color: rgb(46, 50, 55); white-space: nowrap">092-xxx-9991</span>
             </div>
             <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
               <span style="font-size: 12px; font-weight: 500; color: #2E3237;">ใช้ได้ถึง</span>
-              <span style="font-size: 15px; font-weight: 700; white-space: nowrap;">31 มี.ค. 2570</span>
+              <span style="font-size: 14px; font-weight: 700; white-space: nowrap;">31 มี.ค. 2570</span>
             </div>
           </div>
         </div>
@@ -57,23 +56,22 @@ body{margin:0}
 
       <!-- ---------- 2. PROGRESS TO NEXT TIER + UPGRADE (compact) ---------- -->
       <section aria-labelledby="h-progress" style="padding: 0 20px;">
-        <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8E4;">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-            <h2 id="h-progress" style="margin: 0; font-size: 15px; font-weight: 600;">
+            <h2 id="h-progress" style="margin: 0; font-size: 14px; font-weight: 600;">
               <sc-if value="{{notReached}}" hint-placeholder-val="{{true}}">สู่ Platinum+ <span style="font-weight: 500; color: #4A5058;">· อีก {{needFmt}} คะแนน</span></sc-if>
               <sc-if value="{{reached}}" hint-placeholder-val="{{false}}"><span style="color: #2F7D14;">ถึงเกณฑ์ Platinum+ แล้ว</span></sc-if>
             </h2>
-            <span style="flex: none; font-size: 13px; font-weight: 600;">{{pct}}%</span>
+            <span style="flex: none; font-size: 12px; color: #6A6A6A; white-space: nowrap;"><b style="font-weight: 600; color: #222222;">{{totalFmt}}</b> / 20,480</span>
           </div>
-          <div role="progressbar" aria-label="ความคืบหน้าสู่ Platinum+" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="position: relative; height: 6px; border-radius: 999px; overflow: hidden; background: #E9EBE6;">
+          <div role="progressbar" aria-label="ความคืบหน้าสู่ Platinum+" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="position: relative; height: 5px; border-radius: 999px; overflow: hidden; background: #E9EBE6;">
             <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{barW}}%; border-radius: 999px; background: linear-gradient(90deg, #8FBF2A, #3E4A2A); transition: {{barTransition}};"></span>
           </div>
-          <span style="font-size: 12px; color: #6A6A6A;"><b style="font-weight: 600; color: #222222;">{{totalFmt}}</b> / 20,480 คะแนน</span>
-          <div style="display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #EEF1EE;">
-            <p style="flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.45; color: #4A5058;"><span style="display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-weight: 700;">พิเศษ</span>อัปเกรดแพ็กเกจ รับสิทธิ์ทันที</p>
-            <button style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"></path><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"></path></svg>
-              Upgrade to Platinum+
+          <div style="display: flex; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid #EEF1EE;">
+            <p style="flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.45; color: #4A5058; width: 178px"><span style="display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-weight: 700;">พิเศษ</span>อัปเกรดแพ็กเกจ รับสิทธิ์ทันที</p>
+            <button style="flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;">
+              
+              <span>อัปเกรดเป็น Platinum+</span>
             </button>
           </div>
         </div>
@@ -85,11 +83,9 @@ body{margin:0}
 
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
           <!-- Call Center -->
-          <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-              <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg></span>
-              <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: #EAF5E3; color: #2F7D14; font-size: 12px; font-weight: 600; white-space: nowrap;"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #2F7D14;"></span>24 ชม.</span>
-            </div>
+          <div style="display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4; overflow: hidden;">
+            <div aria-hidden="true" style="height: 92px; border-radius: 0; background: #EEF1EC; color: #9AA0A6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span style="font-size: 12px; font-weight: 500;">รอรูปภาพ</span></div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px;">
             <div style="display: flex; flex-direction: column; gap: 2px;">
               <span style="font-size: 15px; font-weight: 600;">Serenade Call Center</span>
               <span style="font-size: 12px; line-height: 1.4; color: #6A6A6A;">ทีมดูแลเฉพาะคุณ ไม่ต้องรอสาย</span>
@@ -98,25 +94,25 @@ body{margin:0}
               <button style="flex: 1; height: 36px; border-radius: 10px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>โทร</button>
               <button aria-label="แชทกับ Serenade" style="flex: none; width: 36px; height: 36px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5DCD7; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-4.9A8 8 0 1 1 21 12z"></path></svg></button>
             </div>
+            </div>
           </div>
           <!-- Parking -->
-          <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-              <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; font-family: -apple-system, system-ui, sans-serif;">P</span>
-              <span style="padding: 3px 8px; border-radius: 999px; background: #F3F6F4; font-size: 12px; font-weight: 600; white-space: nowrap;">เหลือ {{parkLeft}}/6</span>
-            </div>
+          <div style="display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4; overflow: hidden;">
+            <div aria-hidden="true" style="height: 92px; border-radius: 0; background: #EEF1EC; color: #9AA0A6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg><span style="font-size: 12px; font-weight: 500;">รอรูปภาพ</span></div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px;">
             <div style="display: flex; flex-direction: column; gap: 2px;">
-              <span style="font-size: 15px; font-weight: 600;">จอดรถฟรี 3 ชม.</span>
-              <span style="font-size: 12px; line-height: 1.4; color: #6A6A6A;">ห้างพาร์ตเนอร์ 15 แห่ง · ต่อเดือน</span>
+              <span style="font-size: 15px; font-weight: 600;">สำรองพื้นที่จอดรถ</span>
+              <span style="font-size: 12px; line-height: 1.4; color: #6A6A6A;">ห้างพาร์ตเนอร์ 15 แห่ง · ใช้ได้ไม่จำกัด</span>
             </div>
             <button onClick="{{openParking}}" style="margin-top: auto; height: 36px; border-radius: 10px; border: none; background: #222222; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3z"></path><path d="M21 14v7h-7"></path></svg>แสดง QR จอดรถ</button>
+            </div>
           </div>
         </div>
 
         <!-- Serenade Club booking -->
         <div style="display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4;">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #EEF8D4; color: #151515; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"></path><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"></path><path d="M5 19v2"></path><path d="M19 19v2"></path></svg></span>
+            <span aria-hidden="true" style="width: 64px; height: 64px; flex: none; border-radius: 12px; background: #EEF1EC; color: #9AA0A6; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg></span>
             <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
               <span style="font-size: 15px; font-weight: 600;">จองบริการ Serenade Club</span>
               <span style="font-size: 12px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">AIS Shop สยามพารากอน · 1.2 กม.</span>
@@ -146,25 +142,25 @@ body{margin:0}
           </sc-if>
         </div>
 
-        <!-- Event registration -->
+        <!-- Pre-booking (Serenade priority) -->
         <div style="display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8E4; overflow: hidden;">
           <div style="position: relative; height: 104px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #1F2226; background: radial-gradient(80% 140% at 0% 0%, rgba(200,240,105,0.75) 0%, transparent 60%), radial-gradient(70% 120% at 100% 100%, rgba(178,222,255,0.8) 0%, transparent 60%), linear-gradient(120deg, #E9ECEF, #F7F8F9);">
             <span aria-hidden="true" style="position: absolute; inset: 0; background: repeating-radial-gradient(circle at 100% 0%, rgba(255,255,255,0) 0 6px, rgba(255,255,255,0.6) 6px 7px, rgba(255,255,255,0) 7px 9px); -webkit-mask-image: radial-gradient(70% 120% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(70% 120% at 100% 0%, #000 0%, transparent 70%);"></span>
-            <span style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.85); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>SERENADE EXCLUSIVE</span>
-            <span style="position: relative; font-size: 18px; font-weight: 700; line-height: 1.2;">Serenade Private Concert Night</span>
+            <span style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.85); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>PRE-BOOKING</span>
+            <span style="position: relative; font-size: 18px; font-weight: 700; line-height: 1.2;">จองก่อนใคร iPhone 20</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px;">
             <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: #4A5058;">
-              <span>13 ธ.ค. 2569 · 19:00 น.</span>
-              <span>สยามพารากอน ฮอลล์</span>
+              <span>เปิดจองกลางเดือน ก.ย. 2570</span>
+              <span>AIS Shop · AIS Online Store</span>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
-              <span style="flex: 1; font-size: 12px; color: #6A6A6A;">เหลือ <b style="font-weight: 700; color: #C2410C;">{{seatsLeft}}</b> ที่นั่ง · ฟรีสำหรับ Platinum ขึ้นไป</span>
+              <span style="flex: 1; font-size: 12px; color: #6A6A6A;">เหลือ <b style="font-weight: 700; color: #C2410C;">{{seatsLeft}}</b> สิทธิ์ · เฉพาะ Platinum ขึ้นไป</span>
               <sc-if value="{{notRegistered}}" hint-placeholder-val="{{true}}">
-                <button onClick="{{register}}" style="flex: none; height: 36px; padding: 0 16px; border-radius: 999px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;">ลงทะเบียน</button>
+                <button onClick="{{register}}" style="flex: none; height: 36px; padding: 0 16px; border-radius: 999px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;">จองสิทธิ์</button>
               </sc-if>
               <sc-if value="{{registered}}" hint-placeholder-val="{{false}}">
-                <button onClick="{{unregister}}" aria-label="ลงทะเบียนแล้ว แตะเพื่อยกเลิก" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F7D14; background: #EAF5E3; color: #1E5A0C; font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>ลงทะเบียนแล้ว</button>
+                <button onClick="{{unregister}}" aria-label="จองสิทธิ์แล้ว แตะเพื่อยกเลิก" style="flex: none; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #2F7D14; background: #EAF5E3; color: #1E5A0C; font: inherit; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>จองแล้ว</button>
               </sc-if>
             </div>
           </div>
@@ -445,7 +441,7 @@ class Component extends DCLogic {
       qrOpen: !!s.qrOpen,
       openQr: () => this.setState({ qrOpen: true, qrMode: 'member' }),
       qrTitle: qrMode === 'parking' ? 'QR จอดรถฟรี' : 'QR รับสิทธิ์ Serenade',
-      qrLine1: qrMode === 'parking' ? 'จอดฟรี 3 ชม. · เหลือ 5/6 ครั้งเดือนนี้' : 'คุณธนกร แสนศรี · Platinum',
+      qrLine1: qrMode === 'parking' ? 'จอดฟรี 3 ชม. · ใช้ได้ไม่จำกัด' : 'คุณธนกร แสนศรี · Platinum',
       qrLine2: qrMode === 'parking' ? 'สแกนที่จุดชำระเงินลานจอด ก่อนออกจากห้าง' : 'แสดงให้พนักงานสแกน · รหัสรีเฟรชทุก 5 นาที',
       // services
       parkLeft: 5,
@@ -455,7 +451,7 @@ class Component extends DCLogic {
       book: () => this.setState({ booked: true }),
       cancelBook: () => this.setState({ booked: false }),
       registered, notRegistered: !registered,
-      seatsLeft: registered ? 23 : 24,
+      seatsLeft: registered ? 119 : 120,
       register: () => this.setState({ registered: true }),
       unregister: () => this.setState({ registered: false }),
       closeQr: () => this.setState({ qrOpen: false }),
