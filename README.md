@@ -3,8 +3,16 @@
 ต้นแบบ UI หน้า **Home Privilege** และหน้าที่เกี่ยวข้องของแอป myAIS (iOS, iPhone 18 Pro · 402×874)
 แนวคิด "Beyond Telco · Beyond Loyalty"
 
-**Live prototype (Claude Design canvas):** https://claude.ai/artifact/DnjNQqcXL5NAQqwpyyMz5R
-กด Play ที่หน้า Home เพื่อลองใช้ flow ทั้งหมด
+- **GitHub Pages:** https://jaythvnkrn.github.io/newdesignloyalty/ (หลังเปิด Pages ใน Settings)
+- **Claude Design canvas:** https://claude.ai/artifact/DnjNQqcXL5NAQqwpyyMz5R
+
+## เปิดเว็บด้วย GitHub Pages
+
+1. Settings → Pages
+2. Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save
+3. รอ 1–2 นาที แล้วเปิด https://jaythvnkrn.github.io/newdesignloyalty/
+
+หมายเหตุ: repo แบบ Private ต้องใช้แพ็กเกจ GitHub Pro/Team จึงเปิด Pages ได้ ถ้าเป็นบัญชีฟรีต้องเปลี่ยน repo เป็น Public ก่อน
 
 ## หน้าจอ
 
@@ -21,7 +29,8 @@
 
 ## หมายเหตุ
 
-- ไฟล์ `.dc.html` เป็นซอร์สของ Claude Design canvas — ต้องเปิดผ่าน canvas (ลิงก์ด้านบน) จึงจะรันได้ ไม่ใช่หน้าเว็บที่เปิดตรงจากไฟล์
+- ไฟล์ `.dc.html` เป็นซอร์สของ Claude Design canvas ส่วน `project/support.js` คือตัวรันแบบ standalone ที่ทำให้เปิดบนเว็บทั่วไป (GitHub Pages) ได้ ต้องเปิดผ่านเว็บเซิร์ฟเวอร์ ไม่ใช่ดับเบิลคลิกไฟล์
+- `index.html` คือหน้ารวมทั้ง 6 หน้าจอ
 - รูปในไฟล์อ้างอิงเป็น `/_blob/<id>` ที่โฮสต์บน canvas ส่วนสำเนารูปอยู่ในโฟลเดอร์ `assets/`:
 
 | `/_blob/` id | ไฟล์ใน `assets/` |
