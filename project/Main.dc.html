@@ -111,6 +111,34 @@ body{margin:0}
         </nav>
       </div>
 
+      <!-- ---------- CAMPAIGN BANNERS (swipe · auto-advance · pagination dots) ---------- -->
+      <section aria-label="แคมเปญ" aria-roledescription="carousel" style="display: flex; flex-direction: column; gap: 10px;">
+        <div data-banner-track="1" onScroll="{{onBannerScroll}}" onPointerDown="{{holdBanner}}" style="display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 0 20px; scrollbar-width: none;">
+          <sc-for list="{{banners}}" as="bn" hint-placeholder-count="4">
+            <div role="group" aria-roledescription="slide" aria-label="{{bn.aria}}" style="scroll-snap-align: start; position: relative; flex: none; width: 362px; height: 140px; box-sizing: border-box; padding: 14px 16px; border-radius: 20px; overflow: hidden; background: {{bn.bg}}; color: #151515; display: flex; flex-direction: column; justify-content: space-between;">
+              <span aria-hidden="true" style="position: absolute; right: -34px; bottom: -44px; width: 168px; height: 168px; border-radius: 50%; background: rgba(255,255,255,0.42);"></span>
+              <span aria-hidden="true" style="position: absolute; right: 22px; top: 50%; transform: translateY(-50%); width: 78px; height: 78px; border-radius: 24px; background: rgba(255,255,255,0.78); box-shadow: 0 8px 18px -12px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: {{bn.artColor}};">{{bn.art}}</span>
+              <span style="position: relative; display: flex; flex-direction: column; gap: 3px; max-width: 228px;">
+                <span style="align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,0.8); font-size: 12px; font-weight: 700;">{{bn.tag}}</span>
+                <span style="font-size: 17px; font-weight: 700; line-height: 1.25;">{{bn.title}}</span>
+                <span style="font-size: 13px; line-height: 1.35; color: #3A3F45;">{{bn.sub}}</span>
+              </span>
+              <sc-if value="{{bn.hasLink}}" hint-placeholder-val="{{false}}">
+                <a href="{{bn.href}}" style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 0 10px 0 12px; border-radius: 999px; background: #151515; color: #FFFFFF; font-size: 12px; font-weight: 600; text-decoration: none;">{{bn.cta}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+              </sc-if>
+              <sc-if value="{{bn.noLink}}" hint-placeholder-val="{{true}}">
+                <button style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 0 10px 0 12px; border-radius: 999px; border: none; background: #151515; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;">{{bn.cta}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div role="tablist" aria-label="เลือกแบนเนอร์" style="display: flex; justify-content: center; align-items: center; gap: 6px;">
+          <sc-for list="{{bannerDots}}" as="d" hint-placeholder-count="4">
+            <button role="tab" onClick="{{d.go}}" aria-selected="{{d.selected}}" aria-label="แบนเนอร์ {{d.n}} จาก {{bannerCount}}" style="width: {{d.w}}px; height: 6px; border-radius: 999px; border: none; padding: 0; background: {{d.bg}}; cursor: pointer; transition: width .25s ease, background .25s ease;"></button>
+          </sc-for>
+        </div>
+      </section>
+
       <!-- ---------- BIRTHDAY CAMPAIGN (thematic, pick 1 of 3) — hidden by default, toggle in Tweaks ---------- -->
       <sc-if value="{{showBirthday}}" hint-placeholder-val="{{false}}">
       <section aria-labelledby="h-bday" style="padding: 0 20px;">
@@ -579,6 +607,15 @@ class Component extends DCLogic {
     // flash deal countdown: ends 2:14:37 after open, ticks every second
     this._flashEnd = Date.now() + ((2 * 60 + 14) * 60 + 37) * 1000;
     this._tick = setInterval(() => this.setState({ tick: Date.now() }), 1000);
+    // campaign banners auto-advance (paused after a touch, off for reduced motion)
+    if (!this._reduce) {
+      this._bannerTimer = setInterval(() => {
+        if (this._bannerHold && Date.now() - this._bannerHold < 6000) return;
+        const n = this._bannerN || 1;
+        const cur = (this.state && this.state.bannerIdx) || 0;
+        if (this._goBanner) this._goBanner((cur + 1) % n);
+      }, 4500);
+    }
     // points count up once on first open (skipped for reduced motion)
     if (!this._reduce) {
       const start = Date.now() + 250;
@@ -595,6 +632,7 @@ class Component extends DCLogic {
     clearTimeout(this._sheetT);
     clearInterval(this._tick);
     clearTimeout(this._countT);
+    clearInterval(this._bannerTimer);
   }
   renderVals() {
     if (this._reduce === undefined) {
@@ -694,6 +732,23 @@ class Component extends DCLogic {
       };
     });
     const num = nums.find((n) => n.selected) || nums[0];
+    // ---- campaign banners (sample copy) ----
+    const BANNERS = [
+      { tag: 'แคมเปญ', title: 'แลกคุ้ม x2 ทุกวันศุกร์', sub: 'ใช้คะแนนแค่ครึ่งเดียว', cta: 'ดูรายละเอียด', art: 'x2', artColor: '#4E7A0E', bg: 'linear-gradient(120deg, #C8F069 0%, #E9F9B8 100%)' },
+      { tag: 'Serenade', title: 'จองก่อนใคร iPhone 20', sub: 'เปิดจองกลาง ก.ย. 2570', cta: 'จองสิทธิ์', href: 'TierBenefits.dc.html', art: '20', artColor: '#3A3F45', bg: 'linear-gradient(120deg, #C3C7CE 0%, #EDEEF1 55%, #D3D6DB 100%)' },
+      { tag: 'เดือนเกิด', title: 'เดือนเกิดรับคะแนน x2', sub: 'พร้อมของขวัญจากพาร์ตเนอร์', cta: 'ดูสิทธิ์', art: 'HBD', artColor: '#1F4FA8', bg: 'linear-gradient(120deg, #CFE3FF 0%, #F1F7FF 100%)' },
+      { tag: 'myAIS', title: 'จ่ายบิลผ่านแอป รับคะแนนเพิ่ม', sub: 'ทุก 25 บาท รับ 1 คะแนน', cta: 'จ่ายบิล', art: '+P', artColor: '#C2410C', bg: 'linear-gradient(120deg, #FFD9C7 0%, #FFF1EA 100%)' },
+    ];
+    const BANNER_STEP = 372;  // banner 362 + gap 10
+    this._bannerN = BANNERS.length;
+    const bannerIdx = Math.min((this.state && this.state.bannerIdx) || 0, BANNERS.length - 1);
+    const goBanner = (i) => {
+      try { const el = document.querySelector('[data-banner-track]'); if (el) el.scrollTo({ left: i * BANNER_STEP, behavior: this._reduce ? 'auto' : 'smooth' }); } catch (err) { /* ignore */ }
+      this.setState({ bannerIdx: i });
+    };
+    this._goBanner = goBanner;
+    const banners = BANNERS.map((b, i) => ({ ...b, aria: (i + 1) + ' จาก ' + BANNERS.length + ': ' + b.title, hasLink: !!b.href, noLink: !b.href, href: b.href || '' }));
+    const bannerDots = BANNERS.map((b, i) => ({ n: i + 1, selected: i === bannerIdx ? 'true' : 'false', w: i === bannerIdx ? 20 : 6, bg: i === bannerIdx ? '#151515' : '#C9CFCB', go: () => { this._bannerHold = Date.now(); goBanner(i); } }));
     // running number for the points on the card (ease-out, runs once)
     const countT = this._reduce ? 1 : ((this.state && this.state.countT) ?? 0);
     // small nudge only: rolls up the last ~3% (at least 30 points) into the real total
@@ -1111,6 +1166,9 @@ class Component extends DCLogic {
     return {
       accent, accentSoft, accentTint, accentTrack, accentLight, onAccent, accentInk, softBg, softFg, barFill, flashFill, positive, heroWash,
       pointsCount,
+      banners, bannerDots, bannerCount: BANNERS.length,
+      onBannerScroll: (e) => { const el = e && (e.currentTarget || e.target); if (!el) return; const i = Math.round(el.scrollLeft / BANNER_STEP); if (i !== bannerIdx) this.setState({ bannerIdx: i }); },
+      holdBanner: () => { this._bannerHold = Date.now(); },
       nums, num,
       barTransition: this._reduce ? 'none' : 'width 1.6s cubic-bezier(.22,1.2,.36,1)',
       sheetOpen,
