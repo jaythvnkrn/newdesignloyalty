@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>myAIS Privilege — ประวัติ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes dcPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes dcSpin{to{transform:rotate(360deg)}}
+@keyframes dcUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dcFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-anim{animation:none !important}}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+@font-face{font-family:'Helvethaica X';font-weight:300;src:local('DB Helvethaica X Li'),local('DBHelvethaicaX-Li'),local('DB Helvethaica X Li v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:400;src:local('DB Helvethaica X'),local('DBHelvethaicaX'),local('DBHelvethaicaX-Reg'),local('DB Helvethaica X v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:500;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:600;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:700;src:local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd'),local('DB Helvethaica X Bd v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
+  <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 6; background: rgba(252,252,252,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);"></div>
+  <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 60px 0 132px;">
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 20px;">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">ประวัติ</h1>
+        <span style="font-size: 14px; color: #6A6A6A;">คะแนนที่ได้รับ ใช้ไป และหมดอายุ</span>
+      </div>
+      <!-- ---------- POINTS HISTORY ---------- -->
+      <sc-if value="{{showHist}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="margin: 0 20px; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEF1EE;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
+              <span style="font-size: 14px; color: #4A5058;">คะแนนคงเหลือ</span>
+              <span style="font-size: 13px; color: #6A6A6A;">มูลค่าประมาณ ฿{{valueFmt}}</span>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 15px; font-weight: 800; line-height: 26px; text-align: center;">P</span>{{pointsFmt}}</span>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+              <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #F3F7F2;"><span style="font-size: 12px; color: #4A5058;">ได้รับเดือนนี้</span><span style="font-size: 16px; font-weight: 700; color: #2F7D14;">+{{earnFmt}}</span></span>
+              <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #F4F4F5;"><span style="font-size: 12px; color: #4A5058;">ใช้ไปเดือนนี้</span><span style="font-size: 16px; font-weight: 700; color: #222222;">−{{spendFmt}}</span></span>
+            </div>
+            <sc-if value="{{hasExp}}" hint-placeholder-val="{{true}}">
+              <a href="Explore.dc.html" onClick="{{useExpiring}}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #FFF1E8; color: #222222; text-decoration: none;">
+                <span aria-hidden="true" style="color: #C2410C;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+                <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.45;"><b style="font-weight: 700; color: #C2410C;">{{expiring}} คะแนน</b> จะหมดอายุ {{expDate}}</span>
+                <span style="flex: none; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600;">ใช้คะแนน<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+              </a>
+            </sc-if>
+          </div>
+          <div role="group" aria-label="ประเภทรายการ" style="display: flex; gap: 8px; padding: 0 20px;">
+            <sc-for list="{{histChips}}" as="st" hint-placeholder-count="3">
+              <button onClick="{{st.pick}}" aria-pressed="{{st.pressed}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{st.border}}; background: {{st.bg}}; color: {{st.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;">{{st.label}}</button>
+            </sc-for>
+          </div>
+          <sc-for list="{{history}}" as="h" hint-placeholder-count="2">
+            <section style="display: flex; flex-direction: column; padding: 0 20px;">
+              <h2 style="margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #6A6A6A;">{{h.m}}</h2>
+              <sc-for list="{{h.items}}" as="r" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 12px; min-height: 64px; border-bottom: 1px solid #EEF1EE;">
+                  <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{r.iconBg}}; color: {{r.iconFg}}; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg></span>
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 15px; line-height: 1.35;">{{r.t}}</span>
+                    <span style="font-size: 12px; color: #6A6A6A;">{{r.d}}</span>
+                  </span>
+                  <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px;">
+                    <span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: {{r.amtInk}};">{{r.amtFmt}}</span>
+                    <sc-if value="{{r.hasNote}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #6A6A6A;">{{r.note}}</span></sc-if>
+                  </span>
+                </div>
+              </sc-for>
+            </section>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <nav aria-label="เมนูหลัก" style="position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 10px;">
+    <button aria-label="กลับไปที่ myAIS" style="width: {{navSize}}px; height: {{navSize}}px; flex: none; transition: {{navTrans}}; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.94); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 24px rgba(0,0,0,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font: inherit; color: #222222; cursor: pointer;">
+      <img src="/_blob/fa01bc51353aaaa2ecc6a1c4fd2576b1" alt="" style="width: {{navLogo}}px; height: {{navLogo}}px; display: block; transition: {{navTrans}};">
+    </button>
+    <div style="flex: none; width: {{navPillW}}; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: {{navSize}}px; padding: {{navPad}}px; transition: {{navTrans}}; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.94); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 24px rgba(0,0,0,0.14);">
+      <a href="Main.dc.html" aria-label="หน้าหลัก" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">หน้าหลัก</span>
+      </a>
+      <a href="MyRewards.dc.html" aria-label="คูปองฉัน" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">คูปองฉัน</span>
+        <span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; margin-left: 6px; width: 8px; height: 8px; border-radius: 50%; background: #FF5A22; border: 2px solid #FFFFFF;"></span>
+      </a>
+      <a href="Cart.dc.html" aria-label="ตะกร้า {{cartItems}} รายการ" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">ตะกร้า</span>
+        <sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: absolute; top: 4px; left: 50%; margin-left: 4px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 14px; text-align: center; border: 2px solid #FFFFFF;">{{cartItems}}</span></sc-if>
+      </a>
+      <a href="History.dc.html" aria-current="page" aria-label="ประวัติ" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: {{softBg}}; color: {{softFg}};">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">ประวัติ</span>
+      </a>
+    </div>
+  </nav>
+  <div role="status" aria-live="polite" style="position: absolute; left: 20px; right: 20px; bottom: {{toastBottom}}px; z-index: 30; display: flex; justify-content: center; pointer-events: none;">
+    <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+      <span class="dc-anim" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 14px; max-width: 100%; padding: 11px 16px; box-sizing: border-box; border-radius: 14px; background: rgba(21,21,21,0.94); color: #FFFFFF; font-size: 14px; line-height: 1.4; box-shadow: 0 10px 24px -14px rgba(0,0,0,0.55); animation: dcFade .2s ease;">{{toast}}<sc-if value="{{hasUndo}}" hint-placeholder-val="{{false}}"><button onClick="{{undo}}" style="border: none; padding: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: #C8F069; cursor: pointer;">เลิกทำ</button></sc-if></span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cartItems":{"editor":"int","default":1,"min":0,"max":9},"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const st = {};
+    try {
+      const id = window.sessionStorage.getItem('myais.numId');
+      if (id) st.numId = id;
+      const cart = JSON.parse(window.sessionStorage.getItem('myais.cart') || 'null');
+      if (Array.isArray(cart)) st.cartCount = cart.reduce((a, c) => a + (c.qty || 1), 0);
+      const raw = window.sessionStorage.getItem('myais.myrewards');
+      if (raw) {
+        window.sessionStorage.removeItem('myais.myrewards');
+        const v = JSON.parse(raw);
+        if (v && Date.now() - (v.at || 0) < 60000) {
+          if (v.tab === 'orders') st.tab = 'orders';
+          if (v.tab === 'ready') { st.tab = 'coupons'; st.status = 'ready'; }
+          if (v.open) { st.sheetId = v.open; st.codeOpen = true; }
+          if (v.added) st.added = v.added;   // coupon just redeemed on the detail screen
+        }
+      }
+    } catch (err) { /* storage unavailable */ }
+    if (st.added) st.toast = 'เก็บไว้ในคูปองของฉันแล้ว';
+    if (Object.keys(st).length) this.setState(st);
+    if (st.toast) this._toastT = setTimeout(() => this.setState({ toast: null }), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._toastT); clearTimeout(this._copyT); }
+  renderVals() {
+    if (this._reduce === undefined) {
+      try { this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { this._reduce = false; }
+    }
+    const s = this.state || {};
+    const INK = '#151515';
+    const NUMS = {
+      n1: { points: 12480, expiring: '1,200', expDate: '31 ธ.ค. 69' },
+      n2: { points: 2150, expiring: '300', expDate: '31 ม.ค. 70' },
+      n4: { points: 5620, expiring: '500', expDate: '15 ม.ค. 70' },
+      n5: { points: 340, expiring: '', expDate: '' },
+      n3: { points: 860, expiring: '', expDate: '' },
+    };
+    const num = NUMS[s.numId] || NUMS.n1;
+    const handoff = (key, payload) => { try { window.sessionStorage.setItem(key, JSON.stringify({ ...payload, at: Date.now() })); } catch (err) { /* storage unavailable */ } };
+    const toast = (msg) => { clearTimeout(this._toastT); this.setState({ toast: msg }); this._toastT = setTimeout(() => this.setState({ toast: null }), 2600); };
+    const IMG = {
+      sbFrappe: '/_blob/6da7ba0f731b8105e760abe2ec07bafe',
+      kfc: '/_blob/009597054e5ab0d90b1aa9f750c5bac8',
+      hhLogo: '/_blob/2af67b351f1293509854fd8420defe4d',
+      pizza: '/_blob/0ac19b44b43f50e61086988a2e826683',
+      ais5g: '/_blob/28277a3ba8ffba9413c9e35521b1d548',
+      airpodsMax: '/_blob/b5894c5de83d263c0b4ec4fab41f8708',
+      majorLogo: '/_blob/85c3c3c181c2ea54ce78614627f79c62',
+      sfLogo: '/_blob/2a33d7a44f5806c00744ea51efdee690',
+    };
+
+    // ---- coupons (ready ones sorted by expiry, soonest first) ----
+    const CH = {
+      store: { label: 'ใช้ที่หน้าร้าน', icon: 'M3 9h18l-2-5H5zM5 9v11h14V9M9 20v-6h6v6', use: 'ใช้คูปอง', steps: ['แจ้งพนักงานก่อนชำระเงิน', 'กด “ใช้คูปอง” แล้วแสดง QR Code หรือ Barcode', 'พนักงานสแกน ส่วนลดจะถูกหักทันที'] },
+      online: { label: 'ใช้ออนไลน์', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z', use: 'ใช้คูปอง', steps: ['กด “ใช้คูปอง” แล้วคัดลอกโค้ด', 'ไปที่แอปหรือเว็บไซต์ของพาร์ตเนอร์', 'วางโค้ดในช่องส่วนลดก่อนชำระเงิน'] },
+      auto: { label: 'เปิดใช้ในแอป', icon: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01', use: 'เปิดใช้งาน', steps: ['กด “เปิดใช้งาน”', 'แพ็กเกจจะเริ่มใช้ได้ภายใน 5 นาที', 'ดูสถานะได้ในหน้าแพ็กเกจของ myAIS'] },
+    };
+    const base = [
+      { id: 'c1', brand: 'Starbucks', title: 'ส่วนลด ฿100 เครื่องดื่มทุกเมนู', img: IMG.sbFrappe, status: 'ready', days: 3, exp: '5 ธ.ค. 69', ch: 'store', code: 'SB-7K2Q-9X41', barcode: '8850 7214 9921 4103', got: '28 พ.ย. 69 · 400 คะแนน', where: 'Starbucks ทุกสาขา (ยกเว้นสนามบิน)', cat: 'drink' },
+      { id: 'c2', brand: 'KFC', title: 'ไก่ทอด 2 ชิ้น ลด ฿50', img: IMG.kfc, status: 'ready', days: 6, exp: '8 ธ.ค. 69', ch: 'store', code: 'KF-22M8-4PQ1', barcode: '8850 3381 0274 5519', got: '19 พ.ย. 69 · 1 คะแนน', where: 'KFC ทุกสาขา', cat: 'food' },
+      { id: 'c3', brand: 'AIS', title: 'แพ็กเน็ต 10GB นาน 7 วัน', img: IMG.ais5g, fill: true, status: 'ready', days: 25, exp: '27 ธ.ค. 69', ch: 'auto', code: '', barcode: '', got: '1 ธ.ค. 69 · 250 คะแนน', where: 'เบอร์ 092-xxx-9991', cat: 'pack' },
+      { id: 'c4', brand: 'Major Cineplex', title: 'ตั๋วหนัง 2 ที่นั่ง ราคาสมาชิก', img: IMG.majorLogo, logo: true, status: 'ready', days: 40, exp: '11 ม.ค. 70', ch: 'online', code: 'MJ2SEAT-8841', barcode: '8850 9902 1187 3346', got: '15 พ.ย. 69 · ฿299', where: 'แอปและเว็บไซต์ Major Cineplex', cat: 'ent' },
+      { id: 'c5', brand: 'Hungry Hub', title: 'บุฟเฟต์โรงแรม ลด 20%', img: IMG.hhLogo, logo: true, status: 'used', on: '18 พ.ย. 69', cat: 'food', again: 'f3' },
+      { id: 'c6', brand: 'SF Cinema', title: 'ป๊อปคอร์น + เครื่องดื่ม', img: IMG.sfLogo, logo: true, status: 'used', on: '2 พ.ย. 69', cat: 'ent', again: 'f8' },
+      { id: 'c7', brand: 'The Pizza Company', title: 'พิซซ่าถาดกลาง ลด ฿150', img: IMG.pizza, status: 'expired', on: '10 พ.ย. 69', cat: 'food' },
+    ];
+    // a coupon redeemed on the detail screen shows up first, marked "ใหม่"
+    const added = s.added ? [{ id: 'cNew', brand: s.added.brand || '', title: s.added.title || 'คูปองใหม่', img: s.added.img || '', fill: !!s.added.fill, logo: !!s.added.logo, status: 'ready', days: 30, exp: '1 ม.ค. 70', ch: 'store', code: s.added.code || 'MY-NEW-2412', barcode: '8850 1200 4455 7781', got: 'วันนี้', where: (s.added.brand || 'พาร์ตเนอร์') + ' ทุกสาขา', cat: 'food', isNew: true }] : [];
+    const usedIds = s.usedIds || {};
+    const all = [...added, ...base].map((c) => (usedIds[c.id] ? { ...c, status: 'used', on: 'วันนี้' } : c));
+    const deco = (c) => {
+      const ch = CH[c.ch] || CH.store;
+      const urgent = c.status === 'ready' && c.days <= 7;
+      const ready = c.status === 'ready';
+      return {
+        ...c,
+        isNew: !!c.isNew,
+        img: c.img || '', hasImg: !!c.img, noImg: !c.img,
+        imgPad: c.fill ? '0px' : (c.logo ? '14px' : '8px'), imgFit: c.fill ? 'cover' : 'contain',
+        imgOp: ready ? 1 : 0.5,
+        titleInk: ready ? '#222222' : '#6A6A6A',
+        border: urgent ? '#F6D2BF' : '#EEF1EE',
+        expLabel: ready ? (c.days <= 7 ? 'หมดอายุใน ' + c.days + ' วัน · ' + c.exp : 'ใช้ได้ถึง ' + c.exp) : (c.status === 'used' ? 'ใช้แล้ว ' + c.on : 'หมดอายุ ' + c.on),
+        expInk: urgent ? '#C2410C' : '#6A6A6A', expWeight: urgent ? 600 : 400,
+        expFull: c.exp ? c.exp + (c.days <= 7 ? ' (อีก ' + c.days + ' วัน)' : '') : '',
+        isReady: ready, isPast: !ready,
+        chLabel: ch.label, chIcon: ch.icon, useLabel: ch.use,
+        steps: ch.steps.map((t, i) => ({ n: i + 1, t })),
+        terms: [{ t: 'ใช้ได้ 1 ครั้งต่อ 1 คูปอง ไม่สามารถแลกเปลี่ยนเป็นเงินสด' }, { t: 'ไม่สามารถใช้ร่วมกับโปรโมชันอื่น' }, { t: 'โค้ดหมดอายุเมื่อพนักงานสแกนแล้ว หรือเมื่อถึงวันหมดอายุ' }],
+        pastNote: c.status === 'used' ? 'ใช้สิทธิ์เรียบร้อยแล้ว' : 'คูปองหมดอายุแล้ว',
+        againLabel: c.again ? 'แลกอีกครั้ง' : 'ดูสิทธิ์ที่คล้ายกัน',
+        againHref: c.again ? 'RewardDetail.dc.html' : 'Explore.dc.html',
+        again: () => (c.again
+          ? handoff('myais.reward', { variant: 'redeem', id: c.again, title: c.title, brand: c.brand, img: c.img || '', fill: !!c.fill, logo: !!c.logo, type: 'eCoupon', pts: null, cash: null, was: null, free: true, exclusive: '', from: 'MyRewards.dc.html' })
+          : handoff('myais.explore', { cat: c.cat })),
+        details: () => this.setState({ sheetId: c.id, detailOpen: true }),
+        use: () => useCoupon(c),
+      };
+    };
+    const coupons = all.map(deco);
+    const useCoupon = (c) => {
+      if (c.ch === 'auto') {
+        this.setState({ usedIds: { ...((this.state && this.state.usedIds) || {}), [c.id]: true }, detailOpen: false });
+        toast('เปิดใช้ ' + c.title + ' แล้ว');
+        return;
+      }
+      this.setState({ sheetId: c.id, detailOpen: false, codeOpen: true, codeView: c.ch === 'online' ? 'code' : 'qr', copied: false });
+    };
+    const status = s.status ?? 'ready';
+    const count = (k) => coupons.filter((c) => c.status === k).length;
+    const chip = (id, label, on, pick) => ({ id, label, pick, pressed: on ? 'true' : 'false', bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? INK : '#D5DCD7' });
+    const statusChips = [['ready', 'พร้อมใช้'], ['used', 'ใช้แล้ว'], ['expired', 'หมดอายุ']]
+      .map(([id, label]) => chip(id, label + ' ' + count(id), id === status, () => this.setState({ status: id })));
+    const shown = coupons.filter((c) => c.status === status);
+    let couponGroups;
+    if (status === 'ready') {
+      const fresh = shown.filter((c) => c.isNew);
+      const rest = shown.filter((c) => !c.isNew);
+      const soon = rest.filter((c) => c.days <= 7).sort((a, b) => a.days - b.days);
+      const later = rest.filter((c) => c.days > 7).sort((a, b) => a.days - b.days);
+      couponGroups = [
+        { id: 'new', label: 'เพิ่งแลก', ink: '#2F7D14', hasLabel: true, items: fresh },
+        { id: 'soon', label: 'ใกล้หมดอายุ', ink: '#C2410C', hasLabel: true, items: soon },
+        { id: 'later', label: 'ใช้ได้', ink: '#222222', hasLabel: soon.length + fresh.length > 0, items: later },
+      ].filter((g) => g.items.length > 0);
+    } else {
+      couponGroups = [{ id: status, label: '', ink: '#222222', hasLabel: false, items: shown }];
+      if (!shown.length) couponGroups = [];
+    }
+    const EMPTY_COPY = { ready: ['ยังไม่มีคูปองพร้อมใช้', 'แลกสิทธิพิเศษแล้วคูปองจะมาอยู่ที่นี่'], used: ['ยังไม่มีคูปองที่ใช้แล้ว', 'คูปองที่ใช้แล้วจะแสดงที่นี่'], expired: ['ไม่มีคูปองหมดอายุ', 'เยี่ยมเลย คุณใช้คูปองทันทุกใบ'] };
+
+    // ---- open coupon (details / code) ----
+    const cs = coupons.find((c) => c.id === s.sheetId) || coupons[0];
+    const codeView = s.codeView ?? 'qr';
+    const codeTabs = [['qr', 'QR Code'], ['barcode', 'Barcode'], ['code', 'Code']].map(([id, label]) => {
+      const on = id === codeView;
+      return { id, label, selected: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', fg: on ? '#222222' : '#6A6A6A', pick: () => this.setState({ codeView: id }) };
+    });
+
+    // ---- orders ----
+    const STEPS = ['สั่งซื้อแล้ว', 'เตรียมจัดส่ง', 'กำลังจัดส่ง', 'ได้รับแล้ว'];
+    const orders = [
+      { id: 'o1', no: 'ORD-69112-0458', date: '19 พ.ย. 69', brand: 'Apple', title: 'AirPods Max ตัดเสียงรบกวน', img: IMG.airpodsMax, pay: '8,000 คะแนน + ฿15,900', step: 2, eta: 'คาดว่าจะได้รับ 4 ธ.ค.', cta: 'ติดตามพัสดุ' },
+      { id: 'o2', no: 'ORD-69102-0131', date: '2 พ.ย. 69', brand: 'IT Gadget', title: 'พาวเวอร์แบงก์ 10,000 mAh', img: '', pay: '฿590', step: 3, eta: 'ได้รับแล้ว 4 พ.ย.', cta: 'สั่งซื้ออีกครั้ง' },
+    ].map((o) => ({
+      ...o,
+      img: o.img || '', hasImg: !!o.img, noImg: !o.img, imgPad: '8px', imgFit: 'contain', imgOp: 1,
+      statusLabel: STEPS[o.step],
+      stepNo: o.step + 1,
+      stBg: o.step === 3 ? '#E8F3E3' : '#FFFFFF', stFg: o.step === 3 ? '#2F7D14' : INK,
+      stIcon: o.step === 3 ? 'm5 12 5 5 9-10' : 'M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM17.5 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4z',
+      // done = check · current = ring · next = outline
+      steps: STEPS.map((label, i) => {
+        const done = i < o.step || (o.step === 3 && i === 3);
+        const cur = i === o.step && o.step !== 3;
+        return { label, done, lineBg: i <= o.step ? INK : '#D5DCD7', lineOp: i === 0 ? 0 : 1, dotBg: done ? INK : '#FFFFFF', dotBorder: done ? 'none' : (cur ? '6px solid ' + INK : '2px solid #C9CFCB'), fg: i <= o.step ? '#222222' : '#8A8F94', weight: i === o.step ? 700 : 500 };
+      }),
+      track: () => toast(o.step === 3 ? 'เพิ่มลงตะกร้าแล้ว' : 'พัสดุอยู่ที่ศูนย์คัดแยกบางนา · Kerry Express'),
+    }));
+
+    // ---- points history ----
+    const EARN = 'M12 19V5M5 12l7-7 7 7';
+    const SPEND = 'M12 5v14M19 12l-7 7-7-7';
+    const HIST = [
+      { m: 'ธันวาคม 2569', items: [
+        { t: 'แลก แพ็กเน็ต 10GB นาน 7 วัน', d: '1 ธ.ค. · 09:12', amt: -250 },
+        { t: 'คะแนนจากค่าบริการรายเดือน', d: '1 ธ.ค. · 00:05', amt: 460 },
+      ] },
+      { m: 'พฤศจิกายน 2569', items: [
+        { t: 'แลก Starbucks ส่วนลด ฿100', d: '28 พ.ย. · 14:20', amt: -400 },
+        { t: 'โอนคะแนนเข้าจาก The 1', d: '22 พ.ย. · 18:02', amt: 500, note: 'อัตรา 4:1' },
+        { t: 'แลก AirPods Max ตัดเสียงรบกวน', d: '19 พ.ย. · 21:04', amt: -8000, note: '+ ฿15,900' },
+        { t: 'แลก KFC ไก่ทอด 2 ชิ้น ลด ฿50', d: '19 พ.ย. · 12:41', amt: -1 },
+        { t: 'จ่ายบิลผ่านแอป myAIS', d: '5 พ.ย. · 08:15', amt: 125 },
+        { t: 'คะแนนจากค่าบริการรายเดือน', d: '1 พ.ย. · 00:05', amt: 460 },
+      ] },
+      { m: 'ตุลาคม 2569', items: [
+        { t: 'คะแนนหมดอายุ', d: '31 ต.ค. · 23:59', amt: -300, expired: true },
+        { t: 'ภารกิจ: ใช้แอป 7 วันติด', d: '14 ต.ค. · 10:30', amt: 50 },
+      ] },
+    ];
+    const hf = s.hf ?? 'all';
+    const history = HIST.map((g) => ({
+      m: g.m,
+      items: g.items.filter((r) => hf === 'all' || (hf === 'earn' ? r.amt > 0 : r.amt < 0)).map((r) => ({
+        ...r,
+        hasNote: !!r.note, note: r.note || '',
+        amtFmt: (r.amt > 0 ? '+' : '−') + Math.abs(r.amt).toLocaleString('en-US'),
+        amtInk: r.amt > 0 ? '#2F7D14' : (r.expired ? '#C2410C' : '#222222'),
+        icon: r.amt > 0 ? EARN : SPEND,
+        iconBg: r.amt > 0 ? '#E8F3E3' : (r.expired ? '#FFF1E8' : '#F1F4F1'),
+        iconFg: r.amt > 0 ? '#2F7D14' : (r.expired ? '#C2410C' : '#4A5058'),
+      })),
+    })).filter((g) => g.items.length > 0);
+    const histChips = [['all', 'ทั้งหมด'], ['earn', 'ได้รับ'], ['spend', 'ใช้ไป']].map(([id, label]) => chip(id, label, id === hf, () => this.setState({ hf: id })));
+    const monthEarn = HIST[0].items.filter((r) => r.amt > 0).reduce((a, r) => a + r.amt, 0);
+    const monthSpend = HIST[0].items.filter((r) => r.amt < 0).reduce((a, r) => a - r.amt, 0);
+
+    // ---- tabs ----
+    const tab = s.tab ?? 'coupons';
+    const readyCount = count('ready');
+    const tabs = [['coupons', 'คูปอง ' + readyCount], ['orders', 'คำสั่งซื้อ']].map(([id, label]) => {
+      const on = id === tab;
+      return { id, label, selected: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', fg: on ? '#222222' : '#6A6A6A', pick: () => this.setState({ tab: id }) };
+    });
+    const navMini = !!s.navMini;
+    const onScroll = (e) => {
+      const el = e && (e.currentTarget || e.target);
+      if (!el) return;
+      const y = el.scrollTop || 0;
+      const dy = y - (this._lastY || 0);
+      this._lastY = y;
+      let mini = !!(this.state && this.state.navMini);
+      if (y < 120) mini = false; else if (dy > 4) mini = true; else if (dy < -6) mini = false;
+      if (mini !== !!(this.state && this.state.navMini)) this.setState({ navMini: mini });
+    };
+    const cartItems = s.cartCount ?? (this.props.cartItems ?? 1);
+    const sheetUp = !!s.codeOpen || !!s.detailOpen;
+    return {
+      pointsFmt: num.points.toLocaleString('en-US'),
+      valueFmt: (num.points * 0.25).toLocaleString('en-US'),
+      hasExp: !!num.expiring, expiring: num.expiring, expDate: num.expDate,
+      useExpiring: () => handoff('myais.explore', { filter: 'mypoints' }),
+      earnFmt: monthEarn.toLocaleString('en-US'), spendFmt: monthSpend.toLocaleString('en-US'),
+      tabs, onCoupons: tab === 'coupons', onOrders: tab === 'orders',
+      statusChips, couponGroups, couponsEmpty: couponGroups.length === 0,
+      emptyTitle: EMPTY_COPY[status][0], emptySub: EMPTY_COPY[status][1],
+      orders, history, histChips,
+      cs,
+      detailOpen: !!s.detailOpen, closeDetail: () => this.setState({ detailOpen: false }),
+      useFromDetail: () => useCoupon(cs),
+      codeOpen: !!s.codeOpen, closeCode: () => this.setState({ codeOpen: false }),
+      codeTabs, showQr: codeView === 'qr', showBarcode: codeView === 'barcode', showCode: codeView === 'code',
+      copyLabel: s.copied ? 'คัดลอกแล้ว' : 'คัดลอกโค้ด',
+      copyCode: () => {
+        try { if (navigator.clipboard) navigator.clipboard.writeText(cs.code); } catch (err) { /* ignore */ }
+        this.setState({ copied: true });
+        clearTimeout(this._copyT);
+        this._copyT = setTimeout(() => this.setState({ copied: false }), 1800);
+      },
+      markUsed: () => {
+        this.setState({ codeOpen: false, usedIds: { ...((this.state && this.state.usedIds) || {}), [cs.id]: true } });
+        toast('ใช้คูปองสำเร็จ · ย้ายไปที่ “ใช้แล้ว”');
+      },
+      showHist: true,
+      toast: s.toast || '', hasToast: !!s.toast, hasUndo: false, undo: () => {},
+      toastBottom: sheetUp ? 40 : 112,
+      onScroll,
+      softBg: '#C8F069', softFg: INK,
+      navSize: navMini ? 48 : 64, navLogo: navMini ? 30 : 40, navPad: navMini ? 4 : 5, navGap: navMini ? 0 : 2,
+      navPillW: navMini ? '240px' : 'calc(100% - 74px)',
+      navLabelH: navMini ? 0 : 13, navLabelOp: navMini ? 0 : 1,
+      navTrans: this._reduce ? 'none' : 'all .28s cubic-bezier(.2,.8,.2,1)',
+      cartItems, hasCart: cartItems > 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -26,12 +26,11 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 </style>
 </helmet>
 <div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
-  <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 6; background: rgba(252,252,252,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);"></div>
   <sc-if value="{{showCart}}" hint-placeholder-val="{{true}}">
     <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
-      <div style="display: flex; flex-direction: column; gap: 16px; padding: 60px 0 {{padBottom}}px;">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 0 20px 0 14px;">
-          <a href="{{backHref}}" onClick="{{goBack}}" aria-label="กลับ" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 112px 0 {{padBottom}}px;">
+        <div style="display: flex; align-items: baseline; gap: 8px; padding: 0 20px;">
+          
           <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">ตะกร้า</h1>
           <sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}"><span style="font-size: 15px; color: #6A6A6A;">{{itemCount}} ชิ้น</span></sc-if>
         </div>
@@ -137,6 +136,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
       </div>
     </div>
 
+    <!-- sticky header: back stays put; the title joins it once the page scrolls -->
+    <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 7; box-sizing: border-box; height: 104px; padding: 54px 16px 0; display: flex; align-items: center; gap: 12px; background: {{headBg}}; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid {{headBorder}}; transition: background .2s ease, border-color .2s ease;">
+      <a href="{{backHref}}" onClick="{{goBack}}" aria-label="กลับ" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <span aria-hidden="{{headTitleHidden}}" style="flex: 1; min-width: 0; text-align: center; font-size: 17px; font-weight: 600; white-space: nowrap; opacity: {{headTitleOp}}; transition: opacity .2s ease;">ตะกร้า{{headCount}}</span>
+      <span aria-hidden="true" style="width: 40px; flex: none;"></span>
+    </header>
+
     <!-- sticky pay bar (replaces the tab bar while the cart has items) -->
     <sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}">
       <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; align-items: center; gap: 12px; padding: 12px 20px 30px; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #EEF1EE;">
@@ -149,29 +155,27 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
     </sc-if>
     <sc-if value="{{noItems}}" hint-placeholder-val="{{false}}">
       <nav aria-label="เมนูหลัก" style="position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 10px;">
-    <a href="Main.dc.html" aria-label="กลับไปที่ myAIS" style="width: {{navSize}}px; height: {{navSize}}px; flex: none; transition: {{navTrans}}; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 8px 24px -10px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center;">
+    <button aria-label="กลับไปที่ myAIS" style="width: {{navSize}}px; height: {{navSize}}px; flex: none; transition: {{navTrans}}; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.94); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 24px rgba(0,0,0,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font: inherit; color: #222222; cursor: pointer;">
       <img src="/_blob/fa01bc51353aaaa2ecc6a1c4fd2576b1" alt="" style="width: {{navLogo}}px; height: {{navLogo}}px; display: block; transition: {{navTrans}};">
-    </a>
-    <div style="flex: none; width: {{navPillW}}; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: {{navSize}}px; padding: {{navPad}}px; transition: {{navTrans}}; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 8px 24px -10px rgba(0,0,0,0.25);">
+    </button>
+    <div style="flex: none; width: {{navPillW}}; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: {{navSize}}px; padding: {{navPad}}px; transition: {{navTrans}}; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.94); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 24px rgba(0,0,0,0.14);">
       <a href="Main.dc.html" aria-label="หน้าหลัก" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg>
         <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">หน้าหลัก</span>
       </a>
-      <a href="Explore.dc.html" aria-label="สำรวจ" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9z"></path></svg>
-        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">สำรวจ</span>
-      </a>
-      <a href="MyRewards.dc.html" aria-label="สิทธิ์ของฉัน" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+      <a href="MyRewards.dc.html" aria-label="คูปองฉัน" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
-        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">สิทธิ์ของฉัน</span>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">คูปองฉัน</span>
         <span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; margin-left: 6px; width: 8px; height: 8px; border-radius: 50%; background: #FF5A22; border: 2px solid #FFFFFF;"></span>
       </a>
       <a href="Cart.dc.html" aria-current="page" aria-label="ตะกร้า {{cartItems}} รายการ" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: {{softBg}}; color: {{softFg}};">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
         <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">ตะกร้า</span>
-        <sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}">
-          <span aria-hidden="true" style="position: absolute; top: 4px; left: 50%; margin-left: 4px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 14px; text-align: center; border: 2px solid #FFFFFF;">{{cartItems}}</span>
-        </sc-if>
+        <sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: absolute; top: 4px; left: 50%; margin-left: 4px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 14px; text-align: center; border: 2px solid #FFFFFF;">{{cartItems}}</span></sc-if>
+      </a>
+      <a href="History.dc.html" aria-label="ประวัติ" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">ประวัติ</span>
       </a>
     </div>
   </nav>
@@ -345,13 +349,19 @@ class Component extends DCLogic {
       const y = el.scrollTop || 0;
       const dy = y - (this._lastY || 0);
       this._lastY = y;
-      let mini = !!(this.state && this.state.navMini);
+      const st = this.state || {};
+      let mini = !!st.navMini;
       if (y < 120) mini = false; else if (dy > 4) mini = true; else if (dy < -6) mini = false;
-      if (mini !== !!(this.state && this.state.navMini)) this.setState({ navMini: mini });
+      const head = y > 36;
+      if (mini !== !!st.navMini || head !== !!st.headOn) this.setState({ navMini: mini, headOn: head });
     };
     const cartCount = cart.reduce((a, c) => a + c.qty, 0);
     return {
       backHref: s.backHref || 'Main.dc.html',
+      headBg: s.headOn ? 'rgba(252,252,252,0.94)' : 'rgba(252,252,252,0)',
+      headBorder: s.headOn ? '#ECEEF1' : 'transparent',
+      headTitleOp: s.headOn ? 1 : 0, headTitleHidden: s.headOn ? 'false' : 'true',
+      headCount: hasItems ? ' (' + lines.reduce((a, it) => a + it.qty, 0) + ')' : '',
       goBack: () => {
         if (!this._backReward) return;
         try { window.sessionStorage.setItem('myais.reward', JSON.stringify({ ...this._backReward, at: Date.now() })); } catch (err) { /* ignore */ }
