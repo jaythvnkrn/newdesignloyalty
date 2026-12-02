@@ -23,7 +23,7 @@
 | 1 | `project/Main.dc.html` | Home Privilege: การ์ดลูกค้า, เมนูหลัก, Flash Deal, สำหรับคุณ, แบรนด์, แผนที่, สิทธิพิเศษที่น่าสนใจ (filter + sub-category), navbar พร้อมตะกร้า |
 | 2 | `project/Scrolled.dc.html` | Home ตอนเลื่อนลง: sticky header ย่อ + navbar ย่อเหลือไอคอน |
 | 3 | `project/Switcher.dc.html` | Bottom sheet สลับเบอร์ (5 เบอร์) |
-| 4 | `project/TierBenefits.dc.html` | ระดับสมาชิก & สิทธิประโยชน์: บัตรสมาชิก + QR, progress สู่ Platinum+, บริการ Serenade, เปรียบเทียบสิทธิ์แต่ละระดับ |
+| 4 | `project/TierBenefits.dc.html` | ระดับสมาชิก & สิทธิประโยชน์: บัตรสมาชิก + QR ขยาย, บริการ Serenade (Call Center, จอดรถ, Serenade Club, เลานจ์), นัดหมาย (สาขา/วัน/เวลา, เลื่อน/ยกเลิก), สิทธิ์คงเหลือ, แคมเปญ, เส้นทางสู่ Platinum+, เปรียบเทียบสิทธิ์ |
 | 5 | `project/RewardDetail.dc.html` | รายละเอียดสิทธิพิเศษ (หน้าร้าน) — ปุ่ม แลกเลย / ซื้อเลย, คูปอง QR · Barcode · Code |
 | 6 | `project/RewardDetailCart.dc.html` | รายละเอียดสิทธิพิเศษ (ออนไลน์) — ปุ่ม เพิ่มลงตะกร้า + แลกเลย |
 | 7 | `project/Explore.dc.html` | สำรวจ: หมวด/หมวดย่อย, ตัวกรอง (แลกได้ด้วยคะแนนฉัน, ฟรี, ใช้คะแนน, คะแนน+เงิน, ใกล้ฉัน, ระดับสมาชิก), เรียงลำดับ, โหลดเพิ่มอัตโนมัติ |
