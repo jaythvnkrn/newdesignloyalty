@@ -1208,8 +1208,8 @@ class Component extends DCLogic {
     const quickActions = [
       { id: 'transfer', label: 'โอนคะแนน', badge: 'X4', d: 'M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4' },
       { id: 'scan', label: 'สแกนใช้สิทธิ์', d: 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10' },
-      { id: 'mission', label: 'ภารกิจ', d: 'M5 21V4M5 4h12l-2.5 4.5L17 13H5' },
-      { id: 'bill', label: 'จ่ายบิล', d: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3' },
+      { id: 'mission', label: 'ภารกิจ', d: 'M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z' },
+      { id: 'invite', label: 'ชวนเพื่อน', d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM19 8v6M22 11h-6' },
     ].map((q) => ({ ...q, hasBadge: !!q.badge, badge: q.badge || '', go: () => toast('หน้า “' + q.label + '” ยังไม่อยู่ในต้นแบบนี้') }));
     // ---- categories (open Explore pre-filtered) ----
     const CAT_ICON = {
@@ -1224,6 +1224,8 @@ class Component extends DCLogic {
     };
     const homeCats = [['food', 'อาหาร'], ['drink', 'เครื่องดื่ม'], ['pack', 'แพ็ก AIS'], ['gadget', 'แกดเจ็ต'], ['ent', 'บันเทิง'], ['travel', 'ท่องเที่ยว'], ['shop', 'ช้อปปิ้ง'], ['health', 'สุขภาพ']]
       .map(([id, label]) => ({ id, label, d: CAT_ICON[id], tone: tone[id][0], ink: tone[id][1], open: () => handoff('myais.explore', { cat: id }) }));
+    // one tone for every category (quick actions keep the accent)
+    homeCats.forEach((c) => { c.tone = '#F1F4F1'; c.ink = '#222222'; });
 
     // ---- tabs ----
     const tab = s.tab ?? 'home';

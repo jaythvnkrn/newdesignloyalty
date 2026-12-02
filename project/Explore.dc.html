@@ -860,9 +860,9 @@ class Component extends DCLogic {
       });
       catList.slice(1).forEach(([c, label]) => {
         const subs = SUBS[c] || [];
-        if (label.toLowerCase().indexOf(qn) >= 0) suggestions.push({ id: 'c-' + c, label, kind: 'หมวดหมู่', img: '', hasImg: false, noImg: true, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', tileBg: tone[c][0], tileFg: tone[c][1], go: () => this.setState({ mode: 'explore', cat: c, sub: 'all', limit: PAGE }) });
+        if (label.toLowerCase().indexOf(qn) >= 0) suggestions.push({ id: 'c-' + c, label, kind: 'หมวดหมู่', img: '', hasImg: false, noImg: true, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', tileBg: '#F1F4F1', tileFg: '#4A5058', go: () => this.setState({ mode: 'explore', cat: c, sub: 'all', limit: PAGE }) });
         subs.forEach(([sid, sl]) => {
-          if (sl.toLowerCase().indexOf(qn) >= 0) suggestions.push({ id: 's-' + c + sid, label: sl, kind: 'หมวด ' + label, img: '', hasImg: false, noImg: true, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', tileBg: tone[c][0], tileFg: tone[c][1], go: () => this.setState({ mode: 'explore', cat: c, sub: sid, limit: PAGE }) });
+          if (sl.toLowerCase().indexOf(qn) >= 0) suggestions.push({ id: 's-' + c + sid, label: sl, kind: 'หมวด ' + label, img: '', hasImg: false, noImg: true, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', tileBg: '#F1F4F1', tileFg: '#4A5058', go: () => this.setState({ mode: 'explore', cat: c, sub: sid, limit: PAGE }) });
         });
       });
       explore.filter((x) => matchText(x, q)).slice(0, 5).forEach((x) => {
