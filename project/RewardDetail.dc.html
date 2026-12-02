@@ -192,7 +192,7 @@ body{margin:0}
     </a>
     <span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: {{titleOpacity}}; transition: opacity .2s ease;">{{r.title}}</span>
     <sc-if value="{{r.hasCart}}" hint-placeholder-val="{{false}}">
-      <a href="Cart.dc.html" aria-label="ตะกร้า {{cartCount}} รายการ" style="text-decoration: none; position: relative; width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+      <a href="Cart.dc.html" onClick="{{openCart}}" aria-label="ตะกร้า {{cartCount}} รายการ" style="text-decoration: none; position: relative; width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
         <sc-if value="{{hasCartItems}}" hint-placeholder-val="{{false}}">
           <span aria-hidden="true" style="position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #FFFFFF;">{{cartCount}}</span>
@@ -598,6 +598,7 @@ class Component extends DCLogic {
       notEligible: !eligible,
       ctaLabel: soldOut ? 'สิทธิ์หมดแล้ว' : (!tierOk ? 'เฉพาะสมาชิก Platinum' : (r.free ? 'รับสิทธิ์ฟรี' : (isCash ? 'ซื้อเลย' : 'แลกเลย'))),
       confirmTerms: r.terms.slice(0, 2),
+      openCart: () => { try { window.sessionStorage.setItem('myais.cartFrom', JSON.stringify({ href: variant === 'cart' ? 'RewardDetailCart.dc.html' : 'RewardDetail.dc.html', reward: s.picked || null })); } catch (err) { /* ignore */ } },
       backHref: (s.picked && s.picked.from) || 'Main.dc.html',
       confirmTitle: r.free ? 'ยืนยันรับสิทธิ์' : (isCash ? 'ยืนยันการซื้อ' : 'ยืนยันการแลก'),
       confirmNote: isCash ? 'ชำระผ่านบัตรเครดิตหรือพร้อมเพย์ในขั้นตอนถัดไป' : 'เมื่อยืนยันแล้ว ไม่สามารถยกเลิกหรือคืนคะแนนได้',

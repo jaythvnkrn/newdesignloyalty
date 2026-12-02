@@ -30,7 +30,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
   <sc-if value="{{showCart}}" hint-placeholder-val="{{true}}">
     <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
       <div style="display: flex; flex-direction: column; gap: 16px; padding: 60px 0 {{padBottom}}px;">
-        <div style="display: flex; align-items: baseline; gap: 8px; padding: 0 20px;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 0 20px 0 14px;">
+          <a href="{{backHref}}" onClick="{{goBack}}" aria-label="กลับ" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
           <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">ตะกร้า</h1>
           <sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}"><span style="font-size: 15px; color: #6A6A6A;">{{itemCount}} ชิ้น</span></sc-if>
         </div>
@@ -236,6 +237,17 @@ class Component extends DCLogic {
       if (id) st.numId = id;
       const raw = window.sessionStorage.getItem('myais.cart');
       if (raw) { const list = JSON.parse(raw); if (Array.isArray(list)) st.cart = list; }
+      // back goes to the screen that opened the cart (detail page hands over its reward)
+      const from = JSON.parse(window.sessionStorage.getItem('myais.cartFrom') || 'null');
+      window.sessionStorage.removeItem('myais.cartFrom');
+      const OK = ['Main', 'Explore', 'Search', 'MyRewards', 'TierBenefits', 'RewardDetail', 'RewardDetailCart'];
+      if (from && from.href && OK.indexOf(String(from.href).replace('.dc.html', '')) >= 0) {
+        st.backHref = from.href;
+        this._backReward = from.reward || null;
+      } else {
+        const m = /([A-Za-z]+)\.dc\.html/.exec(document.referrer || '');
+        if (m && OK.indexOf(m[1]) >= 0 && m[1].indexOf('Reward') !== 0) st.backHref = m[1] + '.dc.html';
+      }
     } catch (err) { /* storage unavailable: sample cart */ }
     if (Object.keys(st).length) this.setState(st);
   }
@@ -339,6 +351,11 @@ class Component extends DCLogic {
     };
     const cartCount = cart.reduce((a, c) => a + c.qty, 0);
     return {
+      backHref: s.backHref || 'Main.dc.html',
+      goBack: () => {
+        if (!this._backReward) return;
+        try { window.sessionStorage.setItem('myais.reward', JSON.stringify({ ...this._backReward, at: Date.now() })); } catch (err) { /* ignore */ }
+      },
       showCart: !done, showSuccess: !!done,
       hasItems, noItems: !hasItems, items, itemCount, recs,
       padBottom: hasItems ? 130 : 132,
