@@ -28,57 +28,51 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 <div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
   <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 6; background: rgba(252,252,252,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);"></div>
   <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
-    <div style="display: flex; flex-direction: column; gap: 16px; padding: 60px 0 132px;">
-      <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 20px;">
-        <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">ประวัติ</h1>
-        <span style="font-size: 14px; color: #6A6A6A;">คะแนนที่ได้รับ ใช้ไป และหมดอายุ</span>
+    <div style="display: flex; flex-direction: column; padding: 60px 0 132px;">
+      <h1 style="margin: 0; padding: 0 20px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">ประวัติ</h1>
+
+      <!-- balance (plain, no card) -->
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 16px;">
+        <span style="font-size: 13px; color: #6A6A6A;">คะแนนคงเหลือ</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums;"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 15px; font-weight: 800; line-height: 26px; text-align: center;">P</span>{{pointsFmt}}</span>
+        <sc-if value="{{hasExp}}" hint-placeholder-val="{{true}}">
+          <a href="Explore.dc.html" onClick="{{useExpiring}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 13px; color: #4A5058; text-decoration: none;">{{expiring}} คะแนนจะหมดอายุ {{expDate}} · <b style="font-weight: 600; color: #222222;">ใช้คะแนน</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+        </sc-if>
       </div>
-      <!-- ---------- POINTS HISTORY ---------- -->
-      <sc-if value="{{showHist}}" hint-placeholder-val="{{false}}">
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div style="margin: 0 20px; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEF1EE;">
-            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
-              <span style="font-size: 14px; color: #4A5058;">คะแนนคงเหลือ</span>
-              <span style="font-size: 13px; color: #6A6A6A;">มูลค่าประมาณ ฿{{valueFmt}}</span>
-            </div>
-            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 15px; font-weight: 800; line-height: 26px; text-align: center;">P</span>{{pointsFmt}}</span>
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-              <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #F3F7F2;"><span style="font-size: 12px; color: #4A5058;">ได้รับเดือนนี้</span><span style="font-size: 16px; font-weight: 700; color: #2F7D14;">+{{earnFmt}}</span></span>
-              <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #F4F4F5;"><span style="font-size: 12px; color: #4A5058;">ใช้ไปเดือนนี้</span><span style="font-size: 16px; font-weight: 700; color: #222222;">−{{spendFmt}}</span></span>
-            </div>
-            <sc-if value="{{hasExp}}" hint-placeholder-val="{{true}}">
-              <a href="Explore.dc.html" onClick="{{useExpiring}}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #FFF1E8; color: #222222; text-decoration: none;">
-                <span aria-hidden="true" style="color: #C2410C;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
-                <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 1.45;"><b style="font-weight: 700; color: #C2410C;">{{expiring}} คะแนน</b> จะหมดอายุ {{expDate}}</span>
-                <span style="flex: none; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600;">ใช้คะแนน<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
-              </a>
-            </sc-if>
-          </div>
-          <div role="group" aria-label="ประเภทรายการ" style="display: flex; gap: 8px; padding: 0 20px;">
-            <sc-for list="{{histChips}}" as="st" hint-placeholder-count="3">
-              <button onClick="{{st.pick}}" aria-pressed="{{st.pressed}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{st.border}}; background: {{st.bg}}; color: {{st.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;">{{st.label}}</button>
+
+      <!-- this month -->
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 20px; border-top: 1px solid #ECEEF1; border-bottom: 1px solid #ECEEF1;">
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0;"><span style="font-size: 12px; color: #6A6A6A;">ได้รับเดือนนี้</span><span style="font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: #2F7D14;">+{{earnFmt}}</span></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0 12px 16px; border-left: 1px solid #ECEEF1;"><span style="font-size: 12px; color: #6A6A6A;">ใช้ไปเดือนนี้</span><span style="font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: #D92D20;">-{{spendFmt}}</span></span>
+      </div>
+
+      <div role="group" aria-label="ประเภทรายการ" style="display: flex; gap: 8px; padding: 16px 20px 8px;">
+        <sc-for list="{{histChips}}" as="st" hint-placeholder-count="4">
+          <button onClick="{{st.pick}}" aria-pressed="{{st.pressed}}" style="height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid {{st.border}}; background: {{st.bg}}; color: {{st.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;">{{st.label}}</button>
+        </sc-for>
+      </div>
+
+      <!-- transactions -->
+      <sc-for list="{{history}}" as="h" hint-placeholder-count="2">
+        <section style="display: flex; flex-direction: column;">
+          <h2 style="margin: 8px 0 0; padding: 8px 20px; font-size: 13px; font-weight: 600; color: #6A6A6A; background: #F6F7F8;">{{h.m}}</h2>
+          <ul style="margin: 0; padding: 0 20px; list-style: none;">
+            <sc-for list="{{h.items}}" as="r" hint-placeholder-count="3">
+              <li style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid {{r.divider}};">
+                <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #F1F2F4; color: #3A3F45; display: flex; align-items: center; justify-content: center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 15px; line-height: 1.35;">{{r.t}}</span>
+                  <span style="font-size: 12px; color: #6A6A6A;">{{r.kind}} · {{r.d}}</span>
+                </span>
+                <span style="flex: none; min-width: 84px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right;">
+                  <span aria-label="{{r.aria}}" style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: {{r.amtInk}};">{{r.amtFmt}}</span>
+                  <span style="font-size: 12px; font-variant-numeric: tabular-nums; color: {{r.subInk}};">{{r.sub}}</span>
+                </span>
+              </li>
             </sc-for>
-          </div>
-          <sc-for list="{{history}}" as="h" hint-placeholder-count="2">
-            <section style="display: flex; flex-direction: column; padding: 0 20px;">
-              <h2 style="margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #6A6A6A;">{{h.m}}</h2>
-              <sc-for list="{{h.items}}" as="r" hint-placeholder-count="3">
-                <div style="display: flex; align-items: center; gap: 12px; min-height: 64px; border-bottom: 1px solid #EEF1EE;">
-                  <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{r.iconBg}}; color: {{r.iconFg}}; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg></span>
-                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
-                    <span style="font-size: 15px; line-height: 1.35;">{{r.t}}</span>
-                    <span style="font-size: 12px; color: #6A6A6A;">{{r.d}}</span>
-                  </span>
-                  <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px;">
-                    <span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: {{r.amtInk}};">{{r.amtFmt}}</span>
-                    <sc-if value="{{r.hasNote}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #6A6A6A;">{{r.note}}</span></sc-if>
-                  </span>
-                </div>
-              </sc-for>
-            </section>
-          </sc-for>
-        </div>
-      </sc-if>
+          </ul>
+        </section>
+      </sc-for>
     </div>
   </div>
   <nav aria-label="เมนูหลัก" style="position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 10px;">
@@ -122,6 +116,18 @@ class Component extends DCLogic {
       if (id) st.numId = id;
       const cart = JSON.parse(window.sessionStorage.getItem('myais.cart') || 'null');
       if (Array.isArray(cart)) st.cartCount = cart.reduce((a, c) => a + (c.qty || 1), 0);
+      // activated coupons: end times survive page changes (sample ones are seeded once)
+      let active = JSON.parse(window.sessionStorage.getItem('myais.active') || 'null');
+      if (!active || typeof active !== 'object') {
+        const now = Date.now();
+        active = { a1: now + (14 * 60 + 32) * 1000, a2: now + (8 * 60 + 45) * 1000, a3: now + 59 * 1000 };
+        window.sessionStorage.setItem('myais.active', JSON.stringify(active));
+      }
+      st.active = active;
+      const used = JSON.parse(window.sessionStorage.getItem('myais.couponUsed') || 'null');
+      if (used && typeof used === 'object') st.usedIds = used;
+      const owned = JSON.parse(window.sessionStorage.getItem('myais.owned') || 'null');
+      if (Array.isArray(owned)) st.owned = owned;
       const raw = window.sessionStorage.getItem('myais.myrewards');
       if (raw) {
         window.sessionStorage.removeItem('myais.myrewards');
@@ -129,7 +135,11 @@ class Component extends DCLogic {
         if (v && Date.now() - (v.at || 0) < 60000) {
           if (v.tab === 'orders') st.tab = 'orders';
           if (v.tab === 'ready') { st.tab = 'coupons'; st.status = 'ready'; }
-          if (v.open) { st.sheetId = v.open; st.codeOpen = true; }
+          if (v.open) {
+            st.sheetId = v.open; st.codeOpen = true;
+            if (!st.active[v.open]) { st.active = { ...st.active, [v.open]: Date.now() + 15 * 60 * 1000 }; window.sessionStorage.setItem('myais.active', JSON.stringify(st.active)); }
+          }
+          if (v.tab === 'coupons') st.tab = 'coupons';
           if (v.added) st.added = v.added;   // coupon just redeemed on the detail screen
         }
       }
@@ -137,8 +147,15 @@ class Component extends DCLogic {
     if (st.added) st.toast = 'เก็บไว้ในคูปองของฉันแล้ว';
     if (Object.keys(st).length) this.setState(st);
     if (st.toast) this._toastT = setTimeout(() => this.setState({ toast: null }), 2600);
+    // one-second tick for the countdowns
+    this._tick = setInterval(() => {
+      const a = (this.state && this.state.active) || {};
+      const now = Date.now();
+      const live = Object.keys(a).some((k) => a[k] > now - 1500);
+      if (live) this.setState({ now });
+    }, 1000);
   }
-  componentWillUnmount() { clearTimeout(this._toastT); clearTimeout(this._copyT); }
+  componentWillUnmount() { clearTimeout(this._toastT); clearTimeout(this._copyT); clearInterval(this._tick); }
   renderVals() {
     if (this._reduce === undefined) {
       try { this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { this._reduce = false; }
@@ -183,8 +200,27 @@ class Component extends DCLogic {
     ];
     // a coupon redeemed on the detail screen shows up first, marked "ใหม่"
     const added = s.added ? [{ id: 'cNew', brand: s.added.brand || '', title: s.added.title || 'คูปองใหม่', img: s.added.img || '', fill: !!s.added.fill, logo: !!s.added.logo, status: 'ready', days: 30, exp: '1 ม.ค. 70', ch: 'store', code: s.added.code || 'MY-NEW-2412', barcode: '8850 1200 4455 7781', got: 'วันนี้', where: (s.added.brand || 'พาร์ตเนอร์') + ' ทุกสาขา', cat: 'food', isNew: true }] : [];
+    // sample activated coupons (15-minute window, see myais.active)
+    const ACTIVE_SAMPLE = [
+      { id: 'a1', brand: 'Starbucks', title: 'ส่วนลด 100 บาท', img: IMG.sbFrappe, status: 'ready', days: 30, exp: '1 ม.ค. 70', ch: 'store', code: 'SB-4QX2-7781', barcode: '8850 7214 5512 9087', got: 'วันนี้ · 400 คะแนน', where: 'Starbucks ทุกสาขา', cat: 'drink' },
+      { id: 'a2', brand: "McDonald's", title: 'ฟรีเฟรนช์ฟรายส์', img: '', status: 'ready', days: 14, exp: '16 ธ.ค. 69', ch: 'store', code: 'MC-FR13-0275', barcode: '8850 3304 1180 6642', got: 'วันนี้ · ฟรี', where: "McDonald's ทุกสาขา", cat: 'food', cardBg: '#C8102E', cardText: "McDonald's" },
+      { id: 'a3', brand: 'SF Cinema', title: 'ส่วนลดตั๋วหนัง 100 บาท', img: IMG.sfLogo, logo: true, status: 'ready', days: 20, exp: '22 ธ.ค. 69', ch: 'store', code: 'SF-100T-5532', barcode: '8850 6120 9934 2210', got: 'วันนี้ · 300 คะแนน', where: 'SF Cinema ทุกสาขา', cat: 'ent' },
+    ];
+    // coupons from bundle deals bought in the cart (one coupon per included reward)
+    const owned = Array.isArray(s.owned) ? s.owned : [];
     const usedIds = s.usedIds || {};
-    const all = [...added, ...base].map((c) => (usedIds[c.id] ? { ...c, status: 'used', on: 'วันนี้' } : c));
+    const activeMap = s.active || {};
+    const nowMs = s.now || Date.now();
+    const mmss = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+    const all = [...ACTIVE_SAMPLE, ...owned, ...added, ...base].map((c) => {
+      if (usedIds[c.id]) return { ...c, status: 'used', on: usedIds[c.id] === true ? 'วันนี้' : usedIds[c.id] };
+      const end = activeMap[c.id];
+      if (end && end <= nowMs) return { ...c, status: 'used', on: 'วันนี้ · ครบ 15 นาที', timedOut: true };
+      if (end) return { ...c, status: 'active', end };
+      return c;
+    });
+    const persistUsed = (next) => { try { window.sessionStorage.setItem('myais.couponUsed', JSON.stringify(next)); } catch (err) { /* ignore */ } };
+    const persistActive = (next) => { try { window.sessionStorage.setItem('myais.active', JSON.stringify(next)); } catch (err) { /* ignore */ } };
     const deco = (c) => {
       const ch = CH[c.ch] || CH.store;
       const urgent = c.status === 'ready' && c.days <= 7;
@@ -192,7 +228,9 @@ class Component extends DCLogic {
       return {
         ...c,
         isNew: !!c.isNew,
-        img: c.img || '', hasImg: !!c.img, noImg: !c.img,
+        img: c.img || '', hasImg: !!c.img, noImg: !c.img && !c.cardBg,
+        isCard: !c.img && !!c.cardBg, cardBg: c.cardBg || '', cardText: c.cardText || '',
+        hasRef: !!c.bundleRef, bundleRef: c.bundleRef || '',
         imgPad: c.fill ? '0px' : (c.logo ? '14px' : '8px'), imgFit: c.fill ? 'cover' : 'contain',
         imgOp: ready ? 1 : 0.5,
         titleInk: ready ? '#222222' : '#6A6A6A',
@@ -204,7 +242,7 @@ class Component extends DCLogic {
         chLabel: ch.label, chIcon: ch.icon, useLabel: ch.use,
         steps: ch.steps.map((t, i) => ({ n: i + 1, t })),
         terms: [{ t: 'ใช้ได้ 1 ครั้งต่อ 1 คูปอง ไม่สามารถแลกเปลี่ยนเป็นเงินสด' }, { t: 'ไม่สามารถใช้ร่วมกับโปรโมชันอื่น' }, { t: 'โค้ดหมดอายุเมื่อพนักงานสแกนแล้ว หรือเมื่อถึงวันหมดอายุ' }],
-        pastNote: c.status === 'used' ? 'ใช้สิทธิ์เรียบร้อยแล้ว' : 'คูปองหมดอายุแล้ว',
+        pastNote: c.timedOut ? 'ครบเวลาใช้งาน 15 นาทีแล้ว' : (c.status === 'used' ? 'ใช้สิทธิ์เรียบร้อยแล้ว' : 'คูปองหมดอายุแล้ว'),
         againLabel: c.again ? 'แลกอีกครั้ง' : 'ดูสิทธิ์ที่คล้ายกัน',
         againHref: c.again ? 'RewardDetail.dc.html' : 'Explore.dc.html',
         again: () => (c.again
@@ -217,12 +255,22 @@ class Component extends DCLogic {
     const coupons = all.map(deco);
     const useCoupon = (c) => {
       if (c.ch === 'auto') {
-        this.setState({ usedIds: { ...((this.state && this.state.usedIds) || {}), [c.id]: true }, detailOpen: false });
+        const nextUsed = { ...((this.state && this.state.usedIds) || {}), [c.id]: 'วันนี้' };
+        persistUsed(nextUsed);
+        this.setState({ usedIds: nextUsed, detailOpen: false });
         toast('เปิดใช้ ' + c.title + ' แล้ว');
         return;
       }
-      this.setState({ sheetId: c.id, detailOpen: false, codeOpen: true, codeView: c.ch === 'online' ? 'code' : 'qr', copied: false });
+      // start the 15-minute window once; reopening keeps the remaining time
+      const cur = (this.state && this.state.active) || {};
+      const next = cur[c.id] ? cur : { ...cur, [c.id]: Date.now() + 15 * 60 * 1000 };
+      if (next !== cur) persistActive(next);
+      this.setState({ active: next, now: Date.now(), sheetId: c.id, detailOpen: false, codeOpen: true, codeView: c.ch === 'online' ? 'code' : 'qr', copied: false });
     };
+    const activeList = coupons.filter((c) => c.status === 'active').sort((a, b) => a.end - b.end).map((c, i, arr) => {
+      const ms = c.end - nowMs;
+      return { ...c, left: mmss(ms), leftInk: ms < 60000 ? '#D92D20' : '#222222', divider: i === arr.length - 1 ? 'transparent' : '#EEF0F2', show: () => this.setState({ sheetId: c.id, codeOpen: true, detailOpen: false, codeView: c.ch === 'online' ? 'code' : 'qr', copied: false }) };
+    });
     const status = s.status ?? 'ready';
     const count = (k) => coupons.filter((c) => c.status === k).length;
     const chip = (id, label, on, pick) => ({ id, label, pick, pressed: on ? 'true' : 'false', bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? INK : '#D5DCD7' });
@@ -248,6 +296,7 @@ class Component extends DCLogic {
 
     // ---- open coupon (details / code) ----
     const cs = coupons.find((c) => c.id === s.sheetId) || coupons[0];
+    const csMs = cs && cs.end ? cs.end - nowMs : 15 * 60 * 1000;
     const codeView = s.codeView ?? 'qr';
     const codeTabs = [['qr', 'QR Code'], ['barcode', 'Barcode'], ['code', 'Code']].map(([id, label]) => {
       const on = id === codeView;
@@ -276,40 +325,51 @@ class Component extends DCLogic {
     }));
 
     // ---- points history ----
-    const EARN = 'M12 19V5M5 12l7-7 7 7';
-    const SPEND = 'M12 5v14M19 12l-7 7-7-7';
+    const IN = 'M17 7 7 17M17 17H7V7';
+    const OUT = 'M7 17 17 7M7 7h10v10';
+    const EXP = 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2';
     const HIST = [
       { m: 'ธันวาคม 2569', items: [
-        { t: 'แลก แพ็กเน็ต 10GB นาน 7 วัน', d: '1 ธ.ค. · 09:12', amt: -250 },
-        { t: 'คะแนนจากค่าบริการรายเดือน', d: '1 ธ.ค. · 00:05', amt: 460 },
+        { t: 'แพ็กเน็ต 10GB นาน 7 วัน', d: '1 ธ.ค. 09:12', amt: -250 },
+        { t: 'ค่าบริการรายเดือน', d: '1 ธ.ค. 00:05', amt: 460 },
       ] },
       { m: 'พฤศจิกายน 2569', items: [
-        { t: 'แลก Starbucks ส่วนลด ฿100', d: '28 พ.ย. · 14:20', amt: -400 },
-        { t: 'โอนคะแนนเข้าจาก The 1', d: '22 พ.ย. · 18:02', amt: 500, note: 'อัตรา 4:1' },
-        { t: 'แลก AirPods Max ตัดเสียงรบกวน', d: '19 พ.ย. · 21:04', amt: -8000, note: '+ ฿15,900' },
-        { t: 'แลก KFC ไก่ทอด 2 ชิ้น ลด ฿50', d: '19 พ.ย. · 12:41', amt: -1 },
-        { t: 'จ่ายบิลผ่านแอป myAIS', d: '5 พ.ย. · 08:15', amt: 125 },
-        { t: 'คะแนนจากค่าบริการรายเดือน', d: '1 พ.ย. · 00:05', amt: 460 },
+        { t: 'Starbucks ส่วนลด ฿100', d: '28 พ.ย. 14:20', amt: -400 },
+        { t: 'โอนคะแนนจาก The 1', d: '22 พ.ย. 18:02', amt: 500 },
+        { t: 'AirPods Max ตัดเสียงรบกวน', d: '19 พ.ย. 21:04', amt: -8000 },
+        { t: 'KFC ไก่ทอด 2 ชิ้น ลด ฿50', d: '19 พ.ย. 12:41', amt: -1 },
+        { t: 'จ่ายบิลผ่านแอป myAIS', d: '5 พ.ย. 08:15', amt: 125 },
+        { t: 'ค่าบริการรายเดือน', d: '1 พ.ย. 00:05', amt: 460 },
       ] },
       { m: 'ตุลาคม 2569', items: [
-        { t: 'คะแนนหมดอายุ', d: '31 ต.ค. · 23:59', amt: -300, expired: true },
-        { t: 'ภารกิจ: ใช้แอป 7 วันติด', d: '14 ต.ค. · 10:30', amt: 50 },
+        { t: 'คะแนนหมดอายุรอบปี 2568', d: '31 ต.ค. 23:59', amt: -1200, expired: true },
+        { t: 'ภารกิจ: ใช้แอป 7 วันติด', d: '14 ต.ค. 10:30', amt: 50 },
       ] },
     ];
     const hf = s.hf ?? 'all';
-    const history = HIST.map((g) => ({
-      m: g.m,
-      items: g.items.filter((r) => hf === 'all' || (hf === 'earn' ? r.amt > 0 : r.amt < 0)).map((r) => ({
-        ...r,
-        hasNote: !!r.note, note: r.note || '',
-        amtFmt: (r.amt > 0 ? '+' : '−') + Math.abs(r.amt).toLocaleString('en-US'),
-        amtInk: r.amt > 0 ? '#2F7D14' : (r.expired ? '#C2410C' : '#222222'),
-        icon: r.amt > 0 ? EARN : SPEND,
-        iconBg: r.amt > 0 ? '#E8F3E3' : (r.expired ? '#FFF1E8' : '#F1F4F1'),
-        iconFg: r.amt > 0 ? '#2F7D14' : (r.expired ? '#C2410C' : '#4A5058'),
-      })),
-    })).filter((g) => g.items.length > 0);
-    const histChips = [['all', 'ทั้งหมด'], ['earn', 'ได้รับ'], ['spend', 'ใช้ไป']].map(([id, label]) => chip(id, label, id === hf, () => this.setState({ hf: id })));
+    const fmtAmt = (n) => (n > 0 ? '+' : '-') + Math.abs(n).toLocaleString('en-US');
+    // running balance, newest first (balance after each transaction)
+    let bal = num.points;
+    const withBal = HIST.map((g) => ({ ...g, items: g.items.map((r) => { const after = bal; bal -= r.amt; return { ...r, after }; }) }));
+    const pass = (r) => hf === 'all' || (hf === 'earn' && r.amt > 0) || (hf === 'spend' && r.amt < 0 && !r.expired) || (hf === 'expired' && r.expired);
+    const history = withBal.map((g) => {
+      const items = g.items.filter(pass);
+      return {
+        m: g.m,
+        items: items.map((r, i) => ({
+          ...r,
+          kind: r.expired ? 'หมดอายุ' : (r.amt > 0 ? 'ได้รับคะแนน' : 'แลกสิทธิ์'),
+          icon: r.expired ? EXP : (r.amt > 0 ? IN : OUT),
+          amtFmt: fmtAmt(r.amt),
+          amtInk: r.amt > 0 ? '#2F7D14' : '#D92D20',
+          aria: (r.amt > 0 ? 'ได้รับ ' : (r.expired ? 'หมดอายุ ' : 'ใช้ ')) + Math.abs(r.amt).toLocaleString('en-US') + ' คะแนน',
+          sub: r.expired ? 'คะแนนหมดอายุ' : 'คงเหลือ ' + r.after.toLocaleString('en-US'),
+          subInk: r.expired ? '#D92D20' : '#8A8F94',
+          divider: i === items.length - 1 ? 'transparent' : '#EEF0F2',
+        })),
+      };
+    }).filter((g) => g.items.length > 0);
+    const histChips = [['all', 'ทั้งหมด'], ['earn', 'ได้รับ'], ['spend', 'ใช้ไป'], ['expired', 'หมดอายุ']].map(([id, label]) => chip(id, label, id === hf, () => this.setState({ hf: id })));
     const monthEarn = HIST[0].items.filter((r) => r.amt > 0).reduce((a, r) => a + r.amt, 0);
     const monthSpend = HIST[0].items.filter((r) => r.amt < 0).reduce((a, r) => a - r.amt, 0);
 
@@ -346,7 +406,7 @@ class Component extends DCLogic {
       cs,
       detailOpen: !!s.detailOpen, closeDetail: () => this.setState({ detailOpen: false }),
       useFromDetail: () => useCoupon(cs),
-      codeOpen: !!s.codeOpen, closeCode: () => this.setState({ codeOpen: false }),
+      codeOpen: !!s.codeOpen && !(cs && cs.timedOut), closeCode: () => this.setState({ codeOpen: false }),
       codeTabs, showQr: codeView === 'qr', showBarcode: codeView === 'barcode', showCode: codeView === 'code',
       copyLabel: s.copied ? 'คัดลอกแล้ว' : 'คัดลอกโค้ด',
       copyCode: () => {
@@ -356,9 +416,13 @@ class Component extends DCLogic {
         this._copyT = setTimeout(() => this.setState({ copied: false }), 1800);
       },
       markUsed: () => {
-        this.setState({ codeOpen: false, usedIds: { ...((this.state && this.state.usedIds) || {}), [cs.id]: true } });
+        const next = { ...((this.state && this.state.usedIds) || {}), [cs.id]: 'วันนี้' };
+        persistUsed(next);
+        this.setState({ codeOpen: false, usedIds: next });
         toast('ใช้คูปองสำเร็จ · ย้ายไปที่ “ใช้แล้ว”');
       },
+      hasActive: activeList.length > 0, activeList, activeCount: activeList.length,
+      csLeft: cs && cs.status === 'used' ? 'หมดเวลาแล้ว' : mmss(csMs), csLeftInk: csMs < 60000 ? '#D92D20' : '#4A5058',
       showHist: true,
       toast: s.toast || '', hasToast: !!s.toast, hasUndo: false, undo: () => {},
       toastBottom: sheetUp ? 40 : 112,

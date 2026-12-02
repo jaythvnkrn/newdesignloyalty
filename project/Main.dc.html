@@ -240,8 +240,8 @@ body{margin:0}
                 </span>
                 <span style="font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{fd.title}}</span>
                 <span style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px;">
-                  <span style="font-size: 16px; font-weight: 700; color: {{accentInk}}; white-space: nowrap;">{{fd.now}}</span>
-                  <span style="font-size: 12px; color: #6A6A6A; text-decoration: line-through; white-space: nowrap;">{{fd.was}}</span>
+                  <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 700; color: {{accentInk}}; white-space: nowrap;"><sc-if value="{{fd.isPts}}" hint-placeholder-val="{{false}}"><span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center;">P</span></sc-if>{{fd.nowNum}}</span>
+                  <span style="font-size: 12px; color: #6A6A6A; text-decoration: line-through; white-space: nowrap;">{{fd.wasNum}}</span>
                 </span>
                 <span style="display: flex; flex-direction: column; gap: 4px;">
                   <span aria-hidden="true" style="position: relative; display: block; height: 4px; border-radius: 999px; overflow: hidden; background: {{accentTrack}};"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{fd.sold}}%; border-radius: 999px; background: {{flashFill}};"></span></span>
@@ -252,6 +252,30 @@ body{margin:0}
           </div>
         </div>
       </section>
+
+      <!-- ---------- BUNDLE DEALS (ดีลสุดคุ้ม) ---------- -->
+      <section aria-labelledby="h-bundle" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 20px;">
+          <h2 id="h-bundle" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">ดีลสุดคุ้ม</h2>
+          <span style="font-size: 13px; color: #6A6A6A;">ซื้อคู่กันในราคาพิเศษ · ได้คูปองแยกใช้ทีละใบ</span>
+        </div>
+        <div style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline-start: 20px;">
+          <div style="display: flex; gap: 12px; width: max-content; padding: 0 20px;">
+            <sc-for list="{{bundles}}" as="bd" hint-placeholder-count="4">
+              <a href="BundleDetail.dc.html" onClick="{{bd.open}}" aria-label="{{bd.brands}} {{bd.title}} ราคา {{bd.priceFmt}} บาท ประหยัด {{bd.saveFmt}} บาท" style="scroll-snap-align: start; width: 156px; flex: none; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit;">
+                <span aria-hidden="true" style="position: relative; display: block; width: 100%; height: 156px; border-radius: 16px; overflow: hidden; background: {{bd.bg}};"><span style="position: absolute; left: 50%; top: 50%; width: 66px; aspect-ratio: 1.58; box-sizing: border-box; padding: 7px; border-radius: 7px; background: {{bd.aBg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transform: translate(-104%, -50%) rotate(-6deg); box-shadow: 0 3px 9px rgba(0,0,0,0.16);"><span style="font-size: 9px; font-weight: 700; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;">{{bd.aName}}</span><span style="align-self: flex-end; font-size: 12px; font-weight: 700; line-height: 1;">{{bd.aVal}}</span></span><span style="position: absolute; left: 50%; top: 50%; width: 66px; aspect-ratio: 1.58; box-sizing: border-box; padding: 7px; border-radius: 7px; background: {{bd.bBg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transform: translate(4%, -50%) rotate(6deg); box-shadow: 0 3px 9px rgba(0,0,0,0.16);"><span style="font-size: 9px; font-weight: 700; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;">{{bd.bName}}</span><span style="align-self: flex-end; font-size: 12px; font-weight: 700; line-height: 1;">{{bd.bVal}}</span></span><span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 23px; height: 23px; border-radius: 50%; background: #FFFFFF; color: #151515; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.14);">+</span></span>
+                <span style="display: flex; flex-direction: column; gap: 1px;">
+                  <span style="font-size: 12px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{bd.brands}}</span>
+                  <span style="height: 2.9em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; font-weight: 600; line-height: 1.45;">{{bd.title}}</span>
+                  <span style="display: flex; align-items: baseline; gap: 6px; margin-top: 3px; white-space: nowrap;"><span style="font-size: 15px; font-weight: 700;">฿{{bd.priceFmt}}</span><span style="font-size: 12px; color: #6A6A6A; text-decoration: line-through;">฿{{bd.origFmt}}</span></span>
+                  <span style="font-size: 12px; font-weight: 600; color: #2F7D14;">ประหยัด ฿{{bd.saveFmt}}</span>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
 
       <!-- ---------- 3. RECOMMENDED FOR YOU (row 1 follows the points you have) ---------- -->
       <section aria-labelledby="h-foryou" style="display: flex; flex-direction: column; gap: 18px;">
@@ -1077,6 +1101,9 @@ class Component extends DCLogic {
       ...f,
       imgPad: f.fill ? '0px' : (f.logo ? '28px' : '12px'),
       imgFit: f.fill ? 'cover' : 'contain',
+      isPts: f.now.indexOf('คะแนน') >= 0,
+      nowNum: f.now.indexOf('คะแนน') >= 0 ? f.now.replace(/\s*คะแนน/, '') : f.now,
+      wasNum: f.was.indexOf('คะแนน') >= 0 ? f.was.replace(/\s*คะแนน/, '') : f.was,
       stockLabel: f.sold >= 90 ? 'ใกล้หมดแล้ว!' : 'ขายแล้ว ' + f.sold + '%',
       stockColor: f.sold >= 90 ? '#C2410C' : '#6A6A6A',
       href: 'RewardDetail.dc.html',
@@ -1086,6 +1113,54 @@ class Component extends DCLogic {
         openReward({ variant: 'redeem', id: f.id, title: f.title, brand: f.title.split(' ')[0], img: f.img || '', fill: !!f.fill, logo: !!f.logo, type: 'Flash Deal', pts: isPts ? n(f.now) : null, cash: isPts ? null : n(f.now), was: isPts ? null : n(f.was), free: false, exclusive: '' });
       },
     }));
+
+    const BUNDLES = [
+      { id: 'bd1', brands: 'Central + MUJI', title: 'คูปองช้อปปิ้ง มูลค่า 1,000 บาท', price: 800, desc: 'บัตรของขวัญ Central และ MUJI ในดีลเดียว ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Central', name: 'Central Gift Card', value: 500, bg: '#B0122C', days: 180, where: 'ห้างเซ็นทรัลทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'MUJI', name: 'MUJI Gift Card', value: 500, bg: '#7F0019', days: 180, where: 'MUJI ทุกสาขาในประเทศไทย', ch: 'store', cat: 'shop' }] },
+      { id: 'bd2', brands: 'Starbucks + Krispy Kreme', title: 'เครื่องดื่ม + โดนัท มูลค่า 400 บาท', price: 299, desc: 'กาแฟกับโดนัทคู่โปรด ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Starbucks', name: 'Starbucks e-Voucher', value: 200, bg: '#00704A', days: 90, where: 'Starbucks ทุกสาขา', ch: 'store', cat: 'drink' },
+        { brand: 'Krispy Kreme', name: 'Krispy Kreme e-Voucher', value: 200, bg: '#B3122E', days: 90, where: 'Krispy Kreme ทุกสาขา', ch: 'store', cat: 'food' }] },
+      { id: 'bd3', brands: "SF Cinema + Swensen's", title: 'ดูหนัง + ไอศกรีม มูลค่า 500 บาท', price: 399, desc: 'ดูหนังแล้วต่อไอศกรีม ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'SF Cinema', name: 'SF Cinema e-Voucher', value: 300, bg: '#1B2A6B', days: 60, where: 'SF Cinema ทุกสาขา', ch: 'store', cat: 'ent' },
+        { brand: "Swensen's", name: "Swensen's e-Voucher", value: 200, bg: '#C8102E', days: 60, where: "Swensen's ทุกสาขา", ch: 'store', cat: 'food' }] },
+      { id: 'bd4', brands: 'GrabFood + GrabCar', title: 'สั่งอาหาร + เดินทาง มูลค่า 500 บาท', price: 399, desc: 'โค้ดส่วนลดสั่งอาหารและเรียกรถ ได้ 2 โค้ดแยกใช้ทีละใบ', parts: [
+        { brand: 'GrabFood', name: 'โค้ดส่วนลด GrabFood', value: 300, bg: '#00873D', days: 30, where: 'แอป Grab', ch: 'online', cat: 'food' },
+        { brand: 'GrabCar', name: 'โค้ดส่วนลด GrabCar', value: 200, bg: '#005F2B', days: 30, where: 'แอป Grab', ch: 'online', cat: 'travel' }] },
+      { id: 'bd5', brands: 'UNIQLO + MUJI', title: 'คูปองแฟชั่น มูลค่า 1,000 บาท', price: 850, desc: 'บัตรของขวัญ UNIQLO และ MUJI ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'UNIQLO', name: 'UNIQLO Gift Card', value: 500, bg: '#D70015', days: 180, where: 'UNIQLO ทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'MUJI', name: 'MUJI Gift Card', value: 500, bg: '#7F0019', days: 180, where: 'MUJI ทุกสาขาในประเทศไทย', ch: 'store', cat: 'shop' }] },
+      { id: 'bd6', brands: 'Tops + Gourmet Market', title: 'คูปองซูเปอร์มาร์เก็ต มูลค่า 1,000 บาท', price: 850, desc: 'ช้อปของใช้และของสดได้ทั้งสองร้าน ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Tops', name: 'Tops e-Coupon', value: 500, bg: '#C4161C', days: 90, where: 'Tops ทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'Gourmet Market', name: 'Gourmet Market Gift Card', value: 500, bg: '#1F3B2E', days: 90, where: 'Gourmet Market ทุกสาขา', ch: 'store', cat: 'shop' }] },
+      { id: 'bd7', brands: 'Agoda + Klook', title: 'ที่พัก + กิจกรรมท่องเที่ยว มูลค่า 1,500 บาท', price: 1199, desc: 'จองที่พักและกิจกรรมสำหรับทริปถัดไป ได้ 2 โค้ดแยกใช้ทีละใบ', parts: [
+        { brand: 'Agoda', name: 'โค้ดส่วนลด Agoda', value: 1000, bg: '#2B2F7A', days: 180, where: 'แอปและเว็บไซต์ Agoda', ch: 'online', cat: 'travel' },
+        { brand: 'Klook', name: 'โค้ดส่วนลด Klook', value: 500, bg: '#C2470E', days: 180, where: 'แอปและเว็บไซต์ Klook', ch: 'online', cat: 'travel' }] },
+      { id: 'bd8', brands: 'Watsons + Boots', title: 'คูปองบิวตี้ มูลค่า 1,000 บาท', price: 799, desc: 'สกินแคร์และของใช้ส่วนตัวจากสองร้าน ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Watsons', name: 'Watsons e-Voucher', value: 500, bg: '#007A82', days: 90, where: 'Watsons ทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'Boots', name: 'Boots e-Voucher', value: 500, bg: '#0B3D91', days: 90, where: 'Boots ทุกสาขา', ch: 'store', cat: 'shop' }] },
+      { id: 'bd9', brands: 'After You + Bonchon', title: 'ของหวาน + ไก่ทอด มูลค่า 600 บาท', price: 499, desc: 'ของหวานกับไก่ทอดเกาหลี ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'After You', name: 'After You e-Voucher', value: 300, bg: '#6B4A2B', days: 60, where: 'After You ทุกสาขา', ch: 'store', cat: 'food' },
+        { brand: 'Bonchon', name: 'Bonchon e-Voucher', value: 300, bg: '#8E1B1B', days: 60, where: 'Bonchon ทุกสาขา', ch: 'store', cat: 'food' }] },
+      { id: 'bd10', brands: 'AIS + Major Cineplex', title: 'เน็ต + ดูหนัง มูลค่า 599 บาท', price: 449, desc: 'แพ็กเน็ต AIS กับตั๋วหนัง Major ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'AIS', name: 'แพ็กเน็ต AIS', value: 299, bg: '#4F7A00', days: 30, where: 'เบอร์ AIS ของคุณ', ch: 'auto', cat: 'pack' },
+        { brand: 'Major', name: 'Major Cineplex e-Voucher', value: 300, bg: '#B5121B', days: 60, where: 'Major Cineplex ทุกสาขา', ch: 'store', cat: 'ent' }] },
+    ];
+    const fmtB = (n) => n.toLocaleString('en-US');
+    // derived numbers (original = sum of reward values; savings = original - price)
+    const bundleOf = (b) => {
+      const orig = b.parts.reduce((a, p) => a + p.value, 0);
+      const save = orig - b.price;
+      return {
+        ...b, orig, save,
+        priceFmt: fmtB(b.price), origFmt: fmtB(orig), saveFmt: fmtB(save), savePct: Math.round((save / orig) * 100),
+        bg: '#F3F6F4',
+        aBg: b.parts[0].bg, aName: b.parts[0].brand, aVal: '฿' + fmtB(b.parts[0].value),
+        bBg: b.parts[1].bg, bName: b.parts[1].brand, bVal: '฿' + fmtB(b.parts[1].value),
+        count: b.parts.length,
+      };
+    };
+    const bundles = BUNDLES.map(bundleOf).map((b) => ({ ...b, open: () => handoff('myais.bundle', { id: b.id }) }));
 
     // ---- brands ----
     const brands = [
@@ -1223,7 +1298,7 @@ class Component extends DCLogic {
       compactPE: scrolled ? 'auto' : 'none',
       compactHidden: scrolled ? 'false' : 'true',
       compactTab: scrolled ? 0 : -1,
-      forYouRows,
+      forYouRows, bundles,
       quickActions, homeCats,
       openAllCats: () => handoff('myais.explore', {}),
       openNearby: () => handoff('myais.explore', { filter: 'nearby' }),

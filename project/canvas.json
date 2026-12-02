@@ -109,6 +109,15 @@
       "w": 402,
       "x": 5302,
       "y": 0
+    },
+    "BundleDetail.dc.html": {
+      "h": 874,
+      "is_interactive": true,
+      "radius": 55,
+      "title": "13 · ดีลสุดคุ้ม — รายละเอียด · เพิ่มลงตะกร้า",
+      "w": 402,
+      "x": 5784,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -122,7 +131,7 @@
   "notes": {
     "pageTitle": {
       "kind": "title1",
-      "maxW": 5704,
+      "maxW": 6186,
       "text": "myAIS Privilege — Home (iPhone 18 Pro)",
       "w": 240,
       "x": 0,
@@ -141,7 +150,8 @@
     "MyRewards.dc.html",
     "Cart.dc.html",
     "History.dc.html",
-    "Favorites.dc.html"
+    "Favorites.dc.html",
+    "BundleDetail.dc.html"
   ],
   "pages": [],
   "title": "myAIS Privilege — Home (iPhone 18 Pro)"

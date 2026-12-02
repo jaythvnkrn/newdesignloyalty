@@ -123,7 +123,7 @@ body{margin:0}
                   <sc-if value="{{o.linked}}" hint-placeholder-val="{{false}}"><span style="padding: 0 6px; border-radius: 999px; background: #EAF5E3; color: #1E5A0C; font-size: 12px; font-weight: 600;">เชื่อมแล้ว</span></sc-if>
                 </span>
                 <span style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;">
-                  <span style="font-size: 15px; font-weight: 700;">{{o.price}}</span>
+                  <span style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 15px; font-weight: 700;"><sc-if value="{{o.pp.free}}" hint-placeholder-val="{{false}}"><span style="color: #2F7D14;">ฟรี</span></sc-if><sc-if value="{{o.pp.hasPts}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 3px;"><span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 8px; font-weight: 800; line-height: 14px; text-align: center;">P</span>{{o.pp.ptsFmt}}</span></sc-if><sc-if value="{{o.pp.plus}}" hint-placeholder-val="{{false}}"><span style="font-weight: 500; color: #6A6A6A;">+</span></sc-if><sc-if value="{{o.pp.hasCash}}" hint-placeholder-val="{{false}}"><span>{{o.pp.cashFmt}}</span></sc-if></span>
                   <sc-if value="{{o.hasWas}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #6A6A6A; text-decoration: line-through;">{{o.was}}</span></sc-if>
                 </span>
                 <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: {{o.subColor}};">
@@ -216,7 +216,7 @@ body{margin:0}
   <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; flex-direction: column; gap: 10px; padding: 12px 20px 34px; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #E3E8E4;">
     <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
       <span style="font-size: 12px; color: #6A6A6A;">{{payLabel}}</span>
-      <span style="display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;"><span style="font-size: 13px; font-weight: 500; color: #4A5058;">ราคา</span><span style="font-size: 17px; font-weight: 700;">{{payTotal}}</span></span>
+      <span style="display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;"><span style="font-size: 13px; font-weight: 500; color: #4A5058;">ราคา</span><span style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 17px; font-weight: 700;"><sc-if value="{{tp.free}}" hint-placeholder-val="{{false}}"><span style="color: #2F7D14;">ฟรี</span></sc-if><sc-if value="{{tp.hasPts}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 3px;"><span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center;">P</span>{{tp.ptsFmt}}</span></sc-if><sc-if value="{{tp.plus}}" hint-placeholder-val="{{false}}"><span style="font-weight: 500; color: #6A6A6A;">+</span></sc-if><sc-if value="{{tp.hasCash}}" hint-placeholder-val="{{false}}"><span>{{tp.cashFmt}}</span></sc-if></span></span>
     </div>
     <div style="display: flex; gap: 10px;">
       <sc-if value="{{r.hasCart}}" hint-placeholder-val="{{false}}">
@@ -278,7 +278,7 @@ body{margin:0}
             <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #F3F6F4; font-size: 14px;">
               <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ใช้สิทธิ์กับเบอร์</span><span style="font-weight: 600;">{{num.number}}</span></div>
               <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ชำระด้วย</span><span style="font-weight: 600;">{{payName}}</span></div>
-              <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ยอดที่ใช้</span><span style="font-weight: 700;">{{payTotal}}</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ยอดที่ใช้</span><span style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 700;"><sc-if value="{{tp.free}}" hint-placeholder-val="{{false}}"><span style="color: #2F7D14;">ฟรี</span></sc-if><sc-if value="{{tp.hasPts}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 3px;"><span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 8px; font-weight: 800; line-height: 14px; text-align: center;">P</span>{{tp.ptsFmt}}</span></sc-if><sc-if value="{{tp.plus}}" hint-placeholder-val="{{false}}"><span style="font-weight: 500; color: #6A6A6A;">+</span></sc-if><sc-if value="{{tp.hasCash}}" hint-placeholder-val="{{false}}"><span>{{tp.cashFmt}}</span></sc-if></span></div>
               <sc-if value="{{showBalanceAfter}}" hint-placeholder-val="{{true}}">
                 <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">คะแนนคงเหลือหลังแลก</span><span style="font-weight: 600;">{{balanceAfter}}</span></div>
               </sc-if>
@@ -548,7 +548,8 @@ class Component extends DCLogic {
         ...o,
         name: p.free ? 'สิทธิ์ฟรี' : o.name,
         price: p.free ? 'ฟรี' : priceStr(p, qty),
-        hasWas: !!p.was, was: p.was ? fmt(p.was * qty) + ' บาท' : '',
+        hasWas: !!p.was, was: p.was ? '฿' + fmt(p.was * qty) : '',
+        pp: { free: !!p.free, hasPts: !p.free && !!p.pts, ptsFmt: p.pts ? fmt(p.pts * qty) : '', hasCash: !p.free && !!p.cash, cashFmt: p.cash ? '฿' + fmt(p.cash * qty) : '', plus: !p.free && !!p.pts && !!p.cash },
         sub: p.free ? 'ไม่ใช้คะแนน' : (ok ? o.balLabel : 'คะแนนไม่พอ · ' + o.balLabel),
         short: !ok,
         subColor: ok ? '#6A6A6A' : '#C2410C',
@@ -644,6 +645,7 @@ class Component extends DCLogic {
       payName: sel.name,
       payLabel: 'ชำระด้วย ' + sel.name + (qty > 1 ? ' · ' + qty + ' ชิ้น' : ''),
       payTotal: sel.price,
+      tp: sel.pp,
       showBalanceAfter: usesAisPoints,
       balanceAfter: fmt(BAL - selPts) + ' คะแนน',
       // terms

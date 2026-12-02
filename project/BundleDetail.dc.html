@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>myAIS Privilege — ดีลสุดคุ้ม</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes dcPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes dcSpin{to{transform:rotate(360deg)}}
+@keyframes dcUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dcFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-anim{animation:none !important}}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+@font-face{font-family:'Helvethaica X';font-weight:300;src:local('DB Helvethaica X Li'),local('DBHelvethaicaX-Li'),local('DB Helvethaica X Li v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:400;src:local('DB Helvethaica X'),local('DBHelvethaicaX'),local('DBHelvethaicaX-Reg'),local('DB Helvethaica X v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:500;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:600;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:700;src:local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd'),local('DB Helvethaica X Bd v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
+  <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+    <div style="display: flex; flex-direction: column; padding-bottom: 150px;">
+      <!-- one composite hero (both rewards + '+') -->
+      <span aria-hidden="true" style="position: relative; display: block; width: 100%; height: 320px; border-radius: 0px; overflow: hidden; background: {{b.bg}};"><span style="position: absolute; left: 50%; top: 50%; width: 110px; aspect-ratio: 1.58; box-sizing: border-box; padding: 12px; border-radius: 12px; background: {{b.aBg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transform: translate(-104%, -50%) rotate(-6deg); box-shadow: 0 5px 16px rgba(0,0,0,0.16);"><span style="font-size: 15px; font-weight: 700; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;">{{b.aName}}</span><span style="align-self: flex-end; font-size: 21px; font-weight: 700; line-height: 1;">{{b.aVal}}</span></span><span style="position: absolute; left: 50%; top: 50%; width: 110px; aspect-ratio: 1.58; box-sizing: border-box; padding: 12px; border-radius: 12px; background: {{b.bBg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transform: translate(4%, -50%) rotate(6deg); box-shadow: 0 5px 16px rgba(0,0,0,0.16);"><span style="font-size: 15px; font-weight: 700; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;">{{b.bName}}</span><span style="align-self: flex-end; font-size: 21px; font-weight: 700; line-height: 1;">{{b.bVal}}</span></span><span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 39px; height: 39px; border-radius: 50%; background: #FFFFFF; color: #151515; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.14);">+</span></span>
+
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 16px;">
+        <span style="font-size: 13px; color: #6A6A6A;">{{b.brands}} · {{b.count}} คูปอง</span>
+        <h1 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em;">{{b.title}}</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5058;">{{b.desc}}</p>
+        <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px;">
+          <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.01em;">฿{{b.priceFmt}}</span>
+          <span style="font-size: 15px; color: #6A6A6A; text-decoration: line-through;">฿{{b.origFmt}}</span>
+          <span style="font-size: 14px; font-weight: 600; color: #2F7D14;">ประหยัด ฿{{b.saveFmt}} ({{b.savePct}}%)</span>
+        </div>
+      </div>
+
+      <!-- what you get -->
+      <section aria-labelledby="h-get" style="display: flex; flex-direction: column; padding: 18px 20px 6px; border-top: 8px solid #F3F4F6;">
+        <h2 id="h-get" style="margin: 0; font-size: 17px; font-weight: 600;">สิ่งที่คุณจะได้รับ · {{b.count}} คูปอง</h2>
+        <sc-for list="{{parts}}" as="p" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid {{p.divider}};">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span aria-hidden="true" style="width: 56px; aspect-ratio: 1.58; flex: none; box-sizing: border-box; padding: 4px 5px; border-radius: 6px; background: {{p.bg}}; color: #FFFFFF; display: flex; align-items: flex-end; font-size: 9px; font-weight: 700; line-height: 1.1;">{{p.brand}}</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 15px; font-weight: 600;">{{p.name}}</span>
+                <span style="font-size: 13px; color: #4A5058;">ใช้ได้ {{p.days}} วันนับจากวันซื้อ · {{p.chLabel}}</span>
+              </span>
+              <span style="flex: none; font-size: 15px; font-weight: 700;">฿{{p.valueFmt}}</span>
+            </div>
+            <button onClick="{{p.toggle}}" aria-expanded="{{p.expanded}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; border: none; padding: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #222222; cursor: pointer;">เงื่อนไขของคูปองนี้<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{p.rot}}deg);"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <sc-if value="{{p.open}}" hint-placeholder-val="{{false}}">
+              <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: #4A5058;">
+                <sc-for list="{{p.terms}}" as="t" hint-placeholder-count="3"><li>{{t.t}}</li></sc-for>
+              </ul>
+            </sc-if>
+          </div>
+        </sc-for>
+      </section>
+
+      <!-- price summary -->
+      <section aria-labelledby="h-sum" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-top: 8px solid #F3F4F6; font-size: 14px;">
+        <h2 id="h-sum" style="margin: 0; font-size: 17px; font-weight: 600;">สรุปราคา</h2>
+        <sc-for list="{{parts}}" as="p" hint-placeholder-count="2">
+          <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">{{p.name}}</span><span style="font-variant-numeric: tabular-nums;">฿{{p.valueFmt}}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid #EEF0F2;"><span style="color: #4A5058;">มูลค่ารวม</span><span style="font-variant-numeric: tabular-nums;">฿{{b.origFmt}}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">ส่วนลดดีล</span><span style="font-weight: 600; color: #2F7D14; font-variant-numeric: tabular-nums;">-฿{{b.saveFmt}}</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;"><span style="font-weight: 600;">ราคาดีล</span><span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums;">฿{{b.priceFmt}}</span></div>
+      </section>
+
+      <!-- payment -->
+      <section aria-labelledby="h-pay" style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-top: 8px solid #F3F4F6;">
+        <h2 id="h-pay" style="margin: 0; font-size: 17px; font-weight: 600;">วิธีชำระเงิน</h2>
+        <div role="radiogroup" aria-labelledby="h-pay" style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{pays}}" as="o" hint-placeholder-count="2">
+            <button role="radio" aria-checked="{{o.checked}}" aria-disabled="{{o.offAttr}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border-radius: 14px; border: {{o.border}}; background: #FFFFFF; font: inherit; color: inherit; text-align: left; opacity: {{o.op}}; cursor: {{o.cursor}};">
+              <span aria-hidden="true" style="width: 20px; height: 20px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{o.ring}};"></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 600;">{{o.name}}</span><span style="font-size: 12px; color: {{o.subInk}};">{{o.sub}}</span></span>
+              <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; white-space: nowrap;"><sc-if value="{{o.isPts}}" hint-placeholder-val="{{false}}"><span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center;">P</span></sc-if>{{o.amount}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-terms" style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-top: 8px solid #F3F4F6;">
+        <h2 id="h-terms" style="margin: 0; font-size: 17px; font-weight: 600;">เงื่อนไขดีล</h2>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; color: #4A5058;">
+          <li>ซื้อแล้วได้คูปองแยกตามรายการ แต่ละใบใช้ได้อิสระตามวันหมดอายุของตัวเอง</li>
+          <li>ซื้อได้สูงสุด 2 ชุดต่อเบอร์ ไม่สามารถยกเลิกหรือคืนเงินหลังชำระ</li>
+          <li>ข้อมูลตัวอย่างสำหรับต้นแบบ ราคาและพาร์ตเนอร์จริงเป็นไปตามประกาศของ AIS</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- floating header, solid once the hero scrolls away -->
+  <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; box-sizing: border-box; height: 104px; padding: 54px 16px 0; display: flex; align-items: center; gap: 12px; background: {{headBg}}; backdrop-filter: {{headBlur}}; -webkit-backdrop-filter: {{headBlur}}; border-bottom: 1px solid {{headBorder}}; transition: background .2s ease, border-color .2s ease;">
+    <a href="Main.dc.html" aria-label="กลับ" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span aria-hidden="{{titleHidden}}" style="flex: 1; min-width: 0; text-align: center; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: {{titleOp}}; transition: opacity .2s ease;">{{b.brands}}</span>
+    <a href="Cart.dc.html" onClick="{{openCart}}" aria-label="ตะกร้า {{cartCount}} รายการ" style="position: relative; width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
+      <sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #FFFFFF;">{{cartCount}}</span></sc-if>
+    </a>
+  </header>
+
+  <!-- sticky price + add to cart -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 12px 20px 30px; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #ECEEF1;">
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+      <span style="font-size: 12px; color: #6A6A6A;">ราคา · {{payShort}}</span>
+      <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 700; white-space: nowrap;"><sc-if value="{{sel.isPts}}" hint-placeholder-val="{{false}}"><span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center;">P</span></sc-if>{{sel.amount}}</span>
+    </span>
+    <sc-if value="{{notAdded}}" hint-placeholder-val="{{true}}">
+      <button onClick="{{add}}" style="flex: none; height: 52px; padding: 0 22px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เพิ่มลงตะกร้า</button>
+    </sc-if>
+    <sc-if value="{{added}}" hint-placeholder-val="{{false}}">
+      <a href="Cart.dc.html" onClick="{{openCart}}" style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 52px; padding: 0 20px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #151515; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #151515; text-decoration: none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>ไปที่ตะกร้า</a>
+    </sc-if>
+  </div>
+
+  <div role="status" aria-live="polite" style="position: absolute; left: 20px; right: 20px; bottom: 112px; z-index: 30; display: flex; justify-content: center; pointer-events: none;">
+    <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+      <span class="dc-anim" style="max-width: 100%; padding: 11px 16px; box-sizing: border-box; border-radius: 14px; background: rgba(21,21,21,0.94); color: #FFFFFF; font-size: 14px; line-height: 1.4; text-align: center; animation: dcFade .2s ease;">{{toast}}</span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const st = {};
+    try {
+      const raw = window.sessionStorage.getItem('myais.bundle');
+      if (raw) {
+        window.sessionStorage.removeItem('myais.bundle');
+        const v = JSON.parse(raw);
+        if (v && v.id) { st.id = v.id; window.sessionStorage.setItem('myais.bundleLast', v.id); }
+      } else {
+        const last = window.sessionStorage.getItem('myais.bundleLast');
+        if (last) st.id = last;
+      }
+      const id = window.sessionStorage.getItem('myais.numId');
+      if (id) st.numId = id;
+      const cart = JSON.parse(window.sessionStorage.getItem('myais.cart') || 'null');
+      if (Array.isArray(cart)) st.cartCount = cart.reduce((a, c) => a + (c.qty || 1), 0);
+    } catch (err) { /* storage unavailable: first bundle */ }
+    if (Object.keys(st).length) this.setState(st);
+  }
+  componentWillUnmount() { clearTimeout(this._toastT); }
+  renderVals() {
+    const s = this.state || {};
+    const BUNDLES = [
+      { id: 'bd1', brands: 'Central + MUJI', title: 'คูปองช้อปปิ้ง มูลค่า 1,000 บาท', price: 800, desc: 'บัตรของขวัญ Central และ MUJI ในดีลเดียว ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Central', name: 'Central Gift Card', value: 500, bg: '#B0122C', days: 180, where: 'ห้างเซ็นทรัลทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'MUJI', name: 'MUJI Gift Card', value: 500, bg: '#7F0019', days: 180, where: 'MUJI ทุกสาขาในประเทศไทย', ch: 'store', cat: 'shop' }] },
+      { id: 'bd2', brands: 'Starbucks + Krispy Kreme', title: 'เครื่องดื่ม + โดนัท มูลค่า 400 บาท', price: 299, desc: 'กาแฟกับโดนัทคู่โปรด ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Starbucks', name: 'Starbucks e-Voucher', value: 200, bg: '#00704A', days: 90, where: 'Starbucks ทุกสาขา', ch: 'store', cat: 'drink' },
+        { brand: 'Krispy Kreme', name: 'Krispy Kreme e-Voucher', value: 200, bg: '#B3122E', days: 90, where: 'Krispy Kreme ทุกสาขา', ch: 'store', cat: 'food' }] },
+      { id: 'bd3', brands: "SF Cinema + Swensen's", title: 'ดูหนัง + ไอศกรีม มูลค่า 500 บาท', price: 399, desc: 'ดูหนังแล้วต่อไอศกรีม ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'SF Cinema', name: 'SF Cinema e-Voucher', value: 300, bg: '#1B2A6B', days: 60, where: 'SF Cinema ทุกสาขา', ch: 'store', cat: 'ent' },
+        { brand: "Swensen's", name: "Swensen's e-Voucher", value: 200, bg: '#C8102E', days: 60, where: "Swensen's ทุกสาขา", ch: 'store', cat: 'food' }] },
+      { id: 'bd4', brands: 'GrabFood + GrabCar', title: 'สั่งอาหาร + เดินทาง มูลค่า 500 บาท', price: 399, desc: 'โค้ดส่วนลดสั่งอาหารและเรียกรถ ได้ 2 โค้ดแยกใช้ทีละใบ', parts: [
+        { brand: 'GrabFood', name: 'โค้ดส่วนลด GrabFood', value: 300, bg: '#00873D', days: 30, where: 'แอป Grab', ch: 'online', cat: 'food' },
+        { brand: 'GrabCar', name: 'โค้ดส่วนลด GrabCar', value: 200, bg: '#005F2B', days: 30, where: 'แอป Grab', ch: 'online', cat: 'travel' }] },
+      { id: 'bd5', brands: 'UNIQLO + MUJI', title: 'คูปองแฟชั่น มูลค่า 1,000 บาท', price: 850, desc: 'บัตรของขวัญ UNIQLO และ MUJI ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'UNIQLO', name: 'UNIQLO Gift Card', value: 500, bg: '#D70015', days: 180, where: 'UNIQLO ทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'MUJI', name: 'MUJI Gift Card', value: 500, bg: '#7F0019', days: 180, where: 'MUJI ทุกสาขาในประเทศไทย', ch: 'store', cat: 'shop' }] },
+      { id: 'bd6', brands: 'Tops + Gourmet Market', title: 'คูปองซูเปอร์มาร์เก็ต มูลค่า 1,000 บาท', price: 850, desc: 'ช้อปของใช้และของสดได้ทั้งสองร้าน ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Tops', name: 'Tops e-Coupon', value: 500, bg: '#C4161C', days: 90, where: 'Tops ทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'Gourmet Market', name: 'Gourmet Market Gift Card', value: 500, bg: '#1F3B2E', days: 90, where: 'Gourmet Market ทุกสาขา', ch: 'store', cat: 'shop' }] },
+      { id: 'bd7', brands: 'Agoda + Klook', title: 'ที่พัก + กิจกรรมท่องเที่ยว มูลค่า 1,500 บาท', price: 1199, desc: 'จองที่พักและกิจกรรมสำหรับทริปถัดไป ได้ 2 โค้ดแยกใช้ทีละใบ', parts: [
+        { brand: 'Agoda', name: 'โค้ดส่วนลด Agoda', value: 1000, bg: '#2B2F7A', days: 180, where: 'แอปและเว็บไซต์ Agoda', ch: 'online', cat: 'travel' },
+        { brand: 'Klook', name: 'โค้ดส่วนลด Klook', value: 500, bg: '#C2470E', days: 180, where: 'แอปและเว็บไซต์ Klook', ch: 'online', cat: 'travel' }] },
+      { id: 'bd8', brands: 'Watsons + Boots', title: 'คูปองบิวตี้ มูลค่า 1,000 บาท', price: 799, desc: 'สกินแคร์และของใช้ส่วนตัวจากสองร้าน ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'Watsons', name: 'Watsons e-Voucher', value: 500, bg: '#007A82', days: 90, where: 'Watsons ทุกสาขา', ch: 'store', cat: 'shop' },
+        { brand: 'Boots', name: 'Boots e-Voucher', value: 500, bg: '#0B3D91', days: 90, where: 'Boots ทุกสาขา', ch: 'store', cat: 'shop' }] },
+      { id: 'bd9', brands: 'After You + Bonchon', title: 'ของหวาน + ไก่ทอด มูลค่า 600 บาท', price: 499, desc: 'ของหวานกับไก่ทอดเกาหลี ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'After You', name: 'After You e-Voucher', value: 300, bg: '#6B4A2B', days: 60, where: 'After You ทุกสาขา', ch: 'store', cat: 'food' },
+        { brand: 'Bonchon', name: 'Bonchon e-Voucher', value: 300, bg: '#8E1B1B', days: 60, where: 'Bonchon ทุกสาขา', ch: 'store', cat: 'food' }] },
+      { id: 'bd10', brands: 'AIS + Major Cineplex', title: 'เน็ต + ดูหนัง มูลค่า 599 บาท', price: 449, desc: 'แพ็กเน็ต AIS กับตั๋วหนัง Major ได้ 2 คูปองแยกใช้ทีละใบ', parts: [
+        { brand: 'AIS', name: 'แพ็กเน็ต AIS', value: 299, bg: '#4F7A00', days: 30, where: 'เบอร์ AIS ของคุณ', ch: 'auto', cat: 'pack' },
+        { brand: 'Major', name: 'Major Cineplex e-Voucher', value: 300, bg: '#B5121B', days: 60, where: 'Major Cineplex ทุกสาขา', ch: 'store', cat: 'ent' }] },
+    ];
+    const fmtB = (n) => n.toLocaleString('en-US');
+    // derived numbers (original = sum of reward values; savings = original - price)
+    const bundleOf = (b) => {
+      const orig = b.parts.reduce((a, p) => a + p.value, 0);
+      const save = orig - b.price;
+      return {
+        ...b, orig, save,
+        priceFmt: fmtB(b.price), origFmt: fmtB(orig), saveFmt: fmtB(save), savePct: Math.round((save / orig) * 100),
+        bg: '#F3F6F4',
+        aBg: b.parts[0].bg, aName: b.parts[0].brand, aVal: '฿' + fmtB(b.parts[0].value),
+        bBg: b.parts[1].bg, bName: b.parts[1].brand, bVal: '฿' + fmtB(b.parts[1].value),
+        count: b.parts.length,
+      };
+    };
+
+    const NUMS = { n1: 12480, n2: 2150, n4: 5620, n5: 340, n3: 860 };
+    const points = NUMS[s.numId] ?? NUMS.n1;
+    const b = bundleOf(BUNDLES.find((x) => x.id === s.id) || BUNDLES[0]);
+    const CH = { store: 'ใช้ที่หน้าร้าน', online: 'ใช้ออนไลน์', auto: 'เปิดใช้ในแอป' };
+    const openTerms = s.openTerms || {};
+    const parts = b.parts.map((p, i) => {
+      const on = !!openTerms[i];
+      return {
+        ...p, valueFmt: fmtB(p.value), chLabel: CH[p.ch] || CH.store,
+        divider: i === b.parts.length - 1 ? 'transparent' : '#EEF0F2',
+        open: on, expanded: on ? 'true' : 'false', rot: on ? 180 : 0,
+        toggle: () => this.setState({ openTerms: { ...openTerms, [i]: !on } }),
+        terms: [
+          { t: 'ใช้ได้ที่ ' + p.where },
+          { t: 'ใช้ได้ภายใน ' + p.days + ' วันนับจากวันที่ซื้อ ใช้ได้ครั้งเดียว ไม่ทอนเป็นเงินสด' },
+          { t: p.ch === 'online' ? 'กรอกโค้ดในแอปหรือเว็บไซต์ของพาร์ตเนอร์ก่อนชำระเงิน' : (p.ch === 'auto' ? 'กดเปิดใช้งานในคูปองของฉัน แพ็กเกจเริ่มใช้ได้ภายใน 5 นาที' : 'แสดงคูปองก่อนชำระเงิน') },
+        ],
+      };
+    });
+    // payment: cash/card, or AIS Points at the same rate as other rewards (1 คะแนน = ฿0.25)
+    const ptsPrice = b.price * 4;
+    const pay = s.pay ?? 'cash';
+    const PAYS = [
+      { id: 'cash', name: 'เงินสด / บัตร', sub: 'บัตรเครดิต · บัตรเดบิต · พร้อมเพย์', isPts: false, amount: '฿' + fmtB(b.price), ok: true },
+      { id: 'points', name: 'AIS Points', sub: 'คุณมี ' + fmtB(points) + ' คะแนน', isPts: true, amount: fmtB(ptsPrice), ok: ptsPrice <= points },
+    ];
+    const payId = PAYS.find((o) => o.id === pay && o.ok) ? pay : 'cash';
+    const pays = PAYS.map((o) => {
+      const on = o.id === payId;
+      return {
+        ...o, checked: on ? 'true' : 'false', offAttr: o.ok ? 'false' : 'true',
+        sub: o.ok ? o.sub : 'คะแนนไม่พอ · ' + o.sub, subInk: o.ok ? '#6A6A6A' : '#D92D20',
+        border: on ? '1.5px solid #151515' : '1px solid #E3E8E4', ring: on ? '6px solid #151515' : '1.5px solid #B0B5B1',
+        op: o.ok ? 1 : 0.55, cursor: o.ok ? 'pointer' : 'not-allowed',
+        pick: () => { if (o.ok) this.setState({ pay: o.id }); },
+      };
+    });
+    const sel = pays.find((o) => o.id === payId);
+    const toast = (msg) => { clearTimeout(this._toastT); this.setState({ toast: msg }); this._toastT = setTimeout(() => this.setState({ toast: null }), 2400); };
+    const cartCount = s.cartCount ?? 1;
+    const scrolled = !!s.scrolled;
+    return {
+      b, parts, pays, sel,
+      payShort: payId === 'points' ? 'AIS Points' : 'เงินสด / บัตร',
+      added: !!s.added, notAdded: !s.added,
+      add: () => {
+        try {
+          const raw = window.sessionStorage.getItem('myais.cart');
+          const list = raw ? JSON.parse(raw) : [{ id: 'f5', qty: 1 }];
+          const key = b.id + (payId === 'points' ? '-p' : '');
+          const found = list.find((c) => c.id === key);
+          if (found) found.qty = Math.min((found.qty || 1) + 1, 2);
+          else list.push({ id: key, qty: 1, bundle: true, bundleId: b.id, brand: b.brands, title: b.title, img: '', opt: b.count + ' คูปองแยกใช้ทีละใบ', max: 2,
+            pts: payId === 'points' ? ptsPrice : null, cash: payId === 'points' ? null : b.price, was: b.orig, save: b.save,
+            parts: b.parts.map((p) => ({ brand: p.brand, name: p.name, value: p.value, bg: p.bg, days: p.days, where: p.where, ch: p.ch, cat: p.cat })),
+            art: { bg: b.bg, aBg: b.aBg, aName: b.aName, aVal: b.aVal, bBg: b.bBg, bName: b.bName, bVal: b.bVal } });
+          window.sessionStorage.setItem('myais.cart', JSON.stringify(list));
+          this.setState({ cartCount: list.reduce((a, c) => a + (c.qty || 1), 0) });
+        } catch (err) { this.setState({ cartCount: cartCount + 1 }); }
+        this.setState({ added: true });
+        toast('เพิ่ม ' + b.brands + ' ลงตะกร้าแล้ว');
+      },
+      openCart: () => { try { window.sessionStorage.setItem('myais.cartFrom', JSON.stringify({ href: 'BundleDetail.dc.html' })); } catch (err) { /* ignore */ } },
+      cartCount, hasCart: cartCount > 0,
+      onScroll: (e) => { const el = e && (e.currentTarget || e.target); const y = el && el.scrollTop ? el.scrollTop : 0; if ((y > 220) !== scrolled) this.setState({ scrolled: y > 220 }); },
+      headBg: scrolled ? 'rgba(252,252,252,0.94)' : 'rgba(252,252,252,0)',
+      headBlur: scrolled ? 'blur(20px)' : 'none',
+      headBorder: scrolled ? '#ECEEF1' : 'transparent',
+      titleOp: scrolled ? 1 : 0, titleHidden: scrolled ? 'false' : 'true',
+      toast: s.toast || '', hasToast: !!s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -41,20 +41,28 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
             <div style="margin: 0 20px; display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEF1EE;">
               <sc-for list="{{items}}" as="it" hint-placeholder-count="1">
                 <div style="display: flex; gap: 12px; padding: 14px; border-bottom: 1px solid {{it.divider}};">
-                  <span aria-hidden="true" style="position: relative; width: 84px; height: 84px; flex: none; border-radius: 14px; overflow: hidden; background: #F3F6F4; display: flex; align-items: center; justify-content: center; opacity: {{it.imgOp}};">
+                  <sc-if value="{{it.isBundle}}" hint-placeholder-val="{{false}}"><span style="width: 84px; height: 84px; flex: none; border-radius: 14px; overflow: hidden;"><span aria-hidden="true" style="position: relative; display: block; width: 100%; height: 84px; border-radius: 14px; overflow: hidden; background: {{it.bg}};"><span style="position: absolute; left: 50%; top: 50%; width: 35px; aspect-ratio: 1.58; box-sizing: border-box; padding: 4px; border-radius: 4px; background: {{it.aBg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transform: translate(-104%, -50%) rotate(-6deg); box-shadow: 0 2px 6px rgba(0,0,0,0.16);"><span style="font-size: 6px; font-weight: 700; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;">{{it.aName}}</span><span style="align-self: flex-end; font-size: 7px; font-weight: 700; line-height: 1;">{{it.aVal}}</span></span><span style="position: absolute; left: 50%; top: 50%; width: 35px; aspect-ratio: 1.58; box-sizing: border-box; padding: 4px; border-radius: 4px; background: {{it.bBg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transform: translate(4%, -50%) rotate(6deg); box-shadow: 0 2px 6px rgba(0,0,0,0.16);"><span style="font-size: 6px; font-weight: 700; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;">{{it.bName}}</span><span style="align-self: flex-end; font-size: 7px; font-weight: 700; line-height: 1;">{{it.bVal}}</span></span><span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; color: #151515; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.14);">+</span></span></span></sc-if>
+                  <sc-if value="{{it.notBundle}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: relative; width: 84px; height: 84px; flex: none; border-radius: 14px; overflow: hidden; background: #F3F6F4; display: flex; align-items: center; justify-content: center; opacity: {{it.imgOp}};">
                   <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply;"></sc-if>
+                  <sc-if value="{{it.isCard}}" hint-placeholder-val="{{false}}"><span style="width: 78%; aspect-ratio: 1.58; box-sizing: border-box; padding: 0 4px; border-radius: 6px; background: {{it.cardBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; line-height: 1.1; text-align: center; overflow: hidden;">{{it.cardText}}</span></sc-if>
                   <sc-if value="{{it.noImg}}" hint-placeholder-val="{{false}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B0B0B0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5.5-5.5 3.5 3.5 2.5-2.5L20 18"></path></svg></sc-if>
-                </span>
+                </span></sc-if>
                   <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
                     <span style="font-size: 12px; color: #6A6A6A;">{{it.brand}}</span>
                     <span style="font-size: 15px; font-weight: 600; line-height: 1.4;">{{it.title}}</span>
                     <span style="font-size: 13px; color: #6A6A6A;">{{it.opt}}</span>
+                    <sc-if value="{{it.isBundle}}" hint-placeholder-val="{{false}}">
+                      <ul style="margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #4A5058;">
+                        <sc-for list="{{it.partLines}}" as="pl" hint-placeholder-count="2"><li style="display: flex; justify-content: space-between; gap: 8px;"><span>{{pl.name}}</span><span style="font-variant-numeric: tabular-nums;">฿{{pl.value}}</span></li></sc-for>
+                      </ul>
+                    </sc-if>
                     <span style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; font-size: 15px; font-weight: 700;">
                       <sc-if value="{{it.hasPts}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 3px;"><span role="img" aria-label="คะแนน" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 9px; font-weight: 800; line-height: 14px; text-align: center;">P</span>{{it.ptsFmt}}</span></sc-if>
                       <sc-if value="{{it.hasPlus}}" hint-placeholder-val="{{true}}"><span style="font-weight: 500; color: #6A6A6A;">+</span></sc-if>
                       <sc-if value="{{it.hasCash}}" hint-placeholder-val="{{true}}"><span>฿{{it.cashFmt}}</span></sc-if>
                       <sc-if value="{{it.hasWas}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 500; color: #6A6A6A; text-decoration: line-through;">฿{{it.wasFmt}}</span></sc-if>
                     </span>
+                    <sc-if value="{{it.isBundle}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 600; color: #2F7D14;">ประหยัด ฿{{it.saveFmt}}</span></sc-if>
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
                       <div role="group" aria-label="จำนวน {{it.title}}" style="display: flex; align-items: center; gap: 10px;">
                         <button onClick="{{it.dec}}" aria-label="ลดจำนวน" aria-disabled="{{it.decOff}}" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; color: {{it.decInk}}; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
@@ -84,7 +92,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
             <div style="margin: 0 20px; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #EEF1EE; font-size: 14px;">
               <h2 style="margin: 0 0 2px; font-size: 16px; font-weight: 600;">สรุปการชำระ</h2>
               <div style="display: flex; justify-content: space-between;"><span style="color: #4A5058;">ราคาปกติ</span><span>฿{{wasFmt}}</span></div>
-              <div style="display: flex; justify-content: space-between;"><span style="color: #4A5058;">ส่วนลดสมาชิก</span><span style="color: #2F7D14; font-weight: 600;">−฿{{saveFmt}}</span></div>
+              <div style="display: flex; justify-content: space-between;"><span style="color: #4A5058;">ส่วนลด</span><span style="color: #2F7D14; font-weight: 600;">−฿{{saveFmt}}</span></div>
               <div style="display: flex; justify-content: space-between; align-items: center;"><span style="color: #4A5058;">ใช้คะแนน</span><span style="display: inline-flex; align-items: center; gap: 4px; font-weight: 600;"><span role="img" aria-label="คะแนน" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 9px; font-weight: 800; line-height: 14px; text-align: center;">P</span>{{ptsFmt}}<span style="font-weight: 500; color: #2F7D14;">(−฿{{ptsValueFmt}})</span></span></div>
               <div style="display: flex; justify-content: space-between;"><span style="color: #4A5058;">ค่าจัดส่ง</span><span>ฟรี</span></div>
               <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid #EEF1EE;"><span style="font-weight: 600;">ยอดชำระ</span><span style="font-size: 20px; font-weight: 700;">฿{{cashFmt}}</span></div>
@@ -147,7 +155,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
     <sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}">
       <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; align-items: center; gap: 12px; padding: 12px 20px 30px; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #EEF1EE;">
         <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
-          <span style="font-size: 12px; color: #6A6A6A;">ยอดชำระ · ใช้ {{ptsFmt}} คะแนน</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #6A6A6A;">ยอดชำระ<sc-if value="{{hasPtsTotal}}" hint-placeholder-val="{{true}}"> · ใช้<span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 8px; font-weight: 800; line-height: 13px; text-align: center;">P</span>{{ptsFmt}}</sc-if></span>
           <span style="font-size: 20px; font-weight: 700;">฿{{cashFmt}}</span>
         </span>
         <button onClick="{{checkout}}" aria-disabled="{{payOffAttr}}" style="flex: none; height: 52px; padding: 0 26px; border-radius: 14px; border: none; background: {{payBg}}; font: inherit; font-size: 16px; font-weight: 600; color: {{payFg}}; cursor: {{payCursor}};">{{payLabel}}</button>
@@ -188,11 +196,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
       <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 32px; text-align: center;">
         <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #2F7D14; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
         <h1 style="margin: 0; font-size: 24px; font-weight: 700;">สั่งซื้อสำเร็จ</h1>
-        <span style="font-size: 15px; line-height: 1.5; color: #4A5058;">คำสั่งซื้อ {{orderNo}}<br>ใช้ {{paidPts}} คะแนน · ชำระ ฿{{paidCash}}</span>
-        <span style="font-size: 14px; color: #6A6A6A;">คาดว่าจะได้รับภายใน 2–4 วันทำการ</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #4A5058;">คำสั่งซื้อ {{orderNo}}<br>{{paidLine}}</span>
+        <sc-if value="{{doneGoods}}" hint-placeholder-val="{{true}}"><span style="font-size: 14px; color: #6A6A6A;">สินค้าคาดว่าจะได้รับภายใน 2–4 วันทำการ</span></sc-if>
+        <sc-if value="{{doneBundle}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; line-height: 1.5; color: #6A6A6A;">ได้ {{doneCoupons}} คูปองจากดีลสุดคุ้ม<br>อยู่ในคูปองของฉัน แยกใช้ได้ทีละใบ</span></sc-if>
       </div>
       <div style="flex: none; display: flex; flex-direction: column; gap: 10px; padding: 0 20px 40px;">
-        <a href="MyRewards.dc.html" onClick="{{trackOrder}}" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer; text-decoration: none;">ติดตามคำสั่งซื้อ</a>
+        <sc-if value="{{doneBundle}}" hint-placeholder-val="{{false}}"><a href="MyRewards.dc.html" onClick="{{seeCoupons}}" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer; text-decoration: none;">ดูคูปองของฉัน</a></sc-if>
+        <sc-if value="{{doneGoodsOnly}}" hint-placeholder-val="{{true}}"><a href="MyRewards.dc.html" onClick="{{trackOrder}}" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer; text-decoration: none;">ติดตามคำสั่งซื้อ</a></sc-if>
         <a href="Explore.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #222222; cursor: pointer; text-decoration: none;">เลือกซื้อต่อ</a>
       </div>
     </div>
@@ -244,7 +254,7 @@ class Component extends DCLogic {
       // back goes to the screen that opened the cart (detail page hands over its reward)
       const from = JSON.parse(window.sessionStorage.getItem('myais.cartFrom') || 'null');
       window.sessionStorage.removeItem('myais.cartFrom');
-      const OK = ['Main', 'Explore', 'Search', 'MyRewards', 'TierBenefits', 'RewardDetail', 'RewardDetailCart'];
+      const OK = ['Main', 'Explore', 'Search', 'MyRewards', 'TierBenefits', 'RewardDetail', 'RewardDetailCart', 'BundleDetail', 'History', 'Favorites'];
       if (from && from.href && OK.indexOf(String(from.href).replace('.dc.html', '')) >= 0) {
         st.backHref = from.href;
         this._backReward = from.reward || null;
@@ -307,6 +317,10 @@ class Component extends DCLogic {
       return {
         ...it,
         ...priceBits({ pts: it.pts != null ? it.pts * it.qty : null, cash: it.cash != null ? it.cash * it.qty : null, was: it.was != null ? it.was * it.qty : null }),
+        isBundle: !!it.bundle, notBundle: !it.bundle,
+        partLines: (it.parts || []).map((p) => ({ name: p.name, value: fmt(p.value * it.qty) })),
+        saveFmt: fmt((it.save || 0) * it.qty),
+        ...(it.art || {}),
         img: it.img || '', hasImg: !!it.img, noImg: !it.img, imgPad: '10px', imgFit: 'contain', imgOp: 1,
         divider: i === lines.length - 1 ? 'transparent' : '#EEF1EE',
         atMax: it.qty >= max && max <= 3, max,
@@ -371,6 +385,7 @@ class Component extends DCLogic {
       padBottom: hasItems ? 130 : 132,
       ptsFmt: fmt(ptsTotal), cashFmt: fmt(cashTotal), wasFmt: fmt(wasTotal), saveFmt: fmt(Math.max(0, wasTotal - cashTotal - ptsTotal / 4)), ptsValueFmt: fmt(ptsTotal / 4),
       leftFmt: fmt(Math.max(0, points - ptsTotal)),
+      hasPtsTotal: ptsTotal > 0,
       short, shortFmt: fmt(Math.max(0, ptsTotal - points)),
       payLabel: short ? 'คะแนนไม่พอ' : 'ชำระเงิน',
       payBg: short ? '#E3E8E4' : INK, payFg: short ? '#8A8F94' : '#FFFFFF', payCursor: short ? 'not-allowed' : 'pointer', payOffAttr: short ? 'true' : 'false',
@@ -385,11 +400,35 @@ class Component extends DCLogic {
         if (paying) return;
         this.setState({ paying: true });
         this._payT = setTimeout(() => {
-          const paid = { no: 'ORD-69120-' + String(Math.floor(1000 + Math.random() * 8999)), pts: fmt(ptsTotal), cash: fmt(cashTotal) };
+          const no = 'ORD-69120-' + String(Math.floor(1000 + Math.random() * 8999));
+          // each reward in a bundle becomes its own coupon (kept with a reference to this order)
+          const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+          const expOf = (days) => { const d = new Date(Date.now() + days * 86400000); return d.getDate() + ' ' + TH_MON[d.getMonth()] + ' ' + String((d.getFullYear() + 543) % 100); };
+          const fresh = [];
+          lines.filter((l) => l.bundle).forEach((l) => {
+            for (let q = 0; q < l.qty; q++) {
+              (l.parts || []).forEach((p, k) => {
+                const tag = String(Math.floor(1000 + Math.random() * 8999));
+                fresh.push({ id: 'own-' + no + '-' + l.id + '-' + q + '-' + k, brand: p.brand, title: p.name + ' มูลค่า ฿' + fmt(p.value), img: '', cardBg: p.bg, cardText: p.brand, status: 'ready', days: p.days, exp: expOf(p.days), ch: p.ch === 'auto' ? 'auto' : (p.ch || 'store'), code: p.brand.slice(0, 2).toUpperCase() + '-' + tag + '-' + (k + 1) + 'B', barcode: '8850 ' + tag + ' ' + String(1000 + k * 111 + q) + ' 2201', got: 'วันนี้ · ' + no, where: p.where, cat: p.cat || 'shop', isNew: true, bundleRef: 'จากดีล ' + l.brand + ' · ' + no });
+              });
+            }
+          });
+          try {
+            if (fresh.length) {
+              const prev = JSON.parse(window.sessionStorage.getItem('myais.owned') || '[]');
+              window.sessionStorage.setItem('myais.owned', JSON.stringify([...fresh, ...(Array.isArray(prev) ? prev : [])]));
+            }
+          } catch (err) { /* ignore */ }
+          const goods = lines.some((l) => !l.bundle);
+          const paid = { no, pts: fmt(ptsTotal), cash: fmt(cashTotal), ptsN: ptsTotal, cashN: cashTotal, coupons: fresh.length, goods };
           save([], { paying: false, confirmOpen: false, done: paid });
         }, this._reduce ? 300 : 1300);
       },
       orderNo: done ? done.no : '', paidPts: done ? done.pts : '', paidCash: done ? done.cash : '',
+      paidLine: done ? [done.ptsN ? 'ใช้ ' + done.pts + ' คะแนน' : '', done.cashN ? 'ชำระ ฿' + done.cash : ''].filter(Boolean).join(' · ') : '',
+      doneBundle: !!(done && done.coupons), doneCoupons: done ? done.coupons : 0,
+      doneGoods: !!(done && done.goods), doneGoodsOnly: !!(done && done.goods && !done.coupons),
+      seeCoupons: () => { try { window.sessionStorage.setItem('myais.myrewards', JSON.stringify({ tab: 'coupons', at: Date.now() })); } catch (err) { /* ignore */ } },
       trackOrder: () => { try { window.sessionStorage.setItem('myais.myrewards', JSON.stringify({ tab: 'orders', at: Date.now() })); } catch (err) { /* ignore */ } },
       toast: s.toast || '', hasToast: !!s.toast, hasUndo: !!s.hasUndo && !!this._undo,
       undo: () => { const f = this._undo; this._undo = null; clearTimeout(this._toastT); if (f) f(); this.setState({ toast: null, hasUndo: false }); },
