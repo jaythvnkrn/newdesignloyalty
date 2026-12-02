@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>myAIS Privilege — สำรวจ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes dcPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes dcSpin{to{transform:rotate(360deg)}}
+@keyframes dcUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dcFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-anim{animation:none !important}}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+@font-face{font-family:'Helvethaica X';font-weight:300;src:local('DB Helvethaica X Li'),local('DBHelvethaicaX-Li'),local('DB Helvethaica X Li v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:400;src:local('DB Helvethaica X'),local('DBHelvethaicaX'),local('DBHelvethaicaX-Reg'),local('DB Helvethaica X v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:500;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:600;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:700;src:local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd'),local('DB Helvethaica X Bd v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
+</style>
+</helmet>
+<div data-explore-root="1" style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
+
+  <!-- status bar backdrop: the sticky filters slide under it -->
+  <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 6; background: rgba(252,252,252,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);"></div>
+
+  <!-- ============ EXPLORE ============ -->
+  <sc-if value="{{isExplore}}" hint-placeholder-val="{{true}}">
+    <div data-scroll="1" onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+      <div style="display: flex; flex-direction: column; padding: 60px 0 132px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px 12px;">
+          <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">สำรวจ</h1>
+          <a href="MyRewards.dc.html" onClick="{{openHistory}}" aria-label="คะแนนของคุณ {{pointsFmt}} คะแนน ดูประวัติ" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 8px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3E8E4; font-size: 14px; font-weight: 600; color: #222222; text-decoration: none;">
+            <span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center;">P</span>{{pointsFmt}}<span style="font-weight: 500; color: #6A6A6A;">คะแนน</span>
+          </a>
+        </div>
+        <div style="padding: 0 20px 12px;">
+          <button onClick="{{openSearch}}" style="width: 100%; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; box-sizing: border-box; border-radius: 999px; border: 1px solid #E3E8E4; background: #FFFFFF; box-shadow: 0 3px 12px rgba(0,0,0,0.04); font: inherit; font-size: 15px; color: #6A6A6A; text-align: left; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>ค้นหาสิทธิพิเศษ แบรนด์ ร้านค้า</span></button>
+        </div>
+
+        <!-- categories + filters stay pinned while the grid scrolls -->
+        <div data-sticky="1" style="position: sticky; top: 54px; z-index: 4; display: flex; flex-direction: column; gap: 8px; padding: 6px 0 10px; background: rgba(252,252,252,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: {{barShadow}}; transition: box-shadow .2s ease;">
+          <div role="group" aria-label="หมวดหมู่" style="overflow-x: auto; scrollbar-width: none;">
+            <div style="display: flex; gap: 8px; width: max-content; padding: 0 20px;">
+              <sc-for list="{{chips}}" as="c" hint-placeholder-count="9">
+                <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease;">{{c.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{hasSubs}}" hint-placeholder-val="{{false}}">
+            <div role="group" aria-label="หมวดย่อย" style="overflow-x: auto; scrollbar-width: none;">
+              <div style="display: flex; gap: 6px; width: max-content; padding: 0 20px;">
+                <sc-for list="{{subChips}}" as="sc" hint-placeholder-count="6">
+                  <button onClick="{{sc.pick}}" aria-pressed="{{sc.pressed}}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid {{sc.border}}; background: {{sc.bg}}; color: {{sc.fg}}; font: inherit; font-size: 13px; font-weight: {{sc.weight}}; white-space: nowrap; cursor: pointer;">{{sc.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <div role="group" aria-label="ตัวกรองด่วน" style="overflow-x: auto; scrollbar-width: none;">
+            <div style="display: flex; gap: 8px; width: max-content; padding: 0 20px;">
+              <button onClick="{{openSheet}}" aria-label="ตัวกรองและการเรียง {{activeCount}} รายการที่เลือก" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{filterBtn.border}}; background: {{filterBtn.bg}}; color: {{filterBtn.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                ตัวกรอง
+                <sc-if value="{{hasActive}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #C8F069; color: #151515; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;">{{activeCount}}</span></sc-if>
+              </button>
+              <sc-for list="{{quick}}" as="c" hint-placeholder-count="3">
+                <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease;">
+                  <sc-if value="{{c.on}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  {{c.label}}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px 12px;">
+          <span aria-live="polite" style="font-size: 14px; color: #6A6A6A;">{{resultLabel}}</span>
+          <button onClick="{{openSheet}}" style="display: inline-flex; align-items: center; gap: 2px; min-height: 40px; border: none; padding: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: #222222; cursor: pointer;">เรียง: {{sortLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        </div>
+
+        <sc-if value="{{busy}}" hint-placeholder-val="{{false}}">
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 22px; padding: 0 20px;">
+              <sc-for list="{{skel}}" as="k" hint-placeholder-count="4">
+                <span class="dc-anim" style="display: flex; flex-direction: column; gap: 8px; animation: dcPulse 1.1s ease-in-out infinite;">
+                  <span style="height: 175px; border-radius: 16px; background: #EEF1EE;"></span>
+                  <span style="width: 40%; height: 10px; border-radius: 6px; background: #EEF1EE;"></span>
+                  <span style="width: 90%; height: 14px; border-radius: 6px; background: #EEF1EE;"></span>
+                  <span style="width: 55%; height: 14px; border-radius: 6px; background: #EEF1EE;"></span>
+                </span>
+              </sc-for>
+            </div>
+        </sc-if>
+        <sc-if value="{{showGrid}}" hint-placeholder-val="{{true}}">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 22px; padding: 0 20px;">
+              <sc-for list="{{list}}" as="it" hint-placeholder-count="6">
+                <a href="{{it.href}}" onClick="{{it.open}}" style="position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: inherit;">
+                  <span style="position: relative; display: flex; align-items: center; justify-content: center; height: 175px; border-radius: 16px; overflow: hidden; background: #F3F6F4;">
+                    <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{false}}">
+                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply; opacity: {{it.imgOp}};">
+                    </sc-if>
+                    <sc-if value="{{it.noImg}}" hint-placeholder-val="{{true}}">
+                      <span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #B0B0B0; opacity: {{it.imgOp}};">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5.5-5.5 3.5 3.5 2.5-2.5L20 18"></path></svg>
+                        <span style="font-size: 12px; font-weight: 500;">รอรูปสินค้า</span>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{false}}">
+                      <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: {{it.badgeBg}}; border: 1px solid rgba(255,255,255,0.85); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: {{it.badgeFg}};"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="{{it.badgeIcon}}"></path></svg>{{it.badgeLabel}}</span>
+                    </sc-if>
+                    <sc-if value="{{it.soldOut}}" hint-placeholder-val="{{false}}">
+                      <span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.94); font-size: 13px; font-weight: 600; color: #3A3F45; white-space: nowrap;">สิทธิ์หมดแล้ว</span>
+                    </sc-if>
+                  </span>
+                  <span style="display: flex; flex-direction: column; gap: 1px;">
+                    <span style="font-size: 12px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{it.brand}}</span>
+                    <span style="height: 2.9em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; font-weight: 600; line-height: 1.45;">{{it.title}}</span>
+                    <span style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.5; color: {{it.priceInk}};">
+                      <sc-if value="{{it.isFree}}" hint-placeholder-val="{{false}}"><span style="color: {{it.freeInk}};">ฟรี</span></sc-if>
+                      <sc-if value="{{it.hasPts}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;"><span role="img" aria-label="คะแนน" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 9px; font-weight: 800; line-height: 14px; text-align: center;">P</span>{{it.ptsFmt}}</span></sc-if>
+                      <sc-if value="{{it.hasPlus}}" hint-placeholder-val="{{false}}"><span style="font-weight: 500; color: #6A6A6A;">+</span></sc-if>
+                      <sc-if value="{{it.hasCash}}" hint-placeholder-val="{{false}}"><span style="white-space: nowrap;">฿{{it.cashFmt}}</span></sc-if>
+                      <sc-if value="{{it.hasWas}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 500; color: #6A6A6A; text-decoration: line-through; white-space: nowrap;">฿{{it.wasFmt}}</span></sc-if>
+                    </span>
+                    <sc-if value="{{it.hasNote}}" hint-placeholder-val="{{false}}">
+                      <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; line-height: 1.4; color: #6A6A6A;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.noteIcon}}"></path></svg>{{it.note}}</span>
+                    </sc-if>
+                  </span>
+                </a>
+              </sc-for>
+            </div>
+        </sc-if>
+        <sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 32px; text-align: center;">
+            <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #F1F4F1; color: #8A9099; display: flex; align-items: center; justify-content: center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span>
+            <span style="font-size: 17px; font-weight: 600;">ไม่พบสิทธิพิเศษที่ตรงกับตัวกรอง</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #6A6A6A;">ลองเลือกหมวดอื่น หรือลดตัวกรองลง</span>
+            <button onClick="{{clearAll}}" style="margin-top: 6px; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #222222; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #222222; cursor: pointer;">ล้างตัวกรองทั้งหมด</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{loadingMore}}" hint-placeholder-val="{{false}}">
+          <div role="status" style="display: flex; align-items: center; justify-content: center; gap: 8px; padding: 22px 0 0; font-size: 13px; color: #6A6A6A;">
+            <span class="dc-anim" aria-hidden="true" style="width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid #D5DCD7; border-top-color: #222222; animation: dcSpin .8s linear infinite;"></span>กำลังโหลดเพิ่ม
+          </div>
+        </sc-if>
+        <sc-if value="{{atEnd}}" hint-placeholder-val="{{false}}">
+          <div style="padding: 26px 20px 0; text-align: center; font-size: 13px; color: #8A8F94;">ดูครบทุกรายการแล้ว</div>
+        </sc-if>
+      </div>
+    </div>
+    <nav aria-label="เมนูหลัก" style="position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 10px;">
+    <a href="Main.dc.html" aria-label="กลับไปที่ myAIS" style="width: {{navSize}}px; height: {{navSize}}px; flex: none; transition: {{navTrans}}; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 8px 24px -10px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center;">
+      <img src="/_blob/fa01bc51353aaaa2ecc6a1c4fd2576b1" alt="" style="width: {{navLogo}}px; height: {{navLogo}}px; display: block; transition: {{navTrans}};">
+    </a>
+    <div style="flex: none; width: {{navPillW}}; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: {{navSize}}px; padding: {{navPad}}px; transition: {{navTrans}}; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 8px 24px -10px rgba(0,0,0,0.25);">
+      <a href="Main.dc.html" aria-label="หน้าหลัก" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">หน้าหลัก</span>
+      </a>
+      <a href="Explore.dc.html" aria-current="page" aria-label="สำรวจ" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: {{softBg}}; color: {{softFg}};">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9z"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">สำรวจ</span>
+      </a>
+      <a href="MyRewards.dc.html" aria-label="สิทธิ์ของฉัน" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">สิทธิ์ของฉัน</span>
+        <span aria-hidden="true" style="position: absolute; top: 8px; left: 50%; margin-left: 6px; width: 8px; height: 8px; border-radius: 50%; background: #FF5A22; border: 2px solid #FFFFFF;"></span>
+      </a>
+      <a href="Cart.dc.html" aria-label="ตะกร้า {{cartItems}} รายการ" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: transparent; color: #6A6A6A;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
+        <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">ตะกร้า</span>
+        <sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}">
+          <span aria-hidden="true" style="position: absolute; top: 4px; left: 50%; margin-left: 4px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 14px; text-align: center; border: 2px solid #FFFFFF;">{{cartItems}}</span>
+        </sc-if>
+      </a>
+    </div>
+  </nav>
+  </sc-if>
+
+  <!-- ============ SEARCH ============ -->
+  <sc-if value="{{isSearch}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #FCFCFC;">
+      <div style="flex: none; display: flex; align-items: center; gap: 4px; padding: 58px 16px 10px 6px; border-bottom: 1px solid {{searchBorder}};">
+        <sc-if value="{{backIsLink}}" hint-placeholder-val="{{false}}">
+          <a href="Main.dc.html" aria-label="กลับ" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; color: #222222;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+        </sc-if>
+        <sc-if value="{{backIsBtn}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{closeSearch}}" aria-label="กลับ" style="width: 44px; height: 44px; flex: none; border: none; padding: 0; background: none; color: #222222; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+        </sc-if>
+        <label style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 4px 0 14px; box-sizing: border-box; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #222222; color: #222222;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input data-search-input="1" type="search" enterkeyhint="search" autocomplete="off" aria-label="ค้นหาสิทธิพิเศษ แบรนด์ ร้านค้า" placeholder="ค้นหาสิทธิพิเศษ แบรนด์ ร้านค้า" onInput="{{onQ}}" onKeyDown="{{onKey}}" style="flex: 1; min-width: 0; height: 100%; border: none; outline: none; padding: 0; background: transparent; font: inherit; font-size: 16px; color: #222222;">
+          <sc-if value="{{hasQ}}" hint-placeholder-val="{{false}}">
+            <button onClick="{{clearQ}}" aria-label="ล้างคำค้นหา" style="width: 36px; height: 36px; flex: none; border: none; padding: 0; border-radius: 50%; background: none; color: #6A6A6A; display: flex; align-items: center; justify-content: center; cursor: pointer;"><span style="width: 20px; height: 20px; border-radius: 50%; background: #C9CFCB; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button>
+          </sc-if>
+        </label>
+      </div>
+
+      <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 40px;">
+
+        <!-- idle: recent · trending · brands · categories -->
+        <sc-if value="{{sIdle}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 26px; padding-top: 16px;">
+            <sc-if value="{{hasRecent}}" hint-placeholder-val="{{true}}">
+              <section aria-labelledby="h-recent" style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <h2 id="h-recent" style="margin: 0; font-size: 17px; font-weight: 600;">ค้นหาล่าสุด</h2>
+                  <button onClick="{{clearRecent}}" style="min-height: 40px; border: none; padding: 0 0 0 12px; background: none; font: inherit; font-size: 14px; color: #6A6A6A; cursor: pointer;">ล้างทั้งหมด</button>
+                </div>
+                <sc-for list="{{recent}}" as="r" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; border-bottom: 1px solid #EEF1EE;">
+                    <button onClick="{{r.go}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 48px; border: none; padding: 0; background: none; font: inherit; font-size: 15px; color: #222222; text-align: left; cursor: pointer;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8F94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                      <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.q}}</span>
+                    </button>
+                    <button onClick="{{r.remove}}" aria-label="ลบ {{r.q}} จากประวัติการค้นหา" style="width: 44px; height: 44px; flex: none; border: none; padding: 0; background: none; color: #8A8F94; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+                  </div>
+                </sc-for>
+              </section>
+            </sc-if>
+            <section aria-labelledby="h-trend" style="display: flex; flex-direction: column; gap: 8px; padding: 0 20px;">
+              <h2 id="h-trend" style="margin: 0; font-size: 17px; font-weight: 600;">กำลังเป็นที่นิยม</h2>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px;">
+                <sc-for list="{{trending}}" as="t" hint-placeholder-count="6">
+                  <button onClick="{{t.go}}" style="display: flex; align-items: center; gap: 10px; min-width: 0; height: 46px; border: none; padding: 0; background: none; font: inherit; font-size: 15px; color: #222222; text-align: left; cursor: pointer;">
+                    <span style="width: 18px; flex: none; font-size: 15px; font-weight: 700; color: {{t.numColor}};">{{t.n}}</span>
+                    <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.q}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </section>
+            <section aria-labelledby="h-pbrands" style="display: flex; flex-direction: column; gap: 12px;">
+              <h2 id="h-pbrands" style="margin: 0; font-size: 17px; font-weight: 600; padding: 0 20px;">แบรนด์ยอดนิยม</h2>
+              <div style="overflow-x: auto; scrollbar-width: none;">
+                <div style="display: flex; gap: 12px; width: max-content; padding: 0 20px 2px;">
+                  <sc-for list="{{popBrands}}" as="b" hint-placeholder-count="6">
+                    <button onClick="{{b.go}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 68px; border: none; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer;">
+                      <span aria-hidden="true" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: {{b.bg}}; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; overflow: hidden;"><sc-if value="{{b.hasImg}}" hint-placeholder-val="{{false}}"><img src="{{b.img}}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 8px; box-sizing: border-box;"></sc-if><sc-if value="{{b.noImg}}" hint-placeholder-val="{{true}}">{{b.mono}}</sc-if></span>
+                      <span style="font-size: 12px; font-weight: 500; line-height: 1.3; text-align: center;">{{b.name}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </section>
+            <section aria-labelledby="h-scat" style="display: flex; flex-direction: column; gap: 10px; padding: 0 20px;">
+              <h2 id="h-scat" style="margin: 0; font-size: 17px; font-weight: 600;">ค้นหาตามหมวด</h2>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <sc-for list="{{searchCats}}" as="c" hint-placeholder-count="8">
+                  <button onClick="{{c.go}}" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; color: #222222; cursor: pointer;">{{c.label}}</button>
+                </sc-for>
+              </div>
+            </section>
+          </div>
+        </sc-if>
+
+        <!-- typing: suggestions -->
+        <sc-if value="{{sSuggest}}" hint-placeholder-val="{{false}}">
+          <div role="listbox" aria-label="คำแนะนำการค้นหา" style="display: flex; flex-direction: column; padding: 6px 20px 0;">
+            <button role="option" aria-selected="false" onClick="{{submitQ}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; border: none; border-bottom: 1px solid #EEF1EE; padding: 0; background: none; font: inherit; font-size: 15px; color: #222222; text-align: left; cursor: pointer;">
+              <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #F1F4F1; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+              <span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">ค้นหา “<b style="font-weight: 600;">{{qText}}</b>”</span>
+            </button>
+            <sc-for list="{{suggestions}}" as="sg" hint-placeholder-count="5">
+              <button role="option" aria-selected="false" onClick="{{sg.go}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; border: none; border-bottom: 1px solid #EEF1EE; padding: 0; background: none; font: inherit; color: #222222; text-align: left; cursor: pointer;">
+                <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{sg.tileBg}}; color: {{sg.tileFg}}; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;">
+                  <sc-if value="{{sg.hasImg}}" hint-placeholder-val="{{false}}"><img src="{{sg.img}}" alt="" style="width: 100%; height: 100%; object-fit: contain; padding: 5px; box-sizing: border-box; mix-blend-mode: multiply;"></sc-if>
+                  <sc-if value="{{sg.noImg}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{sg.icon}}"></path></svg></sc-if>
+                </span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+                  <span style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{sg.label}}</span>
+                  <span style="font-size: 12px; color: #6A6A6A;">{{sg.kind}}</span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8F94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- results (loading · list · no result · error) -->
+        <sc-if value="{{sSubmitted}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
+            <div role="group" aria-label="ตัวกรองด่วน" style="overflow-x: auto; scrollbar-width: none;">
+            <div style="display: flex; gap: 8px; width: max-content; padding: 0 20px;">
+              <button onClick="{{openSheet}}" aria-label="ตัวกรองและการเรียง {{activeCount}} รายการที่เลือก" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{filterBtn.border}}; background: {{filterBtn.bg}}; color: {{filterBtn.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+                ตัวกรอง
+                <sc-if value="{{hasActive}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #C8F069; color: #151515; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;">{{activeCount}}</span></sc-if>
+              </button>
+              <sc-for list="{{quick}}" as="c" hint-placeholder-count="3">
+                <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease;">
+                  <sc-if value="{{c.on}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                  {{c.label}}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+            <div style="padding: 0 20px;">
+              <span aria-live="polite" style="font-size: 14px; color: #6A6A6A;">{{sResultLabel}}</span>
+            </div>
+            <sc-if value="{{sLoading}}" hint-placeholder-val="{{false}}">
+              <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 22px; padding: 0 20px;">
+              <sc-for list="{{skel}}" as="k" hint-placeholder-count="4">
+                <span class="dc-anim" style="display: flex; flex-direction: column; gap: 8px; animation: dcPulse 1.1s ease-in-out infinite;">
+                  <span style="height: 175px; border-radius: 16px; background: #EEF1EE;"></span>
+                  <span style="width: 40%; height: 10px; border-radius: 6px; background: #EEF1EE;"></span>
+                  <span style="width: 90%; height: 14px; border-radius: 6px; background: #EEF1EE;"></span>
+                  <span style="width: 55%; height: 14px; border-radius: 6px; background: #EEF1EE;"></span>
+                </span>
+              </sc-for>
+            </div>
+            </sc-if>
+            <sc-if value="{{sHasResults}}" hint-placeholder-val="{{true}}">
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 22px; padding: 0 20px;">
+              <sc-for list="{{sList}}" as="it" hint-placeholder-count="6">
+                <a href="{{it.href}}" onClick="{{it.open}}" style="position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: inherit;">
+                  <span style="position: relative; display: flex; align-items: center; justify-content: center; height: 175px; border-radius: 16px; overflow: hidden; background: #F3F6F4;">
+                    <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{false}}">
+                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply; opacity: {{it.imgOp}};">
+                    </sc-if>
+                    <sc-if value="{{it.noImg}}" hint-placeholder-val="{{true}}">
+                      <span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #B0B0B0; opacity: {{it.imgOp}};">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5.5-5.5 3.5 3.5 2.5-2.5L20 18"></path></svg>
+                        <span style="font-size: 12px; font-weight: 500;">รอรูปสินค้า</span>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{false}}">
+                      <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: {{it.badgeBg}}; border: 1px solid rgba(255,255,255,0.85); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: {{it.badgeFg}};"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="{{it.badgeIcon}}"></path></svg>{{it.badgeLabel}}</span>
+                    </sc-if>
+                    <sc-if value="{{it.soldOut}}" hint-placeholder-val="{{false}}">
+                      <span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.94); font-size: 13px; font-weight: 600; color: #3A3F45; white-space: nowrap;">สิทธิ์หมดแล้ว</span>
+                    </sc-if>
+                  </span>
+                  <span style="display: flex; flex-direction: column; gap: 1px;">
+                    <span style="font-size: 12px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{it.brand}}</span>
+                    <span style="height: 2.9em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; font-weight: 600; line-height: 1.45;">{{it.title}}</span>
+                    <span style="display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.5; color: {{it.priceInk}};">
+                      <sc-if value="{{it.isFree}}" hint-placeholder-val="{{false}}"><span style="color: {{it.freeInk}};">ฟรี</span></sc-if>
+                      <sc-if value="{{it.hasPts}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;"><span role="img" aria-label="คะแนน" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 9px; font-weight: 800; line-height: 14px; text-align: center;">P</span>{{it.ptsFmt}}</span></sc-if>
+                      <sc-if value="{{it.hasPlus}}" hint-placeholder-val="{{false}}"><span style="font-weight: 500; color: #6A6A6A;">+</span></sc-if>
+                      <sc-if value="{{it.hasCash}}" hint-placeholder-val="{{false}}"><span style="white-space: nowrap;">฿{{it.cashFmt}}</span></sc-if>
+                      <sc-if value="{{it.hasWas}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 500; color: #6A6A6A; text-decoration: line-through; white-space: nowrap;">฿{{it.wasFmt}}</span></sc-if>
+                    </span>
+                    <sc-if value="{{it.hasNote}}" hint-placeholder-val="{{false}}">
+                      <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; line-height: 1.4; color: #6A6A6A;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.noteIcon}}"></path></svg>{{it.note}}</span>
+                    </sc-if>
+                  </span>
+                </a>
+              </sc-for>
+            </div>
+            </sc-if>
+            <sc-if value="{{sNone}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 28px 8px; text-align: center;">
+                <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #F1F4F1; color: #8A9099; display: flex; align-items: center; justify-content: center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="m8.5 8.5 5 5"></path><path d="m13.5 8.5-5 5"></path></svg></span>
+                <span style="font-size: 17px; font-weight: 600;">ไม่พบผลลัพธ์สำหรับ “{{submittedText}}”</span>
+                <span style="font-size: 14px; line-height: 1.5; color: #6A6A6A;">{{noneHint}}</span>
+                <sc-if value="{{noneByFilter}}" hint-placeholder-val="{{false}}">
+                  <button onClick="{{clearAll}}" style="margin-top: 4px; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #222222; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #222222; cursor: pointer;">ล้างตัวกรอง</button>
+                </sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 0;">
+                <h2 style="margin: 0; font-size: 17px; font-weight: 600;">ลองค้นหา</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <sc-for list="{{trending}}" as="t" hint-placeholder-count="6">
+                    <button onClick="{{t.go}}" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; color: #222222; cursor: pointer;">{{t.q}}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{sError}}" hint-placeholder-val="{{false}}">
+              <div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 28px; text-align: center;">
+                <span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #FDEEE6; color: #C2410C; display: flex; align-items: center; justify-content: center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
+                <span style="font-size: 17px; font-weight: 600;">โหลดผลการค้นหาไม่สำเร็จ</span>
+                <span style="font-size: 14px; line-height: 1.5; color: #6A6A6A;">ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง</span>
+                <button onClick="{{retry}}" style="margin-top: 4px; height: 44px; padding: 0 22px; border-radius: 999px; border: none; background: #151515; font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; cursor: pointer;">ลองอีกครั้ง</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ FILTER & SORT SHEET ============ -->
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20;">
+      <button class="dc-anim" onClick="{{closeSheet}}" aria-label="ปิดตัวกรอง" tabIndex="-1" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(0,0,0,0.38); cursor: pointer; animation: dcFade .2s ease;"></button>
+      <div class="dc-anim" role="dialog" aria-modal="true" aria-labelledby="h-filter" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(0,0,0,0.12); animation: dcUp .28s cubic-bezier(.2,.8,.2,1);">
+        <span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
+        <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px 20px;">
+          <h2 id="h-filter" style="margin: 0; font-size: 20px; font-weight: 600;">ตัวกรองและการเรียง</h2>
+          <button onClick="{{closeSheet}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #222222; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 10px 20px 20px;">
+          <div role="radiogroup" aria-labelledby="h-sort" style="display: flex; flex-direction: column; gap: 10px;">
+            <h3 id="h-sort" style="margin: 0; font-size: 15px; font-weight: 600;">เรียงตาม</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <sc-for list="{{sorts}}" as="c" hint-placeholder-count="4">
+                <button role="radio" aria-checked="{{c.pressed}}" onClick="{{c.pick}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease;">{{c.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div role="group" aria-labelledby="h-type" style="display: flex; flex-direction: column; gap: 10px;">
+            <h3 id="h-type" style="margin: 0; font-size: 15px; font-weight: 600;">วิธีแลก</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <sc-for list="{{typeChips}}" as="c" hint-placeholder-count="4">
+                <button aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease;">
+                  <sc-if value="{{c.hasCoin}}" hint-placeholder-val="{{false}}"><span role="img" aria-label="คะแนน" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 9px; font-weight: 800; line-height: 14px; text-align: center;">P</span></sc-if>{{c.label}}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column;">
+            <sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+              <button role="switch" aria-checked="{{t.checked}}" onClick="{{t.toggle}}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0; border: none; border-bottom: 1px solid #EEF1EE; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 15px; font-weight: 600;">{{t.label}}</span>
+                  <span style="font-size: 13px; color: #6A6A6A;">{{t.sub}}</span>
+                </span>
+                <span aria-hidden="true" style="position: relative; width: 50px; height: 30px; flex: none; border-radius: 999px; background: {{t.track}}; transition: background .2s ease;"><span style="position: absolute; top: 3px; left: {{t.knobX}}px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: left .2s ease;"></span></span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex: none; display: flex; gap: 10px; padding: 12px 20px 34px; border-top: 1px solid #EEF1EE;">
+          <button onClick="{{clearAll}}" style="flex: none; height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #222222; cursor: pointer;">ล้างทั้งหมด</button>
+          <button onClick="{{closeSheet}}" style="flex: 1; height: 52px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">{{applyLabel}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["explore","search"],"default":"explore"},"simulateError":{"editor":"boolean","default":false},"cartItems":{"editor":"int","default":1,"min":0,"max":9},"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const st = {};
+    const mode = this.props.mode === 'search' ? 'search' : 'explore';
+    try {
+      const id = window.sessionStorage.getItem('myais.numId');
+      if (id) st.numId = id;
+      const cart = JSON.parse(window.sessionStorage.getItem('myais.cart') || 'null');
+      if (Array.isArray(cart)) st.cartCount = cart.reduce((a, c) => a + (c.qty || 1), 0);
+      // hand-off from another screen: read once, only if fresh
+      const take = (key) => {
+        const raw = window.sessionStorage.getItem(key);
+        if (!raw) return null;
+        window.sessionStorage.removeItem(key);
+        const v = JSON.parse(raw);
+        return v && Date.now() - (v.at || 0) < 60000 ? v : null;
+      };
+      if (mode === 'explore') {
+        const ex = take('myais.explore');
+        if (ex) {
+          if (ex.cat) st.cat = ex.cat;
+          if (ex.sub) st.sub = ex.sub;
+          if (ex.filter === 'mypoints') st.mine = true;
+          if (ex.filter === 'nearby') st.near = true;
+          if (ex.filter === 'free') st.types = { free: true };
+        }
+      } else {
+        const se = take('myais.search');
+        if (se && se.q) { st.q = se.q; st.submitted = se.q; st.sLoading = true; }
+      }
+    } catch (err) { /* storage unavailable: defaults */ }
+    if (Object.keys(st).length) this.setState(st);
+    if (st.submitted) this._searchT = setTimeout(() => this.setState({ sLoading: false }), 450);
+    if (mode === 'search') {
+      // focus the field (and show a brand hand-off in it)
+      this._focusT = setTimeout(() => {
+        try {
+          const el = document.querySelector('[data-search-input]');
+          if (el) { if (st.q) el.value = st.q; el.focus({ preventScroll: true }); }
+        } catch (err) { /* ignore */ }
+      }, 60);
+    }
+  }
+  componentWillUnmount() {
+    clearTimeout(this._busyT); clearTimeout(this._moreT); clearTimeout(this._searchT); clearTimeout(this._focusT);
+  }
+  renderVals() {
+    if (this._reduce === undefined) {
+      try { this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { this._reduce = false; }
+    }
+    const s = this.state || {};
+    const accent = '#C8F069';
+    const INK = '#151515';
+    const softBg = accent, softFg = INK, strongBg = INK;
+    const positive = '#2F7D14';
+
+    // ---- member (number chosen on Home / detail) ----
+    const NUMS = {
+      n1: { points: 12480, tier: 'Platinum', name: 'Serenade Platinum' },
+      n2: { points: 2150, tier: 'Emerald', name: 'Serenade Emerald' },
+      n4: { points: 5620, tier: 'Gold', name: 'Serenade Gold' },
+      n5: { points: 340, tier: 'Classic', name: 'Classic' },
+      n3: { points: 860, tier: 'Classic', name: 'Classic' },
+    };
+    const num = NUMS[s.numId] || NUMS.n1;
+    const pointsFmt = num.points.toLocaleString('en-US');
+    const RANK = { Classic: 0, Emerald: 1, Gold: 2, Platinum: 3 };
+    const TIER_BADGE = { Platinum: { bg: 'radial-gradient(70% 120% at 88% 0%, rgba(206,216,236,0.75) 0%, transparent 60%), radial-gradient(60% 110% at 8% 100%, rgba(236,230,222,0.7) 0%, transparent 60%), linear-gradient(115deg, rgba(255,255,255,0) 34%, rgba(255,255,255,0.55) 47%, rgba(255,255,255,0) 58%), linear-gradient(125deg, #C3C7CE 0%, #E2E4E8 40%, #EDEEF1 55%, #D3D6DB 78%, #B8BCC4 100%)', fg: '#1F2226' } };
+    const CROWN = 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z';
+
+    const tone = {
+      food: ['#F0E4D8', '#6B3518'], drink: ['#E2EBE3', '#1F4D33'], pack: ['#E4E8EF', '#233A66'], gadget: ['#E7E7E9', '#2A2C33'],
+      ent: ['#EAE4EE', '#432D5B'], travel: ['#DFE9EC', '#1B4955'], shop: ['#F1E4E7', '#6A2B42'], health: ['#E5ECDD', '#35521F'],
+    };
+    const IMG = {
+      sbFrappe: '/_blob/6da7ba0f731b8105e760abe2ec07bafe',
+      kfc: '/_blob/009597054e5ab0d90b1aa9f750c5bac8',
+      hhLogo: '/_blob/2af67b351f1293509854fd8420defe4d',
+      pizza: '/_blob/0ac19b44b43f50e61086988a2e826683',
+      ais5g: '/_blob/28277a3ba8ffba9413c9e35521b1d548',
+      airpodsMax: '/_blob/b5894c5de83d263c0b4ec4fab41f8708',
+      majorLogo: '/_blob/85c3c3c181c2ea54ce78614627f79c62',
+      sfLogo: '/_blob/2a33d7a44f5806c00744ea51efdee690',
+    };
+    const PRICING = {
+      f1: { pts: 400 },
+      f2: { pts: 250, fill: true },
+      f3: { free: true },
+      f4: { cash: 299, was: 440, title: 'ตั๋วหนัง 2 ที่นั่ง ราคาสมาชิก' },
+      f5: { pts: 8000, cash: 15900, was: 19900, exclusive: 'Platinum' },
+      f6: { pts: 1 },
+      f7: { cash: 199, was: 349, title: 'พิซซ่าเปปเปอโรนี ถาดกลาง' },
+      f8: { free: true },
+      f9: { pts: 300 },
+      f10: { cash: 220, was: 440 },
+      f11: { pts: 600, cash: 199 },
+      f12: { pts: 1500, exclusive: 'Platinum' },
+      f13: { cash: 590, was: 890 },
+      f14: { pts: 2000 },
+      e1: { pts: 1 },
+      e2: { free: true },
+      e3: { cash: 199, was: 349, title: 'พิซซ่าเปปเปอโรนี ถาดกลาง' },
+      e4: { pts: 1200, cash: 399, exclusive: 'Platinum' },
+      e5: { pts: 400 },
+      e6: { free: true },
+      e7: { cash: 29, was: 49 },
+      e8: { pts: 250, fill: true },
+      e9: { pts: 150 },
+      e10: { cash: 49, was: 119 },
+      e11: { pts: 200, cash: 99 },
+      e12: { pts: 8000, cash: 15900, was: 19900, exclusive: 'Platinum' },
+      e13: { cash: 590, was: 890 },
+      e14: { pts: 3000, cash: 4990, was: 6990 },
+      e15: { pts: 800 },
+      e16: { cash: 299, was: 440, title: 'ตั๋วหนัง 2 ที่นั่ง ราคาสมาชิก' },
+      e17: { free: true },
+      e18: { pts: 480 },
+      e19: { pts: 800, cash: 990, exclusive: 'Platinum' },
+      e20: { free: true },
+      e21: { pts: 2000 },
+      e22: { cash: 99, was: 200 },
+      e23: { pts: 1500, cash: 2990 },
+      e24: { cash: 290, was: 450 },
+    };
+    const SOLD_OUT = { f7: true, e30: true, e69: true };
+    // partner branches within 2 km of the member (sample)
+    const NEAR = { 'Starbucks': '350 ม.', 'KFC': '500 ม.', 'SF Cinema': '1.2 กม.', 'Hungry Hub': '800 ม.', 'AIS': '300 ม.', 'Major Cineplex': '1.5 กม.', 'Café Amazon': '200 ม.', '7-Eleven': '150 ม.', 'Tops': '900 ม.', 'Watsons': '600 ม.', 'Siam Paragon': '400 ม.', 'The Pizza Company': '700 ม.', "Let's Relax": '1.1 กม.', 'Central': '1.3 กม.', 'Chatime': '450 ม.' };
+    const catList = [
+      ['all', 'ทั้งหมด'], ['food', 'อาหาร'], ['drink', 'เครื่องดื่ม'], ['pack', 'แพ็ก AIS'], ['gadget', 'ไอทีแกดเจ็ต'],
+      ['ent', 'บันเทิง'], ['travel', 'ท่องเที่ยว'], ['shop', 'ช้อปปิ้ง'], ['health', 'สุขภาพ'],
+    ];
+    const CAT_LABEL = Object.fromEntries(catList);
+    const SUBS = {
+      food: [['thai', 'อาหารไทย'], ['sushi', 'ซูชิ'], ['italian', 'อิตาเลียน'], ['shabu', 'ชาบู'], ['buffet', 'บุฟเฟต์'], ['fastfood', 'ฟาสต์ฟู้ด']],
+      drink: [['bubble', 'ชานมไข่มุก'], ['thaitea', 'ชาไทย'], ['coffee', 'กาแฟ'], ['matcha', 'มัทฉะ']],
+      pack: [['net', 'เน็ตมือถือ'], ['call', 'โทร'], ['play', 'AIS PLAY'], ['fibre', 'เน็ตบ้าน']],
+      gadget: [['audio', 'หูฟัง'], ['power', 'พาวเวอร์แบงก์'], ['watch', 'สมาร์ทวอทช์'], ['acc', 'อุปกรณ์เสริม']],
+      ent: [['cinema', 'โรงหนัง'], ['concert', 'คอนเสิร์ต'], ['game', 'เกม']],
+      travel: [['stay', 'ที่พัก'], ['lounge', 'ห้องรับรองสนามบิน'], ['flight', 'ตั๋วเครื่องบิน'], ['ride', 'เดินทาง']],
+      shop: [['mall', 'ห้างสรรพสินค้า'], ['online', 'ช้อปออนไลน์'], ['grocery', 'ซูเปอร์มาร์เก็ต'], ['beauty', 'บิวตี้']],
+      health: [['checkup', 'ตรวจสุขภาพ'], ['fitness', 'ฟิตเนส'], ['spa', 'สปา & นวด'], ['pharmacy', 'ร้านขายยา']],
+    };
+    const SUB_LABEL = {};
+    Object.keys(SUBS).forEach((c) => SUBS[c].forEach(([id, label]) => { SUB_LABEL[c + '.' + id] = label; }));
+    // extra words people type (EN ↔ TH)
+    const SYN = { coffee: 'กาแฟ', pizza: 'พิซซ่า', movie: 'หนัง', cinema: 'หนัง', buffet: 'บุฟเฟต์', sushi: 'ซูชิ', tea: 'ชา', net: 'เน็ต', hotel: 'ที่พัก', spa: 'สปา', gym: 'ฟิตเนส', lounge: 'ห้องรับรอง' };
+
+    // ---- filters ----
+    const mode = s.mode ?? (this.props.mode === 'search' ? 'search' : 'explore');
+    const cat = s.cat ?? 'all';
+    const sub = s.sub ?? 'all';
+    const mine = !!s.mine;
+    const near = !!s.near;
+    const eligible = !!s.eligible;
+    const types = s.types || {};
+    const sort = s.sort ?? 'reco';
+
+    const handoff = (key, payload) => { try { window.sessionStorage.setItem(key, JSON.stringify({ ...payload, at: Date.now() })); } catch (err) { /* storage unavailable */ } };
+    const openReward = (payload) => handoff('myais.reward', payload);
+    const deco = (raw) => {
+      const it = { ...raw, ...(PRICING[raw.id] || {}) };
+      const soldOut = !!SOLD_OUT[it.id];
+      const locked = !!it.exclusive && (RANK[num.tier] ?? 0) < (RANK[it.exclusive] ?? 0);
+      const short = !soldOut && !locked && !it.free && it.pts != null && it.pts > num.points;
+      const dist = NEAR[it.brand] || '';
+      const badge = it.exclusive ? (TIER_BADGE[it.exclusive] || TIER_BADGE.Platinum) : null;
+      const kind = it.free ? 'free' : (it.pts != null && it.cash != null ? 'mix' : (it.pts != null ? 'pts' : 'cash'));
+      const value = it.free ? 0 : (it.pts || 0) + (it.cash || 0) * 4;
+      let note = '', noteIcon = '';
+      if (locked) { note = 'เฉพาะสมาชิก ' + it.exclusive; noteIcon = 'M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z'; }
+      else if (short) { note = 'ขาดอีก ' + (it.pts - num.points).toLocaleString('en-US') + ' คะแนน'; noteIcon = 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8v5M12 16h.01'; }
+      else if (near && dist) { note = 'ห่าง ' + dist; noteIcon = 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'; }
+      return {
+        ...it,
+        soldOut, locked, short, dist, isNear: !!dist, kind, value,
+        num: Number(String(it.id).replace(/[^0-9]/g, '')) || 0,
+        text: [it.title, it.brand, CAT_LABEL[it.cat] || '', SUB_LABEL[it.cat + '.' + it.sub] || ''].join(' ').toLowerCase(),
+        img: it.img || '', hasImg: !!it.img, noImg: !it.img,
+        imgPad: it.fill ? '0px' : (it.logo ? '30px' : '14px 14px 16px'),
+        imgFit: it.fill ? 'cover' : 'contain',
+        imgOp: soldOut ? 0.4 : 1,
+        hasBadge: !!badge, badgeLabel: it.exclusive || '', badgeIcon: CROWN, badgeBg: badge ? badge.bg : 'transparent', badgeFg: badge ? badge.fg : '#222222',
+        priceInk: soldOut ? '#9A9FA4' : '#222222',
+        freeInk: soldOut ? '#9A9FA4' : positive,
+        isFree: !!it.free,
+        hasPts: !it.free && it.pts != null, ptsFmt: it.pts != null ? it.pts.toLocaleString('en-US') : '',
+        hasCash: !it.free && it.cash != null, cashFmt: it.cash != null ? it.cash.toLocaleString('en-US') : '',
+        hasPlus: !it.free && it.pts != null && it.cash != null,
+        hasWas: !it.free && it.was != null, wasFmt: it.was != null ? it.was.toLocaleString('en-US') : '',
+        hasNote: !!note, note, noteIcon,
+        href: it.cat === 'gadget' ? 'RewardDetailCart.dc.html' : 'RewardDetail.dc.html',
+        open: () => openReward({ variant: it.cat === 'gadget' ? 'cart' : 'redeem', id: it.id, title: it.title, brand: it.brand, img: it.img || '', fill: !!it.fill, logo: !!it.logo, type: it.type, pts: it.pts ?? null, cash: it.cash ?? null, was: it.was ?? null, free: !!it.free, exclusive: it.exclusive || '', soldOut, locked, from: this.props.mode === 'search' ? 'Search.dc.html' : 'Explore.dc.html' }),
+      };
+    };
+    const explore = [
+      { id: 'e1', cat: 'food', sub: 'fastfood', type: 'eCoupon', brand: 'KFC', title: 'ไก่ทอด 2 ชิ้น ลด ฿50', hero: '฿50', price: '1 คะแนน', img: IMG.kfc },
+      { id: 'e2', cat: 'food', sub: 'buffet', type: 'eCoupon', brand: 'Hungry Hub', title: 'บุฟเฟต์โรงแรม ลด 20%', hero: '20%', price: 'รับฟรี', free: true, img: IMG.hhLogo, logo: true },
+      { id: 'e3', cat: 'food', sub: 'italian', type: 'eVoucher', brand: 'The Pizza Company', title: 'พิซซ่าถาดกลาง ลด ฿150', hero: '฿150', price: '500 คะแนน', img: IMG.pizza },
+      { id: 'e4', cat: 'food', sub: 'thai', type: 'eVoucher', brand: 'Hungry Hub', title: 'ดินเนอร์ 2 ท่าน ห้องอาหารไทย', hero: '2 ท่าน', price: '1,200 คะแนน + ฿399', img: IMG.hhLogo, logo: true },
+      { id: 'e5', cat: 'drink', sub: 'coffee', type: 'eVoucher', brand: 'Starbucks', title: 'ส่วนลด ฿100 เครื่องดื่มทุกเมนู', hero: '฿100', price: '400 คะแนน', img: IMG.sbFrappe },
+      { id: 'e6', cat: 'drink', sub: 'coffee', type: 'eCoupon', brand: 'Starbucks', title: 'อัปไซซ์ฟรีเมื่อซื้อเครื่องดื่ม', hero: 'Free', price: 'รับฟรี', free: true, img: IMG.sbFrappe },
+      { id: 'e7', cat: 'drink', sub: 'thaitea', type: 'eCoupon', brand: 'ชาตรามือ', title: 'ชาไทยเย็น แก้วใหญ่ ราคาพิเศษ', hero: '฿20', price: '50 คะแนน' },
+      { id: 'e8', cat: 'pack', sub: 'net', type: 'Reward', brand: 'AIS', title: 'แพ็กเน็ต 10GB นาน 7 วัน', hero: '10GB', price: '250 คะแนน', img: IMG.ais5g },
+      { id: 'e9', cat: 'pack', sub: 'call', type: 'Reward', brand: 'AIS', title: 'โทรฟรีทุกเครือข่าย 100 นาที', hero: '100 นาที', price: '150 คะแนน' },
+      { id: 'e10', cat: 'pack', sub: 'play', type: 'Reward', brand: 'AIS PLAY', title: 'ดูหนังซีรีส์ไม่อั้น 30 วัน', hero: '30 วัน', price: '300 คะแนน' },
+      { id: 'e11', cat: 'pack', sub: 'fibre', type: 'Reward', brand: 'AIS Fibre', title: 'อัปสปีดเน็ตบ้าน 1 เดือน', hero: 'Speed+', price: '500 คะแนน' },
+      { id: 'e12', cat: 'gadget', sub: 'audio', type: 'Reward', brand: 'Apple', title: 'AirPods Max ตัดเสียงรบกวน', hero: '-40%', price: '4,000 คะแนน + ฿990', img: IMG.airpodsMax },
+      { id: 'e13', cat: 'gadget', sub: 'power', type: 'Reward', brand: 'IT Gadget', title: 'พาวเวอร์แบงก์ 10,000 mAh', hero: '10K', price: '2,400 คะแนน' },
+      { id: 'e14', cat: 'gadget', sub: 'watch', type: 'Reward', brand: 'IT Gadget', title: 'สมาร์ทวอทช์ วัดสุขภาพ', hero: '-30%', price: '6,000 คะแนน + ฿1,490' },
+      { id: 'e15', cat: 'gadget', sub: 'acc', type: 'Reward', brand: 'IT Gadget', title: 'สายชาร์จเร็ว USB-C', hero: 'USB-C', price: '800 คะแนน' },
+      { id: 'e16', cat: 'ent', sub: 'cinema', type: 'eVoucher', brand: 'Major Cineplex', title: 'ตั๋วหนัง 2 ที่นั่ง', hero: '2 ที่นั่ง', price: '600 คะแนน + ฿99', img: IMG.majorLogo, logo: true },
+      { id: 'e17', cat: 'ent', sub: 'cinema', type: 'Reward', brand: 'SF Cinema', title: 'ป๊อปคอร์น + เครื่องดื่ม', hero: 'Platinum', price: 'รับฟรี', free: true, exclusive: 'Platinum', img: IMG.sfLogo, logo: true },
+      { id: 'e18', cat: 'ent', sub: 'cinema', type: 'eVoucher', brand: 'SF Cinema', title: 'ตั๋วหนังราคาพิเศษ', hero: '฿120', price: '480 คะแนน', img: IMG.sfLogo, logo: true },
+      { id: 'e19', cat: 'travel', sub: 'stay', type: 'eVoucher', brand: '[ชื่อพาร์ตเนอร์]', title: 'ที่พักในประเทศ ลด 15%', hero: '15%', price: '800 คะแนน' },
+      { id: 'e20', cat: 'travel', sub: 'lounge', type: 'Reward', brand: '[ชื่อพาร์ตเนอร์]', title: 'ห้องรับรองสนามบิน', hero: 'Lounge', price: 'รับฟรี', free: true, exclusive: 'Platinum' },
+      { id: 'e21', cat: 'shop', sub: 'mall', type: 'eVoucher', brand: '[ชื่อพาร์ตเนอร์]', title: 'บัตรกำนัลห้าง มูลค่า ฿500', hero: '฿500', price: '2,000 คะแนน' },
+      { id: 'e22', cat: 'shop', sub: 'online', type: 'eCoupon', brand: '[ชื่อพาร์ตเนอร์]', title: 'ส่วนลด ฿200 ช้อปออนไลน์', hero: '฿200', price: '800 คะแนน' },
+      { id: 'e23', cat: 'health', sub: 'checkup', type: 'eVoucher', brand: '[ชื่อพาร์ตเนอร์]', title: 'ตรวจสุขภาพประจำปี ลด 25%', hero: '-25%', price: '1,500 คะแนน + ฿2,990' },
+      { id: 'e24', cat: 'health', sub: 'fitness', type: 'eCoupon', brand: '[ชื่อพาร์ตเนอร์]', title: 'คลาสฟิตเนส 1 ครั้ง', hero: '1 คลาส', price: '350 คะแนน' },
+      // ---- more sample rewards (brands/prices are placeholders) ----
+      // food
+      { id: 'e25', cat: 'food', sub: 'thai', brand: 'Savoey', title: 'เซ็ตอาหารไทย 2 ท่าน ลด ฿200', pts: 600 },
+      { id: 'e26', cat: 'food', sub: 'thai', brand: 'Kub Kao Kub Pla', title: 'ส่วนลด 15% ทุกเมนู', free: true },
+      { id: 'e27', cat: 'food', sub: 'sushi', brand: 'Fuji Restaurant', title: 'เซ็ตซูชิ ลด ฿100', pts: 300 },
+      { id: 'e28', cat: 'food', sub: 'sushi', brand: 'Sushiro', title: 'ส่วนลด ฿150 เมื่อทานครบ ฿1,000', cash: 49, was: 99 },
+      { id: 'e29', cat: 'food', sub: 'sushi', brand: 'Zen', title: 'ข้าวหน้าแซลมอน ราคาสมาชิก', cash: 199, was: 289 },
+      { id: 'e30', cat: 'food', sub: 'italian', brand: 'Pizza Hut', title: 'พาสต้า 1 แถม 1', pts: 350 },
+      { id: 'e31', cat: 'food', sub: 'italian', brand: "Bellinee's", title: 'พาสต้าเซ็ต + เครื่องดื่ม', pts: 400, cash: 99 },
+      { id: 'e32', cat: 'food', sub: 'shabu', brand: 'Shabushi', title: 'บุฟเฟต์ชาบู ลด ฿100', pts: 450 },
+      { id: 'e33', cat: 'food', sub: 'shabu', brand: 'MK', title: 'เป็ดย่าง MK ฟรี 1 จาน', free: true, exclusive: 'Platinum' },
+      { id: 'e34', cat: 'food', sub: 'shabu', brand: 'Penguin Eat Shabu', title: 'ชาบู มา 4 จ่าย 3', cash: 399, was: 532 },
+      { id: 'e35', cat: 'food', sub: 'buffet', brand: 'Hungry Hub', title: 'บุฟเฟต์นานาชาติ 2 ท่าน', pts: 1500, cash: 990, img: IMG.hhLogo, logo: true },
+      { id: 'e36', cat: 'food', sub: 'fastfood', brand: 'KFC', title: 'บักเก็ตไก่ 8 ชิ้น ราคาพิเศษ', cash: 299, was: 399, img: IMG.kfc },
+      // drink
+      { id: 'e37', cat: 'drink', sub: 'bubble', brand: 'KOI Thé', title: 'ชานมไข่มุก ซื้อ 1 แถม 1', pts: 120 },
+      { id: 'e38', cat: 'drink', sub: 'bubble', brand: 'Tiger Sugar', title: 'ชานมบราวน์ชูการ์ ลด ฿30', free: true },
+      { id: 'e39', cat: 'drink', sub: 'bubble', brand: 'Chatime', title: 'ชานมไข่มุก ไซซ์ L ลด 20%', pts: 80 },
+      { id: 'e40', cat: 'drink', sub: 'thaitea', brand: 'ชาตรามือ', title: 'ชาไทยปั่น ฟรีท็อปปิ้ง', free: true },
+      { id: 'e41', cat: 'drink', sub: 'thaitea', brand: 'Café Amazon', title: 'ชาไทยเย็น ลด ฿15', pts: 30 },
+      { id: 'e42', cat: 'drink', sub: 'coffee', brand: 'Café Amazon', title: 'กาแฟทุกเมนู ลด ฿20', pts: 50 },
+      { id: 'e43', cat: 'drink', sub: 'coffee', brand: 'Starbucks', title: 'ซื้อ 1 แถม 1 ไซซ์ Grande', pts: 600, exclusive: 'Platinum', img: IMG.sbFrappe },
+      { id: 'e44', cat: 'drink', sub: 'matcha', brand: "Nana's Green Tea", title: 'มัทฉะลาเต้ ลด ฿40', pts: 100 },
+      { id: 'e45', cat: 'drink', sub: 'matcha', brand: 'Kyo Roll En', title: 'มัทฉะปั่น + โรลเค้ก', cash: 159, was: 220 },
+      // AIS packs
+      { id: 'e46', cat: 'pack', sub: 'net', brand: 'AIS', title: 'เน็ต 5GB นาน 3 วัน', pts: 120, img: IMG.ais5g, fill: true },
+      { id: 'e47', cat: 'pack', sub: 'net', brand: 'AIS', title: 'เน็ตไม่อั้น 1 วัน', pts: 60, img: IMG.ais5g, fill: true },
+      { id: 'e48', cat: 'pack', sub: 'call', brand: 'AIS', title: 'โทรต่างประเทศ ลด 50%', pts: 100 },
+      { id: 'e49', cat: 'pack', sub: 'call', brand: 'AIS', title: 'โทรฟรีในเครือข่าย 30 นาที', free: true },
+      { id: 'e50', cat: 'pack', sub: 'play', brand: 'AIS PLAY', title: 'แพ็กกีฬา 7 วัน', pts: 200 },
+      { id: 'e51', cat: 'pack', sub: 'play', brand: 'AIS PLAY', title: 'Netflix Mobile 1 เดือน', pts: 1000, cash: 99 },
+      { id: 'e52', cat: 'pack', sub: 'fibre', brand: 'AIS Fibre', title: 'ค่าติดตั้งเน็ตบ้านฟรี', free: true },
+      { id: 'e53', cat: 'pack', sub: 'fibre', brand: 'AIS Fibre', title: 'Mesh WiFi ราคาสมาชิก', cash: 990, was: 1990 },
+      // gadgets
+      { id: 'e54', cat: 'gadget', sub: 'audio', brand: 'Apple', title: 'AirPods Pro ราคาสมาชิก', pts: 3000, cash: 6990, was: 8990 },
+      { id: 'e55', cat: 'gadget', sub: 'audio', brand: 'JBL', title: 'หูฟังไร้สาย ลด 30%', cash: 1990, was: 2890 },
+      { id: 'e56', cat: 'gadget', sub: 'power', brand: 'Anker', title: 'พาวเวอร์แบงก์ 20,000 mAh', pts: 3500 },
+      { id: 'e57', cat: 'gadget', sub: 'power', brand: 'Eloop', title: 'พาวเวอร์แบงก์แม่เหล็ก', cash: 590, was: 990 },
+      { id: 'e58', cat: 'gadget', sub: 'watch', brand: 'Garmin', title: 'สมาร์ทวอทช์ ลด ฿2,000', pts: 5000 },
+      { id: 'e59', cat: 'gadget', sub: 'watch', brand: 'Huawei', title: 'Watch Fit ราคาพิเศษ', cash: 2990, was: 3990 },
+      { id: 'e60', cat: 'gadget', sub: 'acc', brand: 'IT Gadget', title: 'เคสมือถือ ลด 40%', pts: 200 },
+      { id: 'e61', cat: 'gadget', sub: 'acc', brand: 'Belkin', title: 'แท่นชาร์จไร้สาย 3-in-1', pts: 1500, cash: 990 },
+      // entertainment
+      { id: 'e62', cat: 'ent', sub: 'cinema', brand: 'Major Cineplex', title: 'ป๊อปคอร์นไซซ์ L ฟรี', free: true, img: IMG.majorLogo, logo: true },
+      { id: 'e63', cat: 'ent', sub: 'cinema', brand: 'SF Cinema', title: 'ตั๋วหนัง 1 แถม 1 ทุกวันพุธ', pts: 300, img: IMG.sfLogo, logo: true },
+      { id: 'e64', cat: 'ent', sub: 'cinema', brand: 'Major Cineplex', title: 'ที่นั่ง Opera Chair ลด ฿100', pts: 400, exclusive: 'Platinum', img: IMG.majorLogo, logo: true },
+      { id: 'e65', cat: 'ent', sub: 'concert', brand: 'AIS Music', title: 'ซื้อบัตรคอนเสิร์ตก่อนใคร', free: true, exclusive: 'Platinum' },
+      { id: 'e66', cat: 'ent', sub: 'concert', brand: 'Thai Ticket Major', title: 'ส่วนลดบัตรคอนเสิร์ต ฿300', pts: 1000 },
+      { id: 'e67', cat: 'ent', sub: 'concert', brand: 'AIS Music', title: 'ลุ้นพบศิลปินแบบใกล้ชิด', pts: 500 },
+      { id: 'e68', cat: 'ent', sub: 'game', brand: 'Garena', title: 'เติมเกม ลด 10%', pts: 100 },
+      { id: 'e69', cat: 'ent', sub: 'game', brand: 'Steam', title: 'Steam Wallet ฿200', pts: 800 },
+      { id: 'e70', cat: 'ent', sub: 'game', brand: 'PlayStation', title: 'PS Plus 1 เดือน', pts: 900, cash: 99 },
+      // travel
+      { id: 'e71', cat: 'travel', sub: 'stay', brand: 'Agoda', title: 'ส่วนลดที่พัก ฿500', pts: 1500 },
+      { id: 'e72', cat: 'travel', sub: 'stay', brand: 'Centara', title: 'ห้องพัก 1 คืน + อาหารเช้า', pts: 4000, cash: 1990, was: 3500 },
+      { id: 'e73', cat: 'travel', sub: 'stay', brand: 'Dusit Thani', title: 'อัปเกรดห้องพักฟรี', free: true, exclusive: 'Platinum' },
+      { id: 'e74', cat: 'travel', sub: 'lounge', brand: 'Miracle Lounge', title: 'ห้องรับรองสนามบิน 2 ท่าน', pts: 2500 },
+      { id: 'e75', cat: 'travel', sub: 'lounge', brand: 'Fast Track', title: 'ช่องทางพิเศษตรวจคนเข้าเมือง', pts: 1000, exclusive: 'Platinum' },
+      { id: 'e76', cat: 'travel', sub: 'flight', brand: 'AirAsia', title: 'ส่วนลดตั๋วเครื่องบิน ฿300', pts: 900 },
+      { id: 'e77', cat: 'travel', sub: 'flight', brand: 'Thai Airways', title: 'สะสมไมล์ x2', free: true },
+      { id: 'e78', cat: 'travel', sub: 'flight', brand: 'Nok Air', title: 'น้ำหนักกระเป๋าเพิ่ม 5 กก.', pts: 400 },
+      { id: 'e79', cat: 'travel', sub: 'ride', brand: 'Grab', title: 'ส่วนลด GrabCar ฿50', pts: 150 },
+      { id: 'e80', cat: 'travel', sub: 'ride', brand: 'Rabbit Card', title: 'เติมเงิน BTS ฿100', pts: 300 },
+      // shopping
+      { id: 'e81', cat: 'shop', sub: 'mall', brand: 'Central', title: 'บัตรกำนัล ฿1,000', pts: 4000 },
+      { id: 'e82', cat: 'shop', sub: 'mall', brand: 'The Mall', title: 'ส่วนลด 10% สินค้าแฟชั่น', free: true },
+      { id: 'e83', cat: 'shop', sub: 'mall', brand: 'Siam Paragon', title: 'จอดรถฟรี 3 ชั่วโมง', free: true, exclusive: 'Platinum' },
+      { id: 'e84', cat: 'shop', sub: 'online', brand: 'Shopee', title: 'โค้ดส่วนลด ฿100', pts: 300 },
+      { id: 'e85', cat: 'shop', sub: 'online', brand: 'Lazada', title: 'ส่งฟรี ไม่มีขั้นต่ำ', pts: 50 },
+      { id: 'e86', cat: 'shop', sub: 'grocery', brand: 'Tops', title: 'ลด ฿100 เมื่อช้อปครบ ฿1,000', pts: 300 },
+      { id: 'e87', cat: 'shop', sub: 'grocery', brand: "Lotus's", title: 'คูปองเงินสด ฿200', pts: 700 },
+      { id: 'e88', cat: 'shop', sub: 'grocery', brand: '7-Eleven', title: 'คูปองเงินสด ฿50', pts: 150 },
+      { id: 'e89', cat: 'shop', sub: 'beauty', brand: 'Watsons', title: 'ส่วนลด 15% ทุกรายการ', pts: 200 },
+      { id: 'e90', cat: 'shop', sub: 'beauty', brand: 'Boots', title: 'เซ็ตสกินแคร์ราคาพิเศษ', cash: 399, was: 690 },
+      // health
+      { id: 'e91', cat: 'health', sub: 'checkup', brand: 'Bumrungrad', title: 'ตรวจสุขภาพ ลด ฿1,000', pts: 2000, cash: 3990 },
+      { id: 'e92', cat: 'health', sub: 'checkup', brand: 'Samitivej', title: 'วัคซีนไข้หวัดใหญ่', cash: 590, was: 990 },
+      { id: 'e93', cat: 'health', sub: 'fitness', brand: 'Fitness First', title: 'ทดลองเล่นฟรี 7 วัน', free: true },
+      { id: 'e94', cat: 'health', sub: 'fitness', brand: 'Jetts', title: 'ค่าสมาชิก ลด 20%', pts: 1000 },
+      { id: 'e95', cat: 'health', sub: 'fitness', brand: 'Virgin Active', title: 'คลาสโยคะ 1 ครั้ง', pts: 400 },
+      { id: 'e96', cat: 'health', sub: 'spa', brand: "Let's Relax", title: 'นวดไทย 60 นาที ลด ฿200', pts: 500 },
+      { id: 'e97', cat: 'health', sub: 'spa', brand: 'Health Land', title: 'นวดน้ำมัน 90 นาที', cash: 690, was: 1100 },
+      { id: 'e98', cat: 'health', sub: 'spa', brand: 'Oasis Spa', title: 'สปาคู่ ราคาสมาชิก', pts: 3000, exclusive: 'Platinum' },
+      { id: 'e99', cat: 'health', sub: 'pharmacy', brand: 'Fascino', title: 'ส่วนลดวิตามิน 15%', pts: 150 },
+      { id: 'e100', cat: 'health', sub: 'pharmacy', brand: 'Boots', title: 'ส่วนลดเวชภัณฑ์ ฿100', pts: 300 },
+    ].map(deco);
+
+    const anyType = Object.keys(types).some((k) => types[k]);
+    const passFilters = (x) => (!mine || (!x.soldOut && !x.locked && x.pts != null && x.pts <= num.points))
+      && (!near || x.isNear)
+      && (!eligible || !x.locked)
+      && (!anyType || !!types[x.kind]);
+    // "recommended" = categories interleaved, photos first (same mix as Home)
+    const recoOrder = (list) => {
+      const byCat = catList.slice(1).map(([c]) => list.filter((x) => x.cat === c).sort((a, b) => Number(b.hasImg) - Number(a.hasImg)));
+      const out = [];
+      const maxLen = Math.max(0, ...byCat.map((l) => l.length));
+      for (let i = 0; i < maxLen; i++) byCat.forEach((l) => { if (l[i]) out.push(l[i]); });
+      return out;
+    };
+    const sortList = (list) => {
+      if (sort === 'ptsAsc') return [...list].sort((a, b) => a.value - b.value);
+      if (sort === 'ptsDesc') return [...list].sort((a, b) => b.value - a.value);
+      if (sort === 'new') return [...list].sort((a, b) => b.num - a.num);
+      return (cat === 'all' && mode === 'explore') ? recoOrder(list) : list;
+    };
+
+    // ---- explore list (20 per page, more on scroll) ----
+    const PAGE = 20;
+    const limit = s.limit ?? PAGE;
+    const inCat = explore.filter((x) => (cat === 'all' || x.cat === cat) && (sub === 'all' || x.sub === sub));
+    const pool = sortList(inCat.filter(passFilters));
+    const list = pool.slice(0, limit);
+    const hasMore = pool.length > limit;
+    const busy = !!s.busy;
+    const loadingMore = !!s.loadingMore;
+
+    // any filter/category change: brief skeleton, keep the pinned bar in view, reset paging
+    const change = (patch) => {
+      clearTimeout(this._busyT);
+      this.setState({ ...patch, limit: PAGE, busy: true, loadingMore: false });
+      this._busyT = setTimeout(() => this.setState({ busy: false }), this._reduce ? 120 : 380);
+      try {
+        const sc = document.querySelector('[data-scroll]');
+        const bar = document.querySelector('[data-sticky]');
+        if (sc && bar) {
+          const top = bar.offsetTop - 54;
+          if (sc.scrollTop > top) sc.scrollTop = top;
+        }
+      } catch (err) { /* ignore */ }
+    };
+    const chip = (id, label, on, pick) => ({ id, label, pick, on, pressed: on ? 'true' : 'false', bg: on ? strongBg : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? strongBg : '#D5DCD7' });
+    const chips = catList.map(([id, label]) => chip(id, label, id === cat, () => change({ cat: id, sub: 'all' })));
+    const subChips = cat !== 'all' && SUBS[cat]
+      ? [['all', 'ทั้งหมด'], ...SUBS[cat]].map(([id, label]) => {
+          const on = id === sub;
+          return { id, label, pressed: on ? 'true' : 'false', bg: on ? softBg : '#FFFFFF', fg: on ? softFg : '#4A5058', border: on ? softBg : '#E3E8E4', weight: on ? 600 : 500, pick: () => change({ sub: id }) };
+        })
+      : [];
+    const setType = (k) => change({ types: { ...types, [k]: !types[k] } });
+    const quick = [
+      chip('mine', 'แลกได้ด้วยคะแนนฉัน', mine, () => change({ mine: !mine })),
+      chip('free', 'ฟรี', !!types.free, () => setType('free')),
+      chip('near', 'ใกล้ฉัน', near, () => change({ near: !near })),
+    ];
+    const activeCount = (mine ? 1 : 0) + (near ? 1 : 0) + (eligible ? 1 : 0) + Object.keys(types).filter((k) => types[k]).length;
+    const SORTS = [['reco', 'แนะนำ'], ['ptsAsc', 'ใช้คะแนนน้อยก่อน'], ['ptsDesc', 'ใช้คะแนนมากก่อน'], ['new', 'มาใหม่']];
+    const sorts = SORTS.map(([id, label]) => chip(id, label, id === sort, () => change({ sort: id })));
+    const typeChips = [['free', 'ฟรี'], ['pts', 'ใช้คะแนน'], ['mix', 'คะแนน + เงิน'], ['cash', 'ซื้อด้วยเงิน']]
+      .map(([id, label]) => ({ ...chip(id, label, !!types[id], () => setType(id)), hasCoin: id === 'pts' || id === 'mix' }));
+    const sw = (on) => ({ checked: on ? 'true' : 'false', track: on ? INK : '#D5DCD7', knobX: on ? 23 : 3 });
+    const toggles = [
+      { id: 'mine', label: 'แลกได้ด้วยคะแนนของฉัน', sub: 'คุณมี ' + pointsFmt + ' คะแนน', ...sw(mine), toggle: () => change({ mine: !mine }) },
+      { id: 'near', label: 'ใกล้ฉัน', sub: 'สาขาพาร์ตเนอร์ในรัศมี 2 กม.', ...sw(near), toggle: () => change({ near: !near }) },
+      { id: 'eligible', label: 'เฉพาะสิทธิ์ที่ระดับของฉันใช้ได้', sub: 'ซ่อนสิทธิ์เฉพาะระดับที่สูงกว่า ' + num.name, ...sw(eligible), toggle: () => change({ eligible: !eligible }) },
+    ];
+    const clearAll = () => change({ mine: false, near: false, eligible: false, types: {}, sort: 'reco' });
+
+    // ---- search ----
+    const q = s.q || '';
+    const qn = q.trim().toLowerCase();
+    const submitted = s.submitted ?? null;
+    const recent = s.recent ?? ['Starbucks', 'ตั๋วหนัง', 'แพ็กเน็ต'];
+    const setInput = (e, v) => {
+      try {
+        const root = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('[data-explore-root]') : document;
+        const el = (root || document).querySelector('[data-search-input]');
+        if (el) { el.value = v; if (!v) el.focus(); else el.blur(); }
+      } catch (err) { /* ignore */ }
+    };
+    const runSearch = (term, e) => {
+      const t = String(term || '').trim();
+      if (!t) return;
+      setInput(e, t);
+      clearTimeout(this._searchT);
+      const fail = !!this.props.simulateError && !this._failedOnce;
+      if (fail) this._failedOnce = true;
+      const rec = [t, ...recent.filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 6);
+      this.setState({ q: t, submitted: t, sLoading: true, sError: false, recent: rec });
+      this._searchT = setTimeout(() => this.setState({ sLoading: false, sError: fail }), 450);
+    };
+    const matchText = (x, term) => {
+      const t = term.trim().toLowerCase();
+      if (!t) return false;
+      const alt = SYN[t];
+      return x.text.indexOf(t) >= 0 || (!!alt && x.text.indexOf(alt) >= 0);
+    };
+    const sMatches = submitted ? explore.filter((x) => matchText(x, submitted)) : [];
+    const sPool = sortList(sMatches.filter(passFilters));
+    const sLoading = !!s.sLoading;
+    const sError = !!s.sError && !sLoading;
+    const sList = sPool.slice(0, 40);
+
+    const BRAND_LOGO = { 'Starbucks': IMG.sbFrappe, 'KFC': IMG.kfc, 'Hungry Hub': IMG.hhLogo, 'The Pizza Company': IMG.pizza, 'SF Cinema': IMG.sfLogo, 'Major Cineplex': IMG.majorLogo, 'AIS': IMG.ais5g };
+    const brandNames = [];
+    explore.forEach((x) => { if (x.brand.indexOf('[') < 0 && brandNames.indexOf(x.brand) < 0) brandNames.push(x.brand); });
+    const suggestions = [];
+    if (qn && !submitted) {
+      brandNames.filter((b) => b.toLowerCase().indexOf(qn) >= 0).slice(0, 3).forEach((b) => {
+        const n = explore.filter((x) => x.brand === b).length;
+        const img = BRAND_LOGO[b] || '';
+        suggestions.push({ id: 'b-' + b, label: b, kind: 'แบรนด์ · ' + n + ' สิทธิพิเศษ', img, hasImg: !!img, noImg: !img, icon: 'M3 9h18l-2-5H5zM5 9v11h14V9M9 20v-6h6v6', tileBg: '#F1F4F1', tileFg: '#4A5058', go: (e) => runSearch(b, e) });
+      });
+      catList.slice(1).forEach(([c, label]) => {
+        const subs = SUBS[c] || [];
+        if (label.toLowerCase().indexOf(qn) >= 0) suggestions.push({ id: 'c-' + c, label, kind: 'หมวดหมู่', img: '', hasImg: false, noImg: true, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', tileBg: tone[c][0], tileFg: tone[c][1], go: () => this.setState({ mode: 'explore', cat: c, sub: 'all', limit: PAGE }) });
+        subs.forEach(([sid, sl]) => {
+          if (sl.toLowerCase().indexOf(qn) >= 0) suggestions.push({ id: 's-' + c + sid, label: sl, kind: 'หมวด ' + label, img: '', hasImg: false, noImg: true, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', tileBg: tone[c][0], tileFg: tone[c][1], go: () => this.setState({ mode: 'explore', cat: c, sub: sid, limit: PAGE }) });
+        });
+      });
+      explore.filter((x) => matchText(x, q)).slice(0, 5).forEach((x) => {
+        suggestions.push({ id: 'r-' + x.id, label: x.title, kind: x.brand, img: x.img, hasImg: x.hasImg, noImg: x.noImg, icon: 'M3 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Z', tileBg: '#F3F6F4', tileFg: '#8A8F94', go: (e) => runSearch(x.title, e) });
+      });
+    }
+    const TREND = ['บุฟเฟต์', 'Starbucks', 'ตั๋วหนัง', 'ห้องรับรองสนามบิน', 'ชานมไข่มุก', 'Netflix'];
+    const trending = TREND.map((t, i) => ({ q: t, n: i + 1, numColor: i < 3 ? '#E6007E' : '#8A8F94', go: (e) => runSearch(t, e) }));
+    const POP = [
+      { name: 'Starbucks', mono: 'SB', bg: '#00704A' }, { name: 'KFC', mono: 'KFC', bg: '#C8102E' }, { name: 'Major Cineplex', mono: 'M', bg: '#B5121B' },
+      { name: 'SF Cinema', mono: 'SF', bg: '#1B2A6B' }, { name: 'Hungry Hub', mono: 'HH', bg: '#C9431F' }, { name: 'The Pizza Company', mono: 'PC', bg: '#1E7A3C' },
+    ];
+    const LOGO_ONLY = { 'Hungry Hub': IMG.hhLogo, 'SF Cinema': IMG.sfLogo, 'Major Cineplex': IMG.majorLogo };
+    const popBrands = POP.map((b) => ({ ...b, img: LOGO_ONLY[b.name] || '', hasImg: !!LOGO_ONLY[b.name], noImg: !LOGO_ONLY[b.name], go: (e) => runSearch(b.name, e) }));
+    const searchCats = catList.slice(1).map(([c, label]) => ({ label, go: () => this.setState({ mode: 'explore', cat: c, sub: 'all', limit: PAGE }) }));
+
+    // ---- scroll: tab bar shrinks, next page loads near the end ----
+    const navMini = !!s.navMini;
+    const onScroll = (e) => {
+      const el = e && (e.currentTarget || e.target);
+      if (!el) return;
+      const st = this.state || {};
+      const y = el.scrollTop || 0;
+      const dy = y - (this._lastY || 0);
+      this._lastY = y;
+      let mini = !!st.navMini;
+      if (y < 120) mini = false; else if (dy > 4) mini = true; else if (dy < -6) mini = false;
+      const bar = el.querySelector ? el.querySelector('[data-sticky]') : null;
+      const stuck = !!bar && y > 0 && bar.getBoundingClientRect().top - el.getBoundingClientRect().top <= 54.5;
+      const patch = {};
+      if (mini !== !!st.navMini) patch.navMini = mini;
+      if (stuck !== !!st.stuck) patch.stuck = stuck;
+      if (hasMore && !st.loadingMore && !st.busy && y + el.clientHeight > el.scrollHeight - 320) {
+        patch.loadingMore = true;
+        clearTimeout(this._moreT);
+        this._moreT = setTimeout(() => this.setState({ loadingMore: false, limit: ((this.state && this.state.limit) || PAGE) + PAGE }), this._reduce ? 150 : 650);
+      }
+      if (Object.keys(patch).length) this.setState(patch);
+    };
+    const cartItems = s.cartCount ?? (this.props.cartItems ?? 1);
+
+    const filterOn = activeCount > 0;
+    return {
+      softBg, softFg, positive,
+      isExplore: mode === 'explore', isSearch: mode === 'search',
+      pointsFmt,
+      openHistory: () => handoff('myais.myrewards', { tab: 'history' }),
+      openSearch: () => {
+        this.setState({ mode: 'search', submitted: null, q: '' });
+        setTimeout(() => { try { const el = document.querySelector('[data-search-input]'); if (el) { el.value = ''; el.focus({ preventScroll: true }); } } catch (err) { /* ignore */ } }, 30);
+      },
+      chips, subChips, hasSubs: subChips.length > 0, quick,
+      filterBtn: { bg: filterOn ? '#F1F4F1' : '#FFFFFF', fg: '#222222', border: filterOn ? '#222222' : '#D5DCD7' },
+      activeCount, hasActive: filterOn,
+      barShadow: s.stuck ? '0 1px 0 rgba(0,0,0,0.05), 0 8px 12px -12px rgba(0,0,0,0.12)' : 'none',
+      resultLabel: busy ? 'กำลังโหลด…' : pool.length + ' รายการ',
+      sortLabel: (SORTS.find((x) => x[0] === sort) || SORTS[0])[1],
+      list, busy, showGrid: !busy && list.length > 0, isEmpty: !busy && pool.length === 0,
+      skel: [1, 2, 3, 4],
+      loadingMore: loadingMore && !busy, atEnd: !busy && !hasMore && pool.length > 8,
+      // search
+      backIsLink: this.props.mode === 'search', backIsBtn: this.props.mode !== 'search',
+      closeSearch: () => this.setState({ mode: 'explore', submitted: null, q: '' }),
+      searchBorder: submitted ? '#EEF1EE' : 'transparent',
+      onQ: (e) => { const v = e && e.target ? e.target.value : ''; this.setState({ q: v, submitted: null, sError: false }); },
+      onKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); runSearch(e.target.value, e); } },
+      hasQ: q.length > 0,
+      clearQ: (e) => { setInput(e, ''); this.setState({ q: '', submitted: null, sError: false }); },
+      submitQ: (e) => runSearch(q, e),
+      qText: q.trim(),
+      sIdle: !qn && !submitted, sSuggest: !!qn && !submitted, suggestions,
+      sSubmitted: !!submitted, submittedText: submitted || '',
+      sLoading, sError,
+      sHasResults: !sLoading && !sError && sList.length > 0, sList,
+      sNone: !sLoading && !sError && !!submitted && sPool.length === 0,
+      noneByFilter: sMatches.length > 0 && sPool.length === 0,
+      noneHint: sMatches.length > 0 ? 'พบ ' + sMatches.length + ' รายการ แต่ไม่ตรงกับตัวกรองที่เลือก' : 'ลองใช้คำที่สั้นลง หรือค้นหาด้วยชื่อแบรนด์และหมวดหมู่',
+      sResultLabel: sLoading ? 'กำลังค้นหา “' + (submitted || '') + '”…' : (sError ? '' : 'ผลการค้นหา “' + (submitted || '') + '” · ' + sPool.length + ' รายการ'),
+      retry: (e) => runSearch(submitted, e),
+      recent: recent.map((r) => ({ q: r, go: (e) => runSearch(r, e), remove: () => this.setState({ recent: recent.filter((x) => x !== r) }) })),
+      hasRecent: recent.length > 0,
+      clearRecent: () => this.setState({ recent: [] }),
+      trending, popBrands, searchCats,
+      // sheet
+      sheetOpen: !!s.sheetOpen,
+      openSheet: () => this.setState({ sheetOpen: true }),
+      closeSheet: () => this.setState({ sheetOpen: false }),
+      sorts, typeChips, toggles, clearAll,
+      applyLabel: 'แสดง ' + (mode === 'search' && submitted ? sPool.length : pool.length) + ' รายการ',
+      // tab bar
+      onScroll,
+      navSize: navMini ? 48 : 64, navLogo: navMini ? 30 : 40, navPad: navMini ? 4 : 5, navGap: navMini ? 0 : 2,
+      navPillW: navMini ? '240px' : 'calc(100% - 74px)',
+      navLabelH: navMini ? 0 : 13, navLabelOp: navMini ? 0 : 1,
+      navTrans: this._reduce ? 'none' : 'all .28s cubic-bezier(.2,.8,.2,1)',
+      cartItems, hasCart: cartItems > 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

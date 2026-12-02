@@ -187,17 +187,17 @@ body{margin:0}
 
   <!-- ============ TOP BAR (floats over the photo, turns solid on scroll) ============ -->
   <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 54px 16px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; background: {{headerBg}}; backdrop-filter: {{headerBlur}}; -webkit-backdrop-filter: {{headerBlur}}; border-bottom: 1px solid {{headerBorder}}; transition: background .2s ease, border-color .2s ease;">
-    <a href="Main.dc.html" aria-label="กลับหน้าหลัก" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+    <a href="{{backHref}}" aria-label="กลับ" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
     </a>
     <span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: {{titleOpacity}}; transition: opacity .2s ease;">{{r.title}}</span>
     <sc-if value="{{r.hasCart}}" hint-placeholder-val="{{false}}">
-      <button aria-label="ตะกร้า {{cartCount}} รายการ" style="position: relative; width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+      <a href="Cart.dc.html" aria-label="ตะกร้า {{cartCount}} รายการ" style="text-decoration: none; position: relative; width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"></path><path d="m19 11-4-7"></path><path d="M2 11h20"></path><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path><path d="M4.5 15.5h15"></path><path d="m5 11 4-7"></path><path d="m9 11 1 9"></path></svg>
         <sc-if value="{{hasCartItems}}" hint-placeholder-val="{{false}}">
           <span aria-hidden="true" style="position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #FF5A22; color: #FFFFFF; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #FFFFFF;">{{cartCount}}</span>
         </sc-if>
-      </button>
+      </a>
     </sc-if>
     <sc-if value="{{r.noCart}}" hint-placeholder-val="{{true}}">
       <span aria-hidden="true" style="width: 40px; flex: none;"></span>
@@ -283,6 +283,9 @@ body{margin:0}
                 <div style="display: flex; justify-content: space-between; gap: 10px;"><span style="color: #4A5058;">คะแนนคงเหลือหลังแลก</span><span style="font-weight: 600;">{{balanceAfter}}</span></div>
               </sc-if>
             </div>
+            <ul aria-label="เงื่อนไขสำคัญ" style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: #4A5058;">
+              <sc-for list="{{confirmTerms}}" as="ct" hint-placeholder-count="2"><li>{{ct.text}}</li></sc-for>
+            </ul>
             <span style="font-size: 12px; line-height: 1.45; color: #6A6A6A;">{{confirmNote}}</span>
             <div style="display: flex; gap: 10px;">
               <button onClick="{{closeSheet}}" style="flex: 1; height: 50px; border-radius: 14px; border: 1px solid #222222; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #222222; cursor: pointer;">ยกเลิก</button>
@@ -329,7 +332,7 @@ body{margin:0}
             <sc-if value="{{r.hasCode}}" hint-placeholder-val="{{true}}">
               <div style="align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
                 <button onClick="{{useNow}}" style="height: 50px; border-radius: 14px; border: none; background: #C8F069; color: #151515; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">ใช้ทันที</button>
-                <button onClick="{{keepLater}}" style="height: 50px; border-radius: 14px; border: 1px solid #222222; background: #FFFFFF; color: #222222; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;">เก็บไว้ใช้ภายหลัง</button>
+                <a href="MyRewards.dc.html" onClick="{{keepLater}}" style="display: flex; align-items: center; justify-content: center; height: 50px; box-sizing: border-box; border-radius: 14px; border: 1px solid #222222; background: #FFFFFF; color: #222222; font-size: 15px; font-weight: 600; text-decoration: none;">เก็บไว้ใช้ภายหลัง</a>
               </div>
             </sc-if>
             <sc-if value="{{r.noCode}}" hint-placeholder-val="{{false}}">
@@ -353,6 +356,9 @@ class Component extends DCLogic {
         window.sessionStorage.removeItem('myais.reward');
         this.setState({ picked: pk });
       }
+      // basket count shared with the Cart screen
+      const cart = JSON.parse(window.sessionStorage.getItem('myais.cart') || 'null');
+      if (Array.isArray(cart)) this.setState({ cartCount: cart.reduce((a, c) => a + (c.qty || 1), 0) });
     } catch (err) { /* no storage: keep the sample reward */ }
   }
   componentWillUnmount() {
@@ -501,7 +507,10 @@ class Component extends DCLogic {
         ],
       };
     }
-    const eligible = !base.hasExclusive || num.tier === 'Platinum';
+    // sold out / tier-locked rewards keep the page but disable the actions
+    const soldOut = !!(s.picked && s.picked.soldOut);
+    const tierOk = !base.hasExclusive || num.tier === 'Platinum';
+    const eligible = tierOk && !soldOut;
     const r = {
       ...base,
       hasImg: !!base.img, noImg: !base.img,
@@ -569,7 +578,7 @@ class Component extends DCLogic {
 
     // like
     const liked = !!s.liked;
-    const cartCount = s.cartCount ?? 0;
+    const cartCount = s.cartCount ?? 1;
     const scrolled = !!s.scrolled;
     const stage = s.stage ?? 'closed';  // closed | confirm | done
 
@@ -587,7 +596,9 @@ class Component extends DCLogic {
       openNums: () => this.setState({ numsOpen: true }),
       closeNums: () => this.setState({ numsOpen: false }),
       notEligible: !eligible,
-      ctaLabel: r.free ? 'รับสิทธิ์ฟรี' : (isCash ? 'ซื้อเลย' : 'แลกเลย'),
+      ctaLabel: soldOut ? 'สิทธิ์หมดแล้ว' : (!tierOk ? 'เฉพาะสมาชิก Platinum' : (r.free ? 'รับสิทธิ์ฟรี' : (isCash ? 'ซื้อเลย' : 'แลกเลย'))),
+      confirmTerms: r.terms.slice(0, 2),
+      backHref: (s.picked && s.picked.from) || 'Main.dc.html',
       confirmTitle: r.free ? 'ยืนยันรับสิทธิ์' : (isCash ? 'ยืนยันการซื้อ' : 'ยืนยันการแลก'),
       confirmNote: isCash ? 'ชำระผ่านบัตรเครดิตหรือพร้อมเพย์ในขั้นตอนถัดไป' : 'เมื่อยืนยันแล้ว ไม่สามารถยกเลิกหรือคืนคะแนนได้',
       doneTitle: isCash ? 'ซื้อสำเร็จ' : r.doneTitle,
@@ -626,7 +637,21 @@ class Component extends DCLogic {
       toggleTerms: () => this.setState({ termsOpen: !s.termsOpen }),
       // cart
       cartCount, hasCartItems: cartCount > 0,
-      addToCart: () => { if (!eligible) return; this.setState({ cartCount: cartCount + qty }); showToast('เพิ่มลงตะกร้าแล้ว ' + qty + ' ชิ้น'); },
+      addToCart: () => {
+        if (!eligible) return;
+        try {
+          const raw = window.sessionStorage.getItem('myais.cart');
+          const list = raw ? JSON.parse(raw) : [{ id: 'f5', qty: 1 }];
+          const id = (s.picked && s.picked.id) || 'f5';
+          const p = r.pay.points || {};
+          const found = list.find((c) => c.id === id);
+          if (found) found.qty = Math.min((found.qty || 1) + qty, r.maxQty);
+          else list.push({ id, qty, brand: r.brand, title: r.title, img: r.img || '', pts: p.pts || null, cash: p.cash || null, was: (r.pay.cash && r.pay.cash.was) || null, opt: '', max: r.maxQty });
+          window.sessionStorage.setItem('myais.cart', JSON.stringify(list));
+        } catch (err) { /* storage unavailable */ }
+        this.setState({ cartCount: cartCount + qty });
+        showToast('เพิ่มลงตะกร้าแล้ว ' + qty + ' ชิ้น');
+      },
       // toast
       hasToast: !!s.toast, toast: s.toast || '',
       toastBottom: 146,
@@ -646,7 +671,10 @@ class Component extends DCLogic {
       showCode: s.codeView === 'code',
       copyCode: () => showToast('คัดลอกโค้ดแล้ว'),
       useNow: () => this.setState({ stage: 'use', codeView: 'qr' }),
-      keepLater: () => { this.setState({ stage: 'closed' }); showToast('เก็บไว้ในคูปองของฉันแล้ว'); },
+      keepLater: () => {
+        try { window.sessionStorage.setItem('myais.myrewards', JSON.stringify({ tab: 'ready', added: { title: r.title, brand: r.brand, img: r.img || '', fill: r.imgFit === 'cover', logo: r.imgW === '46%' }, at: Date.now() })); } catch (err) { /* storage unavailable */ }
+        this.setState({ stage: 'closed' });
+      },
       closeSheet: () => this.setState({ stage: 'closed' }),
       // header
       onScroll: (e) => { const el = e && (e.currentTarget || e.target); const y = el && el.scrollTop ? el.scrollTop : 0; if ((y > 250) !== scrolled) this.setState({ scrolled: y > 250 }); },
