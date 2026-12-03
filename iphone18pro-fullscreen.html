@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>myAIS Loyalty - iPhone 18 Pro full screen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#e9ebee;font-family:'Noto Sans Thai','Sukhumvit Set',system-ui,sans-serif;color:#1d1d1f}
+/* 402 x 874 pt = iPhone 18 Pro logical screen */
+.device{position:relative;width:402px;height:874px;margin:24px auto;border-radius:56px;overflow:hidden;
+  background:linear-gradient(175deg,#d4f29b 0%,#eef8d6 20%,#f6fbff 42%,#eaf5ff 72%,#ffffff 100%);
+  box-shadow:0 0 0 10px #111,0 24px 60px rgba(0,0,0,.25)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:20px;background:#000;z-index:10}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 44px;font-weight:600;font-size:16px;z-index:9}
+.status .right{display:flex;gap:8px;align-items:center;font-size:14px}
+.bat{width:26px;height:12px;border:1.5px solid #1d1d1f;border-radius:4px;position:relative}
+.bat::after{content:"";position:absolute;inset:2px;right:6px;background:#1d1d1f;border-radius:2px}
+
+/* Content is full-bleed. Padding keeps it clear of the status bar and the bottom nav. */
+.screen{position:absolute;inset:0;padding:56px 16px 0;overflow:hidden}
+.search{height:52px;border-radius:26px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 18px;color:#8a8f98;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-top:0}
+
+.points{margin-top:16px;height:124px;border-radius:24px;padding:16px 18px;position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#f5f6f8 0%,#e4e6ea 45%,#cfd3da 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 6px 18px rgba(0,0,0,.08)}
+.points .top{display:flex;justify-content:space-between;align-items:flex-start}
+.user{display:flex;gap:10px;align-items:center}
+.avatar{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;color:#6fb000;font-size:12px}
+.user b{display:block;font-size:17px}
+.user span{font-size:15px;color:#444}
+.tier{text-align:right;font-weight:700;letter-spacing:2px;font-size:14px;line-height:1.25;color:#2b2b2b}
+.tier strong{font-size:22px;letter-spacing:3px;display:block}
+.bottom{position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.pts{display:flex;align-items:baseline;gap:6px}
+.pts .p{width:24px;height:24px;border-radius:50%;background:#e6007e;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;align-self:center}
+.pts b{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.pts small{font-size:15px}
+.perk{height:38px;padding:0 16px;border-radius:19px;background:rgba(255,255,255,.7);display:flex;align-items:center;font-size:14px;font-weight:600}
+
+.actions{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.act .ic{position:relative;width:82px;height:82px;border-radius:22px;background:#c5f36b;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:-8px;right:-6px;background:#ff5a1f;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:12px}
+.ic svg{width:34px;height:34px;stroke:#111;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.cathead{margin-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800}
+.cathead span{font-size:15px;font-weight:600}
+.cats{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:14px;column-gap:8px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.cat .c{width:76px;height:76px;border-radius:50%;background:#f1f3f0;display:flex;align-items:center;justify-content:center}
+.cat .c svg{width:30px;height:30px;stroke:#1d1d1f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.promo{margin-top:20px;height:200px;border-radius:26px;background:linear-gradient(160deg,#ffe3d6,#ffd3c2);position:relative;padding:18px;overflow:hidden}
+.tag{display:inline-block;background:#fff;color:#c2410c;font-size:13px;font-weight:700;padding:5px 12px;border-radius:12px}
+.promo h3{margin-top:10px;font-size:22px;font-weight:800}
+.promo p{margin-top:4px;font-size:14px;color:#555}
+.promo .cta{position:absolute;left:18px;bottom:18px;background:#111;color:#fff;border-radius:24px;padding:12px 18px;font-size:14px;font-weight:700}
+.promo .logo{position:absolute;right:22px;top:50px;width:118px;height:118px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;color:#e6007e;font-size:56px;font-weight:900}
+
+/* Bottom nav sits above the home-indicator safe area */
+.nav{position:absolute;left:12px;right:12px;bottom:34px;height:66px;border-radius:33px;background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-around;padding:0 6px}
+.nav .item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#555;position:relative;width:76px}
+.nav .item svg{width:26px;height:26px;stroke:#444;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav .active{background:#c5f36b;border-radius:30px;width:210px;height:58px;justify-content:center;color:#111;font-weight:700}
+.nav .active svg{stroke:#111}
+.nav .dot{position:absolute;top:-2px;right:14px;width:9px;height:9px;border-radius:50%;background:#ff5a1f}
+.nav .count{position:absolute;top:-6px;right:12px;background:#ff5a1f;color:#fff;font-size:12px;font-weight:800;width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:3px;background:#111}
+
+.flash{position:absolute;left:16px;right:16px;bottom:110px;height:0}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="island"></div>
+
+  <div class="status">
+    <span>13:01</span>
+    <div class="right"><span>5G</span><span class="bat"></span></div>
+  </div>
+
+  <div class="screen">
+    <div class="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>ค้นหาสิทธิพิเศษ แบรนด์ ร้านค้า</span>
+    </div>
+
+    <div class="points">
+      <div class="top">
+        <div class="user">
+          <div class="avatar">AIS</div>
+          <div>
+            <b>คุณธนกร แสนศรี</b>
+            <span>092-xxx-9991 ⌄</span>
+          </div>
+        </div>
+        <div class="tier">AIS SERENADE<strong>PLATINUM</strong></div>
+      </div>
+      <div class="bottom">
+        <div class="pts"><span class="p">P</span><b>12,480</b><small>คะแนน</small></div>
+        <div class="perk">สิทธิประโยชน์คุณ &nbsp;›</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="act"><div class="ic"><span class="badge">X4</span><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></div>โอนคะแนน</div>
+      <div class="act"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/><path d="M9 5v14" stroke-dasharray="2 3"/></svg></div>คูปอง</div>
+      <div class="act"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v4M5 12h4M15 11h.01M17 13h.01"/></svg></div>ภารกิจ/เกม</div>
+      <div class="act"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div>ประวัติ</div>
+    </div>
+
+    <div class="cathead">หมวดสิทธิพิเศษ <span>ทั้งหมด ›</span></div>
+    <div class="cats">
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M18 3c-2 2-2 6 0 8v10"/></svg></div>อาหาร</div>
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2"/></svg></div>เครื่องดื่ม</div>
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></div>แพ็ก AIS</div>
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg></div>แกดเจ็ต</div>
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11l18-4M8 7l3-4M14 7l3-4"/></svg></div>บันเทิง</div>
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><path d="M2 14l20-4-3-4M4 16l8-2 6 4"/></svg></div>ท่องเที่ยว</div>
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></div>ช้อปปิ้ง</div>
+      <div class="cat"><div class="c"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM3 12h4l2-2 2 4 2-2h4"/></svg></div>สุขภาพ</div>
+    </div>
+
+    <div class="promo">
+      <span class="tag">ใกล้หมดอายุ</span>
+      <h3>1,200 คะแนนจะหมดอายุ</h3>
+      <p>หมดอายุ 31 ธ.ค. 69 · เหลือ 41 วัน</p>
+      <div class="logo">P</div>
+      <div class="cta">ดูสิทธิ์ที่แลกได้ ›</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="item active"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>&nbsp;หน้าหลัก</div>
+    <div class="item"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z"/></svg><span class="dot"></span>คูปองฉัน</div>
+    <div class="item"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 10H5zM8 9l4-5 4 5"/></svg><span class="count">1</span>ตะกร้า</div>
+    <div class="item"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>ประวัติ</div>
+  </nav>
+
+  <div class="home"></div>
+</div>
+</body>
+</html>
