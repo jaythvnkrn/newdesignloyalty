@@ -21,7 +21,8 @@
     '85c3c3c181c2ea54ce78614627f79c62': 'major-logo.jpg',
     '2a33d7a44f5806c00744ea51efdee690': 'sf-logo.jpg',
     '4dcf888501727879c9e7a034c6f68e1f': 'ais-avatar.png',
-    'fa01bc51353aaaa2ecc6a1c4fd2576b1': 'myais-icon.png'
+    'fa01bc51353aaaa2ecc6a1c4fd2576b1': 'myais-icon.png',
+    'f7c8ce9400f3191c5a97cfbac6509381': 'placeholder-white.svg'
   };
 
   // Phone-friendly head: real device width, edge-to-edge, and "Add to Home Screen" runs full screen.

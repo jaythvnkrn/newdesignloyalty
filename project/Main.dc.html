@@ -34,7 +34,10 @@ body{margin:0}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
             <span style="flex: 1; min-width: 0; font-size: 15px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">ค้นหาสิทธิพิเศษ แบรนด์ ร้านค้า</span>
           </a>
-          
+          <button aria-label="การแจ้งเตือน มี 3 รายการใหม่" style="position: relative; width: 52px; height: 52px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; box-shadow: 0 3px 12px rgba(0,0,0,0.10); color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+            <span aria-hidden="true" style="position: absolute; top: 10px; right: 11px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; background: #FF5A22; border: 2px solid #FFFFFF;"></span>
+          </button>
         </div>
 
         <!-- customer card (compact) + status tiles below it -->
@@ -296,7 +299,7 @@ body{margin:0}
                 <a href="{{it.href}}" onClick="{{it.open}}" style="position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: inherit;">
                   <span style="position: relative; display: flex; align-items: center; justify-content: center; height: 156px; border-radius: 16px; overflow: hidden; background: #F3F6F4;">
                     <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{false}}">
-                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply; opacity: {{it.imgOp}};">
+                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: {{it.imgBlend}}; opacity: {{it.imgOp}};">
                     </sc-if>
                     <sc-if value="{{it.noImg}}" hint-placeholder-val="{{true}}">
                       <span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #B0B0B0; opacity: {{it.imgOp}};">
@@ -423,7 +426,7 @@ body{margin:0}
                 <a href="{{it.href}}" onClick="{{it.open}}" style="position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: inherit;">
                   <span style="position: relative; display: flex; align-items: center; justify-content: center; height: 175px; border-radius: 16px; overflow: hidden; background: #F3F6F4;">
                     <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{false}}">
-                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply; opacity: {{it.imgOp}};">
+                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: {{it.imgBlend}}; opacity: {{it.imgOp}};">
                     </sc-if>
                     <sc-if value="{{it.noImg}}" hint-placeholder-val="{{true}}">
                       <span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #B0B0B0; opacity: {{it.imgOp}};">
@@ -490,6 +493,10 @@ body{margin:0}
       <a href="Search.dc.html" aria-label="ค้นหา" tabIndex="{{compactTab}}" style="text-decoration: none; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px solid #D5DCD7; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center;">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       </a>
+      <button aria-label="การแจ้งเตือน มี 3 รายการใหม่" tabIndex="{{compactTab}}" style="position: relative; width: 36px; height: 36px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #D5DCD7; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        <span aria-hidden="true" style="position: absolute; top: 6px; right: 7px; width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; background: #FF5A22; border: 1.5px solid #FFFFFF;"></span>
+      </button>
       
       
     </div>
@@ -772,6 +779,44 @@ class Component extends DCLogic {
       ent: ['#EAE4EE', '#432D5B'], travel: ['#DFE9EC', '#1B4955'], shop: ['#F1E4E7', '#6A2B42'], health: ['#E5ECDD', '#35521F'],
     };
     // product photos (uploaded assets); items without one show a placeholder
+    // rewards without their own picture show a 'waiting for upload' placeholder
+    const SUB_ART = {
+      'drink/bubble': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'drink/coffee': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'drink/matcha': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'drink/thaitea': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'ent/cinema': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'ent/concert': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'ent/game': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/buffet': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/fastfood': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/italian': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/shabu': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/sushi': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/thai': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/acc': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/audio': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/power': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/watch': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/checkup': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/fitness': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/pharmacy': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/spa': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/call': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/fibre': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/net': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/play': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/beauty': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/grocery': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/mall': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/online': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/flight': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/lounge': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/ride': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/stay': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+    };
+    const ID_ART = { f9: 'pack/play', f12: 'travel/lounge', f13: 'gadget/power', f14: 'travel/stay' };
+    const artOf = (it) => SUB_ART[it.cat + '/' + it.sub] || SUB_ART[ID_ART[it.id]] || '';
     const IMG = {
       sbFrappe: '/_blob/6da7ba0f731b8105e760abe2ec07bafe',
       kfc: '/_blob/009597054e5ab0d90b1aa9f750c5bac8',
@@ -783,6 +828,16 @@ class Component extends DCLogic {
       sfLogo: '/_blob/2a33d7a44f5806c00744ea51efdee690',
     };
     // payment mix per reward (SOF): pts only / pts + cash / cash only (member price vs was) / free
+    // most rewards cost 1-100 points; only a few stay free (premium cash+points items keep their price)
+    const KEEP_FREE = { f3: 1, f8: 1, e2: 1, e17: 1, e20: 1 };
+    const PTS_STEPS = [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 75, 80, 90, 99, 100];
+    const normPrice = (it) => {
+      const h = String(it.id).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+      const step = PTS_STEPS[h % PTS_STEPS.length];
+      if (it.free && !KEEP_FREE[it.id]) return { ...it, free: false, pts: step };
+      if (it.pts != null && !(it.cash != null && it.cash >= 1000)) return { ...it, pts: step };
+      return it;
+    };
     const PRICING = {
       f1: { pts: 400 },
       f2: { pts: 250, fill: true },
@@ -841,7 +896,7 @@ class Component extends DCLogic {
     // hand the tapped reward to the detail artboard (read once there on mount)
     const openReward = (payload) => { try { window.sessionStorage.setItem('myais.reward', JSON.stringify({ ...payload, at: Date.now() })); } catch (err) { /* storage unavailable: detail shows its sample */ } };
     const deco = (raw) => {
-      const it = { ...raw, ...(PRICING[raw.id] || {}) };
+      const it = normPrice({ ...raw, ...(PRICING[raw.id] || {}) });
       const on = !!favIds[it.id];
       const soldOut = !!SOLD_OUT[it.id];
       const locked = !!it.exclusive && (RANK[num.tier] ?? 0) < (RANK[it.exclusive] ?? 0);
@@ -860,12 +915,13 @@ class Component extends DCLogic {
         toggleFav: toggleFav(it),
         tone: tone[it.cat][0],
         ink: tone[it.cat][1],
-        img: it.img || '',
-        hasImg: !!it.img,
-        noImg: !it.img,
+        img: it.img || artOf(it),
+        hasImg: !!(it.img || artOf(it)),
+        noImg: !(it.img || artOf(it)),
         // logos get more breathing room than product shots
-        imgPad: it.fill ? '0px' : (it.logo ? '30px' : '14px 14px 16px'),
-        imgFit: it.fill ? 'cover' : 'contain',
+        imgPad: (it.fill || !it.img) ? '0px' : (it.logo ? '30px' : '14px 14px 16px'),
+        imgBlend: it.img ? 'multiply' : 'normal',
+        imgFit: (it.fill || !it.img) ? 'cover' : 'contain',
         // badge only for tier-exclusive rewards
         hasBadge: !!it.exclusive,
         badgeLabel: it.exclusive || '',
@@ -1078,7 +1134,7 @@ class Component extends DCLogic {
     } else {
       exPool = explore.filter((x) => x.cat === cat && (sub === 'all' || x.sub === sub));
     }
-    const exploreList = exPool.slice(0, 6);
+    const exploreList = exPool.slice(0, 30);   // 15 rows of two
     const exploreHasMore = exPool.length > exLimit;
     const exploreMore = () => this.setState({ exLimit: exLimit + 12 });
     const filterStuck = !!s.filterStuck;
@@ -1299,6 +1355,7 @@ class Component extends DCLogic {
       compactHidden: scrolled ? 'false' : 'true',
       compactTab: scrolled ? 0 : -1,
       forYouRows, bundles,
+      favCount: favList.length, hasFavs: favList.length > 0,
       quickActions, homeCats,
       openAllCats: () => handoff('myais.explore', {}),
       openNearby: () => handoff('myais.explore', { filter: 'nearby' }),

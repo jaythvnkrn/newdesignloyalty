@@ -99,7 +99,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
                 <a href="{{it.href}}" onClick="{{it.open}}" style="position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: inherit;">
                   <span style="position: relative; display: flex; align-items: center; justify-content: center; height: 175px; border-radius: 16px; overflow: hidden; background: #F3F6F4;">
                     <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{false}}">
-                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply; opacity: {{it.imgOp}};">
+                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: {{it.imgBlend}}; opacity: {{it.imgOp}};">
                     </sc-if>
                     <sc-if value="{{it.noImg}}" hint-placeholder-val="{{true}}">
                       <span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #B0B0B0; opacity: {{it.imgOp}};">
@@ -166,7 +166,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
                 <a href="{{it.href}}" onClick="{{it.open}}" style="position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: inherit;">
                   <span style="position: relative; display: flex; align-items: center; justify-content: center; height: 175px; border-radius: 16px; overflow: hidden; background: #F3F6F4;">
                     <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{false}}">
-                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply; opacity: {{it.imgOp}};">
+                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: {{it.imgBlend}}; opacity: {{it.imgOp}};">
                     </sc-if>
                     <sc-if value="{{it.noImg}}" hint-placeholder-val="{{true}}">
                       <span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #B0B0B0; opacity: {{it.imgOp}};">
@@ -393,7 +393,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
                 <a href="{{it.href}}" onClick="{{it.open}}" style="position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: inherit;">
                   <span style="position: relative; display: flex; align-items: center; justify-content: center; height: 175px; border-radius: 16px; overflow: hidden; background: #F3F6F4;">
                     <sc-if value="{{it.hasImg}}" hint-placeholder-val="{{false}}">
-                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: multiply; opacity: {{it.imgOp}};">
+                      <img src="{{it.img}}" alt="" style="width: 100%; height: 100%; padding: {{it.imgPad}}; box-sizing: border-box; object-fit: {{it.imgFit}}; mix-blend-mode: {{it.imgBlend}}; opacity: {{it.imgOp}};">
                     </sc-if>
                     <sc-if value="{{it.noImg}}" hint-placeholder-val="{{true}}">
                       <span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center; gap: 6px; color: #B0B0B0; opacity: {{it.imgOp}};">
@@ -599,6 +599,16 @@ class Component extends DCLogic {
       majorLogo: '/_blob/85c3c3c181c2ea54ce78614627f79c62',
       sfLogo: '/_blob/2a33d7a44f5806c00744ea51efdee690',
     };
+    // most rewards cost 1-100 points; only a few stay free (premium cash+points items keep their price)
+    const KEEP_FREE = { f3: 1, f8: 1, e2: 1, e17: 1, e20: 1 };
+    const PTS_STEPS = [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 75, 80, 90, 99, 100];
+    const normPrice = (it) => {
+      const h = String(it.id).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+      const step = PTS_STEPS[h % PTS_STEPS.length];
+      if (it.free && !KEEP_FREE[it.id]) return { ...it, free: false, pts: step };
+      if (it.pts != null && !(it.cash != null && it.cash >= 1000)) return { ...it, pts: step };
+      return it;
+    };
     const PRICING = {
       f1: { pts: 400 },
       f2: { pts: 250, fill: true },
@@ -685,8 +695,44 @@ class Component extends DCLogic {
     const favIds = {};
     favs.forEach((f) => { favIds[f.id] = true; });
     const saveFavs = (next) => { try { window.sessionStorage.setItem('myais.favs', JSON.stringify(next)); } catch (err) { /* ignore */ } this.setState({ favs: next }); };
+    // rewards without their own picture show a 'waiting for upload' placeholder
+    const SUB_ART = {
+      'drink/bubble': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'drink/coffee': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'drink/matcha': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'drink/thaitea': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'ent/cinema': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'ent/concert': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'ent/game': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/buffet': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/fastfood': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/italian': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/shabu': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/sushi': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'food/thai': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/acc': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/audio': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/power': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'gadget/watch': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/checkup': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/fitness': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/pharmacy': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'health/spa': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/call': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/fibre': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/net': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'pack/play': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/beauty': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/grocery': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/mall': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'shop/online': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/flight': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/lounge': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/ride': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+      'travel/stay': '/_blob/f7c8ce9400f3191c5a97cfbac6509381',
+    };
     const deco = (raw) => {
-      const it = { ...raw, ...(PRICING[raw.id] || {}) };
+      const it = normPrice({ ...raw, ...(PRICING[raw.id] || {}) });
       const soldOut = !!SOLD_OUT[it.id];
       const locked = !!it.exclusive && (RANK[num.tier] ?? 0) < (RANK[it.exclusive] ?? 0);
       const short = !soldOut && !locked && !it.free && it.pts != null && it.pts > num.points;
@@ -704,9 +750,10 @@ class Component extends DCLogic {
         soldOut, locked, short, dist, isNear: !!dist, kind, value,
         num: Number(String(it.id).replace(/[^0-9]/g, '')) || 0,
         text: [it.title, it.brand, CAT_LABEL[it.cat] || '', SUB_LABEL[it.cat + '.' + it.sub] || ''].join(' ').toLowerCase(),
-        img: it.img || '', hasImg: !!it.img, noImg: !it.img,
-        imgPad: it.fill ? '0px' : (it.logo ? '30px' : '14px 14px 16px'),
-        imgFit: it.fill ? 'cover' : 'contain',
+        img: it.img || SUB_ART[it.cat + '/' + it.sub] || '', hasImg: !!(it.img || SUB_ART[it.cat + '/' + it.sub]), noImg: !(it.img || SUB_ART[it.cat + '/' + it.sub]),
+        imgPad: (it.fill || !it.img) ? '0px' : (it.logo ? '30px' : '14px 14px 16px'),
+        imgBlend: it.img ? 'multiply' : 'normal',
+        imgFit: (it.fill || !it.img) ? 'cover' : 'contain',
         imgOp: soldOut ? 0.4 : 1,
         hasBadge: !!badge, badgeLabel: it.exclusive || '', badgeIcon: CROWN, badgeBg: badge ? badge.bg : 'transparent', badgeFg: badge ? badge.fg : '#222222',
         priceInk: soldOut ? '#9A9FA4' : '#222222',
