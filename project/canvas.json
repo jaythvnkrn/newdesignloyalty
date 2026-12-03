@@ -118,15 +118,6 @@
       "w": 402,
       "x": 1446,
       "y": 0
-    },
-    "TierSerenade.dc.html": {
-      "x": 1446,
-      "y": 994,
-      "w": 402,
-      "h": 874,
-      "is_interactive": true,
-      "radius": 55,
-      "title": "4b · Serenade Page — ลองโทนม่วง Serenade"
     }
   },
   "createdOnFiles": {
@@ -152,7 +143,6 @@
     "Scrolled.dc.html",
     "Switcher.dc.html",
     "TierBenefits.dc.html",
-    "TierSerenade.dc.html",
     "RewardDetail.dc.html",
     "RewardDetailCart.dc.html",
     "Explore.dc.html",
