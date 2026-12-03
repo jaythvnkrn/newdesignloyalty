@@ -151,14 +151,14 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
       <span aria-hidden="true" style="width: 40px; flex: none;"></span>
     </header>
 
-    <!-- sticky pay bar (replaces the tab bar while the cart has items) -->
+    <!-- sticky pay bar: same layout as the reward-detail CTA (replaces the tab bar while the cart has items) -->
     <sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}">
-      <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; align-items: center; gap: 12px; padding: 12px 20px 30px; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #EEF1EE;">
-        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
-          <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #6A6A6A;">ยอดชำระ<sc-if value="{{hasPtsTotal}}" hint-placeholder-val="{{true}}"> · ใช้<span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 8px; font-weight: 800; line-height: 13px; text-align: center;">P</span>{{ptsFmt}}</sc-if></span>
-          <span style="font-size: 20px; font-weight: 700;">฿{{cashFmt}}</span>
-        </span>
-        <button onClick="{{checkout}}" aria-disabled="{{payOffAttr}}" style="flex: none; height: 52px; padding: 0 26px; border-radius: 14px; border: none; background: {{payBg}}; font: inherit; font-size: 16px; font-weight: 600; color: {{payFg}}; cursor: {{payCursor}};">{{payLabel}}</button>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; flex-direction: column; gap: 10px; padding: 12px 20px 34px; background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid #E3E8E4;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
+          <span style="min-width: 0; font-size: 12px; color: {{barNoteFg}};">{{barNote}}</span>
+          <span style="display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;"><span style="font-size: 13px; font-weight: 500; color: #4A5058;">ยอดชำระ</span><span style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 17px; font-weight: 700;"><sc-if value="{{tp.free}}" hint-placeholder-val="{{false}}"><span style="color: #2F7D14;">ฟรี</span></sc-if><sc-if value="{{tp.hasPts}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: 3px;"><span role="img" aria-label="คะแนน" style="display: inline-block; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #E6007E; color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center;">P</span>{{tp.ptsFmt}}</span></sc-if><sc-if value="{{tp.plus}}" hint-placeholder-val="{{true}}"><span style="font-weight: 500; color: #6A6A6A;">+</span></sc-if><sc-if value="{{tp.hasCash}}" hint-placeholder-val="{{true}}"><span>{{tp.cashFmt}}</span></sc-if></span></span>
+        </div>
+        <button onClick="{{checkout}}" aria-disabled="{{payOffAttr}}" style="width: 100%; height: 50px; border-radius: 14px; border: none; background: {{payBg}}; color: {{payFg}}; font: inherit; font-size: 16px; font-weight: 700; cursor: {{payCursor}}; box-shadow: {{payShadow}};">{{payLabel}}</button>
       </div>
     </sc-if>
     <sc-if value="{{noItems}}" hint-placeholder-val="{{false}}">
@@ -382,13 +382,18 @@ class Component extends DCLogic {
       },
       showCart: !done, showSuccess: !!done,
       hasItems, noItems: !hasItems, items, itemCount, recs,
-      padBottom: hasItems ? 130 : 132,
+      padBottom: hasItems ? 160 : 132,
       ptsFmt: fmt(ptsTotal), cashFmt: fmt(cashTotal), wasFmt: fmt(wasTotal), saveFmt: fmt(Math.max(0, wasTotal - cashTotal - ptsTotal / 4)), ptsValueFmt: fmt(ptsTotal / 4),
       leftFmt: fmt(Math.max(0, points - ptsTotal)),
       hasPtsTotal: ptsTotal > 0,
       short, shortFmt: fmt(Math.max(0, ptsTotal - points)),
       payLabel: short ? 'คะแนนไม่พอ' : 'ชำระเงิน',
-      payBg: short ? '#E3E8E4' : INK, payFg: short ? '#8A8F94' : '#FFFFFF', payCursor: short ? 'not-allowed' : 'pointer', payOffAttr: short ? 'true' : 'false',
+      // same CTA treatment as the reward-detail sticky bar
+      payBg: short ? '#E9EBE6' : '#C8F069', payFg: short ? '#8A9096' : '#151515', payCursor: short ? 'not-allowed' : 'pointer', payOffAttr: short ? 'true' : 'false',
+      payShadow: short ? 'none' : '0 6px 14px -8px rgba(110,150,20,0.6)',
+      barNote: short ? 'ขาดอีก ' + fmt(Math.max(0, ptsTotal - points)) + ' คะแนน' : itemCount + ' ชิ้น' + (wasTotal - cashTotal - ptsTotal / 4 > 0 ? ' · ประหยัด ฿' + fmt(wasTotal - cashTotal - ptsTotal / 4) : ''),
+      barNoteFg: short ? '#C2410C' : '#6A6A6A',
+      tp: { free: !ptsTotal && !cashTotal, hasPts: ptsTotal > 0, ptsFmt: fmt(ptsTotal), hasCash: cashTotal > 0, cashFmt: '฿' + fmt(cashTotal), plus: ptsTotal > 0 && cashTotal > 0 },
       checkout: () => { if (!short) { clearTimeout(this._toastT); this.setState({ confirmOpen: true, toast: null, hasUndo: false }); } },
       changeAddress: () => toast('การจัดการที่อยู่ยังไม่อยู่ในต้นแบบนี้'),
       openGadgets: () => { try { window.sessionStorage.setItem('myais.explore', JSON.stringify({ cat: 'gadget', at: Date.now() })); } catch (err) { /* ignore */ } },
