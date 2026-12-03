@@ -19,7 +19,7 @@ body{margin:0}
 @font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
 </style>
 </helmet>
-<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans Thai', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #FCFCFC; font-family: 'Helvethaica X', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
 
   <!-- ============ SCROLL AREA ============ -->
   <div onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; height: 874px">
@@ -503,11 +503,12 @@ body{margin:0}
   </header>
 
   <!-- ============ TAB BAR ============ -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 132px; z-index: 5; pointer-events: none; background: linear-gradient(180deg, rgba(252,252,252,0) 0%, rgba(252,252,252,0.72) 70%, rgba(252,252,252,0.9) 100%);"></div>
   <nav aria-label="เมนูหลัก" style="position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 10px;">
-    <button aria-label="กลับไปที่ myAIS" style="width: {{navSize}}px; height: {{navSize}}px; flex: none; transition: {{navTrans}}; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.94); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 24px rgba(0,0,0,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font: inherit; color: #222222; cursor: pointer;">
+    <button aria-label="กลับไปที่ myAIS" style="width: {{navSize}}px; height: {{navSize}}px; flex: none; transition: {{navTrans}}; box-sizing: border-box; border-radius: 50%; border: 0.5px solid rgba(255,255,255,0.75); background: rgba(250,250,250,0.6); backdrop-filter: blur(12px) saturate(200%) brightness(1.06); -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.06); box-shadow: inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -1px 1px rgba(0,0,0,0.05), 0 0 0 0.5px rgba(0,0,0,0.14), 0 12px 32px -10px rgba(0,0,0,0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font: inherit; color: #222222; cursor: pointer;">
       <img src="/_blob/fa01bc51353aaaa2ecc6a1c4fd2576b1" alt="" style="width: {{navLogo}}px; height: {{navLogo}}px; display: block; transition: {{navTrans}};">
     </button>
-    <div style="flex: none; width: {{navPillW}}; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: {{navSize}}px; padding: {{navPad}}px; transition: {{navTrans}}; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.94); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 8px 24px rgba(0,0,0,0.14);">
+    <div style="flex: none; width: {{navPillW}}; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: {{navSize}}px; padding: {{navPad}}px; transition: {{navTrans}}; box-sizing: border-box; border-radius: 999px; border: 0.5px solid rgba(255,255,255,0.75); background: rgba(250,250,250,0.6); backdrop-filter: blur(12px) saturate(200%) brightness(1.06); -webkit-backdrop-filter: blur(12px) saturate(200%) brightness(1.06); box-shadow: inset 0 1px 1px rgba(255,255,255,0.95), inset 0 -1px 1px rgba(0,0,0,0.05), 0 0 0 0.5px rgba(0,0,0,0.14), 0 12px 32px -10px rgba(0,0,0,0.28);">
       <a href="Main.dc.html" aria-current="page" aria-label="หน้าหลัก" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{navGap}}px; border-radius: 999px; text-decoration: none; transition: {{navTrans}}; background: {{softBg}}; color: {{softFg}};">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg>
         <span aria-hidden="true" style="font-size: 11px; font-weight: 600; line-height: 13px; max-height: {{navLabelH}}px; opacity: {{navLabelOp}}; overflow: hidden; transition: {{navTrans}}; white-space: nowrap;">หน้าหลัก</span>
@@ -550,14 +551,7 @@ body{margin:0}
         <div style="display: flex; flex-direction: column; padding: 8px 24px 0;">
           <sc-for list="{{nums}}" as="n" hint-placeholder-count="5">
             <button onClick="{{n.pick}}" aria-pressed="{{n.pressed}}" aria-label="{{n.number}} {{n.t.short}} {{n.pointsFmt}} คะแนน" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border: none; border-bottom: 1px solid #E3E8E4; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
-              <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; box-sizing: border-box; border-radius: 12px; border: 1px solid #D5DCD7; color: #222222; display: flex; align-items: center; justify-content: center;">
-                <sc-if value="{{n.fibre}}" hint-placeholder-val="{{false}}">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a14 14 0 0 1 20 0"></path><path d="M5 12.5a10 10 0 0 1 14 0"></path><path d="M8.5 16a5 5 0 0 1 7 0"></path><path d="M12 19.5h.01"></path></svg>
-                </sc-if>
-                <sc-if value="{{n.mobile}}" hint-placeholder-val="{{true}}">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg>
-                </sc-if>
-              </span>
+              <img src="/_blob/4dcf888501727879c9e7a034c6f68e1f" alt="" style="width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; background: #FFFFFF; box-shadow: 0 0 0 1px #E3E8E4;">
               <span aria-hidden="true" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
                 <span style="display: flex; align-items: center; gap: 8px; min-width: 0;">
                   <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">{{n.number}}</span>
@@ -757,7 +751,7 @@ class Component extends DCLogic {
     const notifOpen = s.notifOpen ?? (ps === 'notifications');
     const scrolled = s.scrolled ?? (ps === 'scrolled');
     const shiftY = ps === 'scrolled' ? -384 : 0;
-    const navMini = s.navMini ?? (ps === 'scrolled');
+    const navMini = false;  // iOS 27 style: the bar keeps its labels while scrolling
     const cartItems = s.cartCount ?? (this.props.cartItems ?? 1);
     const onScroll = (e) => {
       const el = e && (e.currentTarget || e.target);
