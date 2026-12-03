@@ -23,7 +23,7 @@ body{margin:0}
 @font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
 </style>
 </helmet>
-<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: {{tier.page}}; font-family: 'Helvethaica X', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #222222; -webkit-font-smoothing: antialiased;">
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: {{tier.page}}; font-family: 'Helvethaica X', 'Sukhumvit Set', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #2E3238; -webkit-font-smoothing: antialiased;">
 
   <!-- ============ SCROLL AREA ============ -->
   <div data-scroll="1" onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
@@ -35,9 +35,12 @@ body{margin:0}
         <div style="position: relative; height: 140px; box-sizing: border-box; padding: 12px 14px 12px 16px; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: {{tier.ink}}; background: {{tier.card}}; border: 1px solid rgba(0,0,0,0.08); text-shadow: 0 1px 0 rgba(255,255,255,0.5); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(0,0,0,0.12), 0 14px 24px -18px rgba(0,0,0,0.45);">
           <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; background: {{tier.pattern}}; -webkit-mask-image: {{tier.patternMask}}; mask-image: {{tier.patternMask}}; pointer-events: none;"></span>
           <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="/_blob/5fc04a2b9b3535974c936348b722dc9a" alt="Serenade" style="width: 27px; height: 42px; flex: none; display: block; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.18);">
             <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 1px;">
-              <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: {{tier.sub}};">AIS SERENADE</span>
+              <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: {{tier.sub}};">AIS SERENADE</span>
               <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 17px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{tier.word}}</span>
+            </div>
             </div>
             <button onClick="{{openMemberQr}}" aria-label="ขยาย QR บัตรสมาชิก" style="position: relative; flex: none; width: 64px; height: 64px; box-sizing: border-box; padding: 6px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06); background: #FFFFFF; box-shadow: 0 4px 12px -6px rgba(0,0,0,0.25); cursor: pointer; display: flex; align-items: center; justify-content: center;">
               <svg width="50" height="50" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg>
@@ -47,10 +50,10 @@ body{margin:0}
           <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;">
             <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
               <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">คุณธนกร แสนศรี</span>
-              <span style="font-size: 12px; color: {{tier.sub}}; white-space: nowrap;">092-xxx-9991</span>
+              <span style="font-size: 13px; color: {{tier.sub}}; white-space: nowrap;">092-xxx-9991</span>
             </div>
             <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
-              <span style="font-size: 12px; font-weight: 500; color: {{tier.sub}};">สถานะสมาชิกถึง</span>
+              <span style="font-size: 13px; font-weight: 500; color: {{tier.sub}};">สถานะสมาชิกถึง</span>
               <span style="font-size: 14px; font-weight: 600; white-space: nowrap;">31 มี.ค. 2570</span>
             </div>
           </div>
@@ -74,13 +77,13 @@ body{margin:0}
 
       <!-- ---------- 2. EXCLUSIVE QUICK ACTIONS + APPOINTMENT ---------- -->
       <section aria-labelledby="h-qa" style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px;">
-        <h2 id="h-qa" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">บริการ Serenade</h2>
+        <h2 id="h-qa" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">บริการเซเรเนด</h2>
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
           <sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
-            <button onClick="{{a.go}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 96px; border: none; padding: 0; background: none; font: inherit; color: #222222; cursor: pointer;">
-              <span aria-hidden="true" style="width: 54px; height: 54px; border-radius: 18px; background: {{tier.soft}}; color: {{tier.ink}}; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.d}}"></path></svg></span>
-              <span style="font-size: 12px; font-weight: 600; line-height: 1.25; text-align: center; white-space: nowrap;">{{a.label}}</span>
-              <span style="font-size: 12px; line-height: 1.2; color: {{a.statusInk}}; text-align: center;">{{a.status}}</span>
+            <button onClick="{{a.go}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 96px; border: none; padding: 0; background: none; font: inherit; color: #2E3238; cursor: pointer;">
+              <span aria-hidden="true" style="width: 54px; height: 54px; box-sizing: border-box; border-radius: 18px; background: linear-gradient(140deg, #F4F6F9 0%, #E6EAF0 55%, #DCE1E8 100%); color: #1F2226; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.d}}"></path></svg></span>
+              <span style="font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center; white-space: nowrap;">{{a.label}}</span>
+              <span style="font-size: 13px; line-height: 1.2; color: {{a.statusInk}}; text-align: center;">{{a.status}}</span>
             </button>
           </sc-for>
         </div>
@@ -110,7 +113,7 @@ body{margin:0}
                   <span style="font-size: 15px; font-weight: 600; line-height: 1.35; color: {{b.titleInk}};">{{b.title}}</span>
                   <span style="font-size: 13px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{b.sub}}</span>
                   <sc-if value="{{b.hasNote}}" hint-placeholder-val="{{false}}">
-                    <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: {{b.noteInk}};"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.noteIcon}}"></path></svg>{{b.note}}</span>
+                    <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: {{b.noteInk}};"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.noteIcon}}"></path></svg>{{b.note}}</span>
                   </sc-if>
                 </span>
                 <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
@@ -120,7 +123,7 @@ body{margin:0}
             </li>
           </sc-for>
         </ul>
-        <button onClick="{{toggleAll}}" aria-expanded="{{allExpanded}}" style="align-self: center; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; border: none; padding: 0 8px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #222222; cursor: pointer;"><span>{{toggleLabel}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{toggleRot}}deg);"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <button onClick="{{toggleAll}}" aria-expanded="{{allExpanded}}" style="align-self: center; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; border: none; padding: 0 8px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #2E3238; cursor: pointer;"><span>{{toggleLabel}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{toggleRot}}deg);"><path d="m6 9 6 6 6-6"></path></svg></button>
       </section>
 
       <!-- ---------- 4. EXCLUSIVE CAMPAIGNS (time-limited, separate from benefits) ---------- -->
@@ -135,7 +138,7 @@ body{margin:0}
               <button onClick="{{c.act}}" aria-pressed="{{c.pressed}}" aria-disabled="{{c.offAttr}}" style="scroll-snap-align: start; width: 288px; flex: none; display: flex; flex-direction: column; padding: 0; overflow: hidden; box-sizing: border-box; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECEEF1; font: inherit; color: inherit; text-align: left; cursor: {{c.cursor}};">
                 <span style="position: relative; height: 136px; flex: none; display: block;">
                   <span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: {{c.bg}}; opacity: {{c.artOp}};"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: rgba(31,34,38,0.55);">{{c.art}}</span></span>
-                  <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: {{c.tagBg}}; color: {{c.tagFg}}; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">{{c.tag}}</span>
+                  <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: {{c.tagBg}}; color: {{c.tagFg}}; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">{{c.tag}}</span>
                 </span>
                 <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px;">
                   <span style="font-size: 15px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{c.title}}</span>
@@ -161,7 +164,7 @@ body{margin:0}
               <span style="flex: 1; min-width: 0; font-size: 14px; line-height: 1.4;">{{g.label}}</span>
               <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap;">
                 <sc-if value="{{g.hasFrom}}" hint-placeholder-val="{{true}}"><span style="color: #6A6A6A;">{{g.from}}</span><span aria-hidden="true" style="color: #6A6A6A;">→</span></sc-if>
-                <sc-if value="{{g.isNew}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 7px; border-radius: 999px; background: #151515; color: #FFFFFF; font-size: 12px; font-weight: 600;">ใหม่</span></sc-if>
+                <sc-if value="{{g.isNew}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 7px; border-radius: 999px; background: #2A2D33; color: #FFFFFF; font-size: 13px; font-weight: 600;">ใหม่</span></sc-if>
                 <b style="font-weight: 600;">{{g.to}}</b>
               </span>
             </li>
@@ -184,13 +187,13 @@ body{margin:0}
         <div data-cmp-scroll="1" style="margin: 0 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECEEF1; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: 128px;">
           <div role="table" aria-label="เปรียบเทียบสิทธิ์ตามระดับสมาชิก" style="width: {{tableW}}; min-width: 100%;">
             <div role="row" style="display: flex; border-bottom: 1px solid #ECEEF1;">
-              <span role="columnheader" style="position: sticky; left: 0; z-index: 1; width: 128px; flex: none; box-sizing: border-box; padding: 12px 10px 12px 14px; background: #FFFFFF; font-size: 12px; font-weight: 600; color: #6A6A6A; display: flex; align-items: flex-end; box-shadow: 1px 0 0 #EEF0F2;">สิทธิ์ / ปี</span>
+              <span role="columnheader" style="position: sticky; left: 0; z-index: 1; width: 128px; flex: none; box-sizing: border-box; padding: 12px 10px 12px 14px; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #6A6A6A; display: flex; align-items: flex-end; box-shadow: 1px 0 0 #EEF0F2;">สิทธิ์ / ปี</span>
               <sc-for list="{{cmpCols}}" as="h" hint-placeholder-count="2">
                 <span role="columnheader" style="scroll-snap-align: start; width: {{colW}}; flex: {{colFlex}}; box-sizing: border-box; padding: 10px 4px; background: {{h.bg}}; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;">
                   <span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: {{h.card}}; color: {{h.ink}}; border: 1px solid rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg></span>
-                  <span style="font-size: 12px; font-weight: 600; white-space: nowrap;">{{h.name}}</span>
-                  <sc-if value="{{h.mine}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 6px; border-radius: 999px; background: {{tier.ctaBg}}; color: {{tier.ctaFg}}; font-size: 12px; font-weight: 600; white-space: nowrap;">ระดับของคุณ</span></sc-if>
-                  <sc-if value="{{h.isNext}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 6px; border-radius: 999px; background: #F1F2F4; color: #4A5058; font-size: 12px; font-weight: 600; white-space: nowrap;">ถัดไป</span></sc-if>
+                  <span style="font-size: 13px; font-weight: 600; white-space: nowrap;">{{h.name}}</span>
+                  <sc-if value="{{h.mine}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 6px; border-radius: 999px; background: {{tier.ctaBg}}; color: {{tier.ctaFg}}; font-size: 13px; font-weight: 600; white-space: nowrap;">ระดับของคุณ</span></sc-if>
+                  <sc-if value="{{h.isNext}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 6px; border-radius: 999px; background: #F1F2F4; color: #4A5058; font-size: 13px; font-weight: 600; white-space: nowrap;">ถัดไป</span></sc-if>
                 </span>
               </sc-for>
             </div>
@@ -219,24 +222,24 @@ body{margin:0}
           <sc-if value="{{hasWays}}" hint-placeholder-val="{{true}}">
             <sc-for list="{{ways}}" as="w" hint-placeholder-count="3">
               <button onClick="{{w.go}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; border: none; border-bottom: 1px solid {{w.divider}}; padding: 6px 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
-                <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 50%; background: #F1F2F4; font-size: 12px; font-weight: 600; line-height: 24px; text-align: center;">{{w.n}}</span>
-                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 14px; font-weight: 600;">{{w.title}}</span><span style="font-size: 12px; line-height: 1.4; color: #6A6A6A;">{{w.sub}}</span></span>
+                <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 50%; background: #F1F2F4; font-size: 13px; font-weight: 600; line-height: 24px; text-align: center;">{{w.n}}</span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 14px; font-weight: 600;">{{w.title}}</span><span style="font-size: 13px; line-height: 1.4; color: #6A6A6A;">{{w.sub}}</span></span>
                 <span style="flex: none; color: #6A6A6A; display: flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
               </button>
             </sc-for>
           </sc-if>
         </div>
-        <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #6A6A6A;">ข้อมูลตัวอย่างสำหรับต้นแบบ · เงื่อนไข จำนวนสิทธิ์ และแคมเปญจริงเป็นไปตามประกาศของ AIS</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6A6A6A;">ข้อมูลตัวอย่างสำหรับต้นแบบ · เงื่อนไข จำนวนสิทธิ์ และแคมเปญจริงเป็นไปตามประกาศของ AIS</p>
       </section>
     </div>
   </div>
 
   <!-- ============ TOP BAR ============ -->
   <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 54px 16px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; background: {{headerBg}}; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid {{headerBorder}}; transition: background .2s ease, border-color .2s ease;">
-    <a href="Main.dc.html" aria-label="กลับหน้าหลัก" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #222222; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+    <a href="Main.dc.html" aria-label="กลับหน้าหลัก" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #2E3238; display: flex; align-items: center; justify-content: center; text-decoration: none;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
     </a>
-    <h1 style="flex: 1; margin: 0; font-size: 17px; font-weight: 600; text-align: center; color: {{headerInk}}; transition: color .2s ease;">ระดับสมาชิก &amp; สิทธิประโยชน์</h1>
+    <h1 style="flex: 1; margin: 0; font-size: 17px; font-weight: 600; text-align: center; color: {{headerInk}}; transition: color .2s ease;">ระดับสมาชิกและสิทธิประโยชน์</h1>
     <span aria-hidden="true" style="width: 40px; flex: none;"></span>
   </header>
 
@@ -261,8 +264,8 @@ body{margin:0}
             <span style="font-size: 16px; font-weight: 600;">{{qrLine1}}</span>
             <span style="font-size: 13px; color: #6A6A6A;">{{qrLine2}}</span>
           </div>
-          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6A6A6A;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z"></path></svg>เพิ่มความสว่างหน้าจอเพื่อให้สแกนง่ายขึ้น</span>
-          <button onClick="{{closeQr}}" style="align-self: stretch; margin-top: 4px; height: 50px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เสร็จสิ้น</button>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #6A6A6A;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z"></path></svg>เพิ่มความสว่างหน้าจอเพื่อให้สแกนง่ายขึ้น</span>
+          <button onClick="{{closeQr}}" style="align-self: stretch; margin-top: 4px; height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เสร็จสิ้น</button>
         </div>
       </div>
     </div>
@@ -276,12 +279,12 @@ body{margin:0}
         <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
         <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
           <h2 id="h-call" style="margin: 0; font-size: 18px; font-weight: 600;">Serenade Call Center</h2>
-          <button onClick="{{closeCall}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #222222; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+          <button onClick="{{closeCall}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
         </div>
         <div style="display: flex; flex-direction: column; gap: 12px; padding: 6px 20px 34px;">
           <span style="font-size: 14px; line-height: 1.5; color: #4A5058;">ทีมดูแลเฉพาะสมาชิก Serenade ตลอด 24 ชม. ไม่ต้องรอสาย</span>
-          <button onClick="{{callNow}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>โทรหา Serenade</button>
-          <button onClick="{{chatNow}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #222222; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>แชทกับเจ้าหน้าที่</button>
+          <button onClick="{{callNow}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>โทรหา Serenade</button>
+          <button onClick="{{chatNow}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #2E3238; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>แชทกับเจ้าหน้าที่</button>
         </div>
       </div>
     </div>
@@ -295,7 +298,7 @@ body{margin:0}
         <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
         <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
           <h2 id="h-bdetail" style="margin: 0; font-size: 18px; font-weight: 600;">{{bd.title}}</h2>
-          <button onClick="{{closeDetail}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #222222; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+          <button onClick="{{closeDetail}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
         </div>
         <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 6px 20px 20px;">
           <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #F5F6F8;">
@@ -313,7 +316,7 @@ body{margin:0}
             <h3 style="margin: 0; font-size: 15px; font-weight: 600;">วิธีใช้</h3>
             <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
               <sc-for list="{{bd.steps}}" as="sp" hint-placeholder-count="3">
-                <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5;"><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: #151515; color: #FFFFFF; font-size: 12px; font-weight: 600; line-height: 22px; text-align: center;">{{sp.n}}</span><span>{{sp.t}}</span></li>
+                <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5;"><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: #2A2D33; color: #FFFFFF; font-size: 13px; font-weight: 600; line-height: 22px; text-align: center;">{{sp.n}}</span><span>{{sp.t}}</span></li>
               </sc-for>
             </ol>
           </section>
@@ -331,7 +334,7 @@ body{margin:0}
             <button onClick="{{bd.act}}" aria-disabled="{{bd.offAttr}}" style="width: 100%; height: 52px; border-radius: 14px; border: none; background: {{bd.btnBg}}; font: inherit; font-size: 16px; font-weight: 600; color: {{bd.btnFg}}; cursor: {{bd.cursor}};">{{bd.cta}}</button>
           </sc-if>
           <sc-if value="{{bd.isLink}}" hint-placeholder-val="{{false}}">
-            <a href="Explore.dc.html" onClick="{{bd.act}}" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #151515; font-size: 16px; font-weight: 600; color: #FFFFFF; text-decoration: none;">{{bd.cta}}</a>
+            <a href="Explore.dc.html" onClick="{{bd.act}}" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #2A2D33; font-size: 16px; font-weight: 600; color: #FFFFFF; text-decoration: none;">{{bd.cta}}</a>
           </sc-if>
         </div>
       </div>
@@ -346,7 +349,7 @@ body{margin:0}
         <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
         <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
           <h2 id="h-book" style="margin: 0; font-size: 18px; font-weight: 600;">{{bookTitle}}</h2>
-          <button onClick="{{closeBooking}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #222222; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+          <button onClick="{{closeBooking}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
         </div>
         <sc-if value="{{bookForm}}" hint-placeholder-val="{{true}}">
           <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 6px 20px 16px;">
@@ -355,8 +358,8 @@ body{margin:0}
               <sc-for list="{{branches}}" as="br" hint-placeholder-count="3">
                 <button role="radio" aria-checked="{{br.checked}}" onClick="{{br.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 14px; border: {{br.border}}; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer;">
                   <span aria-hidden="true" style="width: 20px; height: 20px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{br.ring}};"></span>
-                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 15px; font-weight: 600;">{{br.name}}</span><span style="font-size: 12px; color: #6A6A6A;">{{br.meta}}</span></span>
-                  <sc-if value="{{br.rec}}" hint-placeholder-val="{{false}}"><span style="flex: none; padding: 2px 8px; border-radius: 999px; background: #F1F2F4; font-size: 12px; font-weight: 600; color: #4A5058;">ใกล้คุณ</span></sc-if>
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 15px; font-weight: 600;">{{br.name}}</span><span style="font-size: 13px; color: #6A6A6A;">{{br.meta}}</span></span>
+                  <sc-if value="{{br.rec}}" hint-placeholder-val="{{false}}"><span style="flex: none; padding: 2px 8px; border-radius: 999px; background: #F1F2F4; font-size: 13px; font-weight: 600; color: #4A5058;">ใกล้คุณ</span></sc-if>
                 </button>
               </sc-for>
             </div>
@@ -364,15 +367,15 @@ body{margin:0}
               <h3 style="margin: 0; font-size: 15px; font-weight: 600;">วันที่</h3>
               <div role="radiogroup" aria-label="เลือกวัน" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;">
                 <sc-for list="{{dates}}" as="dt" hint-placeholder-count="5">
-                  <button role="radio" aria-checked="{{dt.checked}}" onClick="{{dt.pick}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 60px; border-radius: 12px; border: 1px solid {{dt.border}}; background: {{dt.bg}}; font: inherit; color: {{dt.fg}}; cursor: pointer;"><span style="font-size: 12px;">{{dt.top}}</span><span style="font-size: 16px; font-weight: 600;">{{dt.day}}</span></button>
+                  <button role="radio" aria-checked="{{dt.checked}}" onClick="{{dt.pick}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 60px; border-radius: 12px; border: 1px solid {{dt.border}}; background: {{dt.bg}}; font: inherit; color: {{dt.fg}}; cursor: pointer;"><span style="font-size: 13px;">{{dt.top}}</span><span style="font-size: 16px; font-weight: 600;">{{dt.day}}</span></button>
                 </sc-for>
               </div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; align-items: baseline; justify-content: space-between;"><h3 style="margin: 0; font-size: 15px; font-weight: 600;">เวลา</h3><span style="font-size: 12px; color: #6A6A6A;">ขีดฆ่า = เต็มแล้ว</span></div>
+              <div style="display: flex; align-items: baseline; justify-content: space-between;"><h3 style="margin: 0; font-size: 15px; font-weight: 600;">เวลา</h3><span style="font-size: 13px; color: #6A6A6A;">ขีดฆ่า = เต็มแล้ว</span></div>
               <div role="radiogroup" aria-label="เลือกเวลา" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
                 <sc-for list="{{times}}" as="tm" hint-placeholder-count="8">
-                  <button role="radio" aria-checked="{{tm.checked}}" aria-disabled="{{tm.offAttr}}" aria-label="{{tm.aria}}" onClick="{{tm.pick}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; height: 48px; border-radius: 12px; border: 1px solid {{tm.border}}; background: {{tm.bg}}; font: inherit; color: {{tm.fg}}; cursor: {{tm.cursor}};"><span style="font-size: 14px; font-weight: 600; text-decoration: {{tm.deco}};">{{tm.t}}</span><span style="font-size: 10px; line-height: 1.1;">{{tm.note}}</span></button>
+                  <button role="radio" aria-checked="{{tm.checked}}" aria-disabled="{{tm.offAttr}}" aria-label="{{tm.aria}}" onClick="{{tm.pick}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; height: 48px; border-radius: 12px; border: 1px solid {{tm.border}}; background: {{tm.bg}}; font: inherit; color: {{tm.fg}}; cursor: {{tm.cursor}};"><span style="font-size: 14px; font-weight: 600; text-decoration: {{tm.deco}};">{{tm.t}}</span><span style="font-size: 11px; line-height: 1.1;">{{tm.note}}</span></button>
                 </sc-for>
               </div>
             </div>
@@ -387,7 +390,7 @@ body{margin:0}
             <span style="font-size: 18px; font-weight: 600;">{{doneTitle}}</span>
             <span style="font-size: 15px; line-height: 1.5; color: #4A5058;">{{apptWhen}}<br>{{apptBranch}} · เลขที่ {{apptNo}}</span>
             <span style="font-size: 13px; color: #6A6A6A;">แสดงบัตรสมาชิกที่เคาน์เตอร์ Serenade Club</span>
-            <button onClick="{{closeBooking}}" style="align-self: stretch; margin-top: 6px; height: 50px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เสร็จสิ้น</button>
+            <button onClick="{{closeBooking}}" style="align-self: stretch; margin-top: 6px; height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เสร็จสิ้น</button>
           </div>
         </sc-if>
       </div>
@@ -402,7 +405,7 @@ body{margin:0}
         <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
         <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
           <h2 id="h-pts" style="margin: 0; font-size: 18px; font-weight: 600;">วิธีการสะสมคะแนน</h2>
-          <button onClick="{{closePoints}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #222222; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+          <button onClick="{{closePoints}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
         </div>
         <div style="display: flex; flex-direction: column; gap: 12px; padding: 6px 20px 34px;">
           <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; background: #F5F6F8;">
@@ -413,8 +416,8 @@ body{margin:0}
             <span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600;"><span>AIS Points (ใช้แลกสิทธิ์)</span><span>12,480</span></span>
             <span style="font-size: 13px; line-height: 1.5; color: #4A5058;">ใช้แลกสิทธิพิเศษและสินค้า ลดลงเมื่อแลก</span>
           </div>
-          <span style="font-size: 12px; line-height: 1.5; color: #6A6A6A;">ข้อความตัวอย่าง · รอยืนยันกติกาการนับคะแนนกับทีม Serenade</span>
-          <button onClick="{{closePoints}}" style="height: 50px; border-radius: 14px; border: none; background: #151515; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เข้าใจแล้ว</button>
+          <span style="font-size: 13px; line-height: 1.5; color: #6A6A6A;">ข้อความตัวอย่าง · รอยืนยันกติกาการนับคะแนนกับทีม Serenade</span>
+          <button onClick="{{closePoints}}" style="height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เข้าใจแล้ว</button>
         </div>
       </div>
     </div>
@@ -428,7 +431,7 @@ body{margin:0}
         <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
         <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
           <h2 id="h-up" style="margin: 0; font-size: 18px; font-weight: 600;">{{upgradeLabel}}</h2>
-          <button onClick="{{closeUpgrade}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #222222; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          <button onClick="{{closeUpgrade}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
         </div>
         <div style="display: flex; flex-direction: column; gap: 14px; padding: 6px 20px 34px; overflow-y: auto;">
           <span style="font-size: 13px; line-height: 1.5; color: #4A5058;">อัปเกรดผ่านแพ็กเกจที่เข้าเงื่อนไข รับสิทธิ์ทันที ไม่ต้องรอสะสมคะแนนครบ</span>
@@ -518,11 +521,11 @@ class Component extends DCLogic {
     const openBooking = (resched) => this.setState({ bookOpen: true, bookStage: 'form', resched: !!resched, draft: resched && appt ? { branch: appt.branch, date: appt.date, time: appt.time } : { branch: 0, date: firstFree.di, time: firstFree.ti }, confirmCancel: false });
     const branches = BRANCHES.map((b, i) => {
       const on = i === draft.branch;
-      return { ...b, rec: !!b.rec, checked: on ? 'true' : 'false', border: on ? '1.5px solid #151515' : '1px solid #E3E6EA', ring: on ? '6px solid #151515' : '1.5px solid #B0B5B1', pick: () => this.setState({ draft: { ...draft, branch: i, time: null } }) };
+      return { ...b, rec: !!b.rec, checked: on ? 'true' : 'false', border: on ? '1.5px solid #2A2D33' : '1px solid #E3E6EA', ring: on ? '6px solid #2A2D33' : '1.5px solid #B0B5B1', pick: () => this.setState({ draft: { ...draft, branch: i, time: null } }) };
     });
     const dates = DATES.map((d) => {
       const on = d.i === draft.date;
-      return { ...d, checked: on ? 'true' : 'false', bg: on ? '#151515' : '#FFFFFF', fg: on ? '#FFFFFF' : '#222222', border: on ? '#151515' : '#E3E6EA', pick: () => this.setState({ draft: { ...draft, date: d.i, time: null } }) };
+      return { ...d, checked: on ? 'true' : 'false', bg: on ? '#2A2D33' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2E3238', border: on ? '#2A2D33' : '#E3E6EA', pick: () => this.setState({ draft: { ...draft, date: d.i, time: null } }) };
     });
     const times = TIMES.map((t, ti) => {
       const free = isFree(draft.branch, draft.date, ti);
@@ -531,8 +534,8 @@ class Component extends DCLogic {
         t, checked: on ? 'true' : 'false', offAttr: free ? 'false' : 'true',
         aria: free ? 'เวลา ' + t + ' น. ว่าง' : 'เวลา ' + t + ' น. เต็มแล้ว',
         note: on ? 'เลือกแล้ว' : (free ? 'ว่าง' : 'เต็ม'),
-        bg: on ? '#151515' : (free ? '#FFFFFF' : '#F3F4F6'), fg: on ? '#FFFFFF' : (free ? '#222222' : '#9AA0A6'),
-        border: on ? '#151515' : (free ? '#D5DCD7' : '#F3F4F6'), deco: free ? 'none' : 'line-through', cursor: free ? 'pointer' : 'not-allowed',
+        bg: on ? '#2A2D33' : (free ? '#FFFFFF' : '#F3F4F6'), fg: on ? '#FFFFFF' : (free ? '#2E3238' : '#9AA0A6'),
+        border: on ? '#2A2D33' : (free ? '#D5DCD7' : '#F3F4F6'), deco: free ? 'none' : 'line-through', cursor: free ? 'pointer' : 'not-allowed',
         pick: () => { if (free) this.setState({ draft: { ...draft, time: ti } }); },
       };
     });
@@ -543,7 +546,7 @@ class Component extends DCLogic {
     const D = {
       lounge: 'M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM6 2v2M10 2v2M14 2v2',
       pkg: 'M16.5 9.4 7.55 4.24M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96 12 12.01l8.73-5.05M12 22.08V12',
-      car: 'M19 17h2v-4l-2.5-5h-13L3 13v4h2M9.5 17h5M3 13h18M7.5 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM16.5 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4z',
+      car: 'M21 8l-2 2-1.5-4.5A2 2 0 0 0 15.6 4H8.4a2 2 0 0 0-1.9 1.5L5 10 3 8M5 10h14a2 2 0 0 1 2 2v6H3v-6a2 2 0 0 1 2-2zM7 14h.01M17 14h.01M5 18v2M19 18v2',
       gadget: 'M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3',
       ticket: 'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 11v2M13 17v2',
       store: 'M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18',
@@ -578,7 +581,7 @@ class Component extends DCLogic {
       const waiting = b.kind === 'wait';
       const done = !!b.total && left === 0;
       const expiring = !!b.total && left > 0 && daysLeft <= 31;
-      let state, stateInk = '#222222', stateIcon = '', note = '', noteIcon = '', noteInk = '#6A6A6A', bigState;
+      let state, stateInk = '#2E3238', stateIcon = '', note = '', noteIcon = '', noteInk = '#6A6A6A', bigState;
       if (b.monthly) {
         const yr = (b.yearUsed || 0) + usedN;
         if (done) { state = 'ใช้แล้วเดือนนี้'; stateInk = '#6A6A6A'; stateIcon = CHECK; note = 'ใช้ได้อีกครั้ง 1 ม.ค. 2570'; noteIcon = CLOCK; }
@@ -610,14 +613,14 @@ class Component extends DCLogic {
         ...b, left, done, waiting,
         divider: i === arr.length - 1 ? 'transparent' : '#EEF0F2',
         iconOp: done || waiting ? 0.55 : 1,
-        titleInk: done ? '#6A6A6A' : '#222222',
+        titleInk: done ? '#6A6A6A' : '#2E3238',
         state, stateInk, stateIcon, hasStateIcon: !!stateIcon, bigState,
         hasBar: !!b.total, leftPct: b.total ? Math.round((left / b.total) * 100) : 0,
         note, noteIcon, noteInk, hasNote: !!note,
         aria: b.title + ' ' + state + (note ? ' ' + note : ''),
         steps: b.steps.map((t, k) => ({ n: k + 1, t })),
         cta: CTA[b.kind], offAttr: off ? 'true' : 'false',
-        btnBg: off ? '#E9EBEE' : '#151515', btnFg: off ? '#8A8F94' : '#FFFFFF', cursor: off ? 'not-allowed' : 'pointer',
+        btnBg: off ? '#E9EBEE' : '#2A2D33', btnFg: off ? '#8A8F94' : '#FFFFFF', cursor: off ? 'not-allowed' : 'pointer',
         act, isLink: b.kind === 'shop', isBtn: b.kind !== 'shop',
         open: () => this.setState({ detailOpen: true, detailId: b.id }),
       };
@@ -654,7 +657,7 @@ class Component extends DCLogic {
       { id: 'dining', state: 'soldout', tag: 'Sold Out', title: 'Fine Dining 1 แถม 1', date: 'ธ.ค. 2569', time: 'เวลาจะแจ้งภายหลัง', art: '1+1', bg: ART },
     ];
     const STATE = {
-      prebook: { tagBg: '#151515', tagFg: '#FFFFFF', tagIcon: CLOCK, cta: 'จองสิทธิ์', ctaOn: 'จองแล้ว', okMsg: 'จองสิทธิ์ iPhone 20 แล้ว · 19 ก.ย. 2570 เวลา 19:00 น.', offMsg: 'ยกเลิกการจองสิทธิ์แล้ว' },
+      prebook: { tagBg: '#2A2D33', tagFg: '#FFFFFF', tagIcon: CLOCK, cta: 'จองสิทธิ์', ctaOn: 'จองแล้ว', okMsg: 'จองสิทธิ์ iPhone 20 แล้ว · 19 ก.ย. 2570 เวลา 19:00 น.', offMsg: 'ยกเลิกการจองสิทธิ์แล้ว' },
       open: { tagBg: '#FFFFFF', tagFg: '#2F7D14', tagIcon: CHECK, cta: 'ลงทะเบียน', ctaOn: 'ลงทะเบียนแล้ว', okMsg: 'ลงทะเบียน Wellness Day แล้ว', offMsg: 'ยกเลิกการลงทะเบียนแล้ว' },
       soon: { tagBg: '#FFFFFF', tagFg: '#4A5058', tagIcon: CLOCK, cta: 'แจ้งเตือนฉัน', ctaOn: 'จะแจ้งเตือน', okMsg: 'จะแจ้งเตือนเมื่อเปิดลงทะเบียน', offMsg: 'ยกเลิกการแจ้งเตือนแล้ว' },
       soldout: { tagBg: '#E9EBEE', tagFg: '#4A5058', tagIcon: LOCK, cta: 'สิทธิ์เต็มแล้ว' },
@@ -671,8 +674,8 @@ class Component extends DCLogic {
         cta: on ? st.ctaOn : st.cta,
         note: sold ? 'รอรอบถัดไป' : (on ? st.ctaOn : (seats ? 'เหลือ ' + seats + ' สิทธิ์' : 'สำหรับ ' + CURRENT + ' ขึ้นไป')),
         noteInk: on ? '#2F7D14' : (seats && seats < 100 ? '#C2410C' : '#6A6A6A'),
-        btnBg: sold ? '#F1F2F4' : (on ? '#FFFFFF' : '#151515'), btnFg: sold ? '#8A8F94' : (on ? '#222222' : '#FFFFFF'),
-        btnBorder: sold ? '#F1F2F4' : (on ? '#D5DCD7' : '#151515'), cursor: sold ? 'not-allowed' : 'pointer',
+        btnBg: sold ? '#F1F2F4' : (on ? '#FFFFFF' : '#2A2D33'), btnFg: sold ? '#8A8F94' : (on ? '#2E3238' : '#FFFFFF'),
+        btnBorder: sold ? '#F1F2F4' : (on ? '#D5DCD7' : '#2A2D33'), cursor: sold ? 'not-allowed' : 'pointer',
         act: () => { if (sold) return; this.setState({ camp: { ...camp, [c.id]: !on } }); toast(on ? st.offMsg : st.okMsg); },
       };
     });
@@ -732,7 +735,7 @@ class Component extends DCLogic {
     };
     const cmpModes = [['next', CURRENT + ' vs ' + NEXT], ['all', 'ทุกระดับ']].map(([id, label]) => {
       const on = id === cmpMode;
-      return { id, label, selected: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', fg: on ? '#222222' : '#6A6A6A', pick: () => pickMode(id) };
+      return { id, label, selected: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', fg: on ? '#2E3238' : '#6A6A6A', pick: () => pickMode(id) };
     });
 
     // ---- QR content ----
@@ -798,7 +801,7 @@ class Component extends DCLogic {
       doneTitle: s.resched ? 'เลื่อนนัดเรียบร้อย' : 'จองคิวสำเร็จ',
       branches, dates, times,
       bookOffAttr: canBook ? 'false' : 'true',
-      bookBtnBg: canBook ? '#151515' : '#E9EBEE', bookBtnFg: canBook ? '#FFFFFF' : '#8A8F94', bookCursor: canBook ? 'pointer' : 'not-allowed',
+      bookBtnBg: canBook ? '#2A2D33' : '#E9EBEE', bookBtnFg: canBook ? '#FFFFFF' : '#8A8F94', bookCursor: canBook ? 'pointer' : 'not-allowed',
       bookBtnLabel: canBook ? (s.resched ? 'ยืนยันเลื่อนเป็น ' : 'ยืนยันนัด ') + DATES[draft.date].label + ' ' + TIMES[draft.time] + ' น.' : 'เลือกเวลาที่ว่าง',
       confirmBooking: () => {
         if (!canBook) return;
@@ -838,7 +841,7 @@ class Component extends DCLogic {
       onScroll: (e) => { const el = e && (e.currentTarget || e.target); const y = el && el.scrollTop ? el.scrollTop : 0; if ((y > 8) !== scrolled) this.setState({ scrolled: y > 8 }); },
       headerBg: scrolled ? 'rgba(' + tier.pageRgb + ',0.92)' : 'rgba(' + tier.pageRgb + ',0)',
       headerBorder: scrolled ? '#ECEEF1' : 'transparent',
-      headerInk: scrolled ? '#222222' : '#FFFFFF',
+      headerInk: scrolled ? '#2E3238' : '#FFFFFF',
       heroH: notTop ? 370 : 272,
       heroBar: 'linear-gradient(90deg, #8E97A6, #F2F3F5)',
     };

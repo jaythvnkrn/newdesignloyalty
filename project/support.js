@@ -22,7 +22,8 @@
     '2a33d7a44f5806c00744ea51efdee690': 'sf-logo.jpg',
     '4dcf888501727879c9e7a034c6f68e1f': 'ais-avatar.png',
     'fa01bc51353aaaa2ecc6a1c4fd2576b1': 'myais-icon.png',
-    'f7c8ce9400f3191c5a97cfbac6509381': 'placeholder-white.svg'
+    'f7c8ce9400f3191c5a97cfbac6509381': 'placeholder-white.svg',
+    '5fc04a2b9b3535974c936348b722dc9a': 'serenade-logo.png'
   };
 
   // Phone-friendly head: real device width, edge-to-edge, and "Add to Home Screen" runs full screen.
@@ -330,6 +331,11 @@
     fr.id = 'dc-frame';
     stage.appendChild(fr);
     document.body.appendChild(stage);
+    var TOP_GAP = 44;
+    var probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top)';
+    document.body.appendChild(probe);
     function fit() {
       if (embedded) return;
       var vv = window.visualViewport;
@@ -340,11 +346,18 @@
       var z;
       if (phone) {
         z = vw / 402;
+        // Artboards keep ~54px at the top for a drawn status bar. On a real phone the
+        // browser (or the system) already shows one, so pull that space off the top,
+        // less whatever the safe area already covers (full-screen web app).
+        var inset = probe.getBoundingClientRect().height / z;
+        var pull = Math.max(0, TOP_GAP - inset);
         fr.style.zoom = String(z);
-        fr.style.height = (vh / z) + 'px';
+        fr.style.marginTop = (-pull) + 'px';
+        fr.style.height = (vh / z + pull) + 'px';
       } else {
         z = Math.min(1, (vh - 48) / 874, (vw - 48) / 402);
         fr.style.zoom = String(Math.max(0.35, z));
+        fr.style.marginTop = '0px';
         fr.style.height = '874px';
       }
     }

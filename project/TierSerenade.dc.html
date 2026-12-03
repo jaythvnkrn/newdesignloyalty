@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>[ม่วง Serenade] myAIS Privilege — ระดับสมาชิก &amp; สิทธิประโยชน์</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes dcUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes dcFade{from{opacity:0}to{opacity:1}}
+@keyframes dcPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.dc-anim{animation:none !important}}
+@font-face{font-family:'Helvethaica X';font-weight:300;src:local('DB Helvethaica X Li'),local('DBHelvethaicaX-Li'),local('DB Helvethaica X Li v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:400;src:local('DB Helvethaica X'),local('DBHelvethaicaX'),local('DBHelvethaicaX-Reg'),local('DB Helvethaica X v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:500;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:600;src:local('DB Helvethaica X Med'),local('DBHelvethaicaX-Med'),local('DB Helvethaica X Med v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:700;src:local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd'),local('DB Helvethaica X Bd v3.2');size-adjust:130%}
+@font-face{font-family:'Helvethaica X';font-weight:800;src:local('DB Helvethaica X Blk'),local('DBHelvethaicaX-Blk'),local('DB Helvethaica X Bd'),local('DBHelvethaicaX-Bd');size-adjust:130%}
+</style>
+</helmet>
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: {{tier.page}}; font-family: 'Helvethaica X', 'Sukhumvit Set', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; color: #2E3238; -webkit-font-smoothing: antialiased;">
+
+  <!-- ============ SCROLL AREA ============ -->
+  <div data-scroll="1" onScroll="{{onScroll}}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;">
+    <div style="position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 30px; padding: 112px 0 48px;">
+      <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: {{heroH}}px; z-index: -1; pointer-events: none; border-radius: 0 0 28px 28px; background: radial-gradient(90% 60% at 100% 0%, rgba(243,208,236,0.30) 0%, transparent 60%), radial-gradient(70% 50% at 0% 35%, rgba(179,154,91,0.16) 0%, transparent 60%), linear-gradient(180deg, #4A0860 0%, #6A1F7C 60%, #7A2E86 100%);"></div>
+
+      <!-- ---------- 1. CURRENT TIER: membership card + progress + upgrade (one unit) ---------- -->
+      <section aria-label="บัตรสมาชิกและความคืบหน้า" style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="position: relative; height: 140px; box-sizing: border-box; padding: 12px 14px 12px 16px; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: {{tier.ink}}; background: {{tier.card}}; border: 1px solid rgba(0,0,0,0.08); text-shadow: 0 1px 0 rgba(255,255,255,0.5); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(0,0,0,0.12), 0 14px 24px -18px rgba(0,0,0,0.45);">
+          <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; background: {{tier.pattern}}; -webkit-mask-image: {{tier.patternMask}}; mask-image: {{tier.patternMask}}; pointer-events: none;"></span>
+          <div style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="/_blob/5fc04a2b9b3535974c936348b722dc9a" alt="Serenade" style="width: 27px; height: 42px; flex: none; display: block; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.18);">
+            <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 1px;">
+              <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: {{tier.sub}};">AIS SERENADE</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 17px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{tier.word}}</span>
+            </div>
+            </div>
+            <button onClick="{{openMemberQr}}" aria-label="ขยาย QR บัตรสมาชิก" style="position: relative; flex: none; width: 64px; height: 64px; box-sizing: border-box; padding: 6px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06); background: #FFFFFF; box-shadow: 0 4px 12px -6px rgba(0,0,0,0.25); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+              <svg width="50" height="50" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg>
+              
+            </button>
+          </div>
+          <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+              <span style="font-size: 16px; font-weight: 600; white-space: nowrap;">คุณธนกร แสนศรี</span>
+              <span style="font-size: 13px; color: {{tier.sub}}; white-space: nowrap;">092-xxx-9991</span>
+            </div>
+            <div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;">
+              <span style="font-size: 13px; font-weight: 500; color: {{tier.sub}};">สถานะสมาชิกถึง</span>
+              <span style="font-size: 14px; font-weight: 600; white-space: nowrap;">31 มี.ค. 2570</span>
+            </div>
+          </div>
+        </div>
+        <sc-if value="{{notTop}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span style="font-size: 13px; color: #C4C9CF;">คะแนนสะสม <b style="font-size: 16px; font-weight: 600; color: #F2F3F5;">{{totalFmt}}</b> / {{targetFmt}}</span>
+              <button onClick="{{openPointsInfo}}" aria-label="วิธีการสะสมคะแนนระดับ" style="flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; border: none; padding: 0; background: none; font: inherit; font-size: 13px; font-weight: 500; color: #C4C9CF; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 16v-5M12 8h.01"></path></svg>วิธีการสะสมคะแนน</button>
+            </div>
+            <div role="progressbar" aria-label="ความคืบหน้าสู่ {{next}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="position: relative; height: 5px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,0.16);">
+              <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{barW}}%; border-radius: 999px; background: {{heroBar}}; transition: {{barTransition}};"></span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 600; color: #F2F3F5;">{{needLabel}}</span>
+              <button onClick="{{openUpgrade}}" style="flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; border: none; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer;">{{upgradeLabel}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+
+      <!-- ---------- 2. EXCLUSIVE QUICK ACTIONS + APPOINTMENT ---------- -->
+      <section aria-labelledby="h-qa" style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px;">
+        <h2 id="h-qa" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">บริการเซเรเนด</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
+          <sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
+            <button onClick="{{a.go}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 96px; border: none; padding: 0; background: none; font: inherit; color: #2E3238; cursor: pointer;">
+              <span aria-hidden="true" style="width: 54px; height: 54px; box-sizing: border-box; border-radius: 18px; background: linear-gradient(140deg, #F4F6F9 0%, #E6EAF0 55%, #DCE1E8 100%); color: #1F2226; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.d}}"></path></svg></span>
+              <span style="font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center; white-space: nowrap;">{{a.label}}</span>
+              <span style="font-size: 13px; line-height: 1.2; color: {{a.statusInk}}; text-align: center;">{{a.status}}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <!-- appointment entry (Serenade Club) -->
+        
+      </section>
+
+      <!-- ---------- 3. MY MEMBERSHIP BENEFITS ---------- -->
+      <section aria-labelledby="h-benefits" style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+            <h2 id="h-benefits" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">สิทธิประโยชน์ของคุณ</h2>
+            
+          </div>
+          <span style="font-size: 13px; color: #6A6A6A;">ใช้ได้ถึง 31 ธ.ค. 2569 · รอบใหม่เริ่ม 1 ม.ค. 2570</span>
+        </div>
+        <sc-if value="{{hasHint}}" hint-placeholder-val="{{true}}">
+          
+        </sc-if>
+        <ul style="margin: 0; padding: 0 14px; list-style: none; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECEEF1;">
+          <sc-for list="{{benefits}}" as="b" hint-placeholder-count="5">
+            <li style="border-bottom: 1px solid {{b.divider}};">
+              <button onClick="{{b.open}}" aria-label="{{b.aria}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 0; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+                <span aria-hidden="true" style="width: 42px; height: 42px; flex: none; border-radius: 13px; background: {{tier.soft}}; color: {{tier.ink}}; opacity: {{b.iconOp}}; display: flex; align-items: center; justify-content: center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.d}}"></path></svg></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 15px; font-weight: 600; line-height: 1.35; color: {{b.titleInk}};">{{b.title}}</span>
+                  <span style="font-size: 13px; color: #6A6A6A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{b.sub}}</span>
+                  <sc-if value="{{b.hasNote}}" hint-placeholder-val="{{false}}">
+                    <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: {{b.noteInk}};"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.noteIcon}}"></path></svg>{{b.note}}</span>
+                  </sc-if>
+                </span>
+                <span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
+                  <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; white-space: nowrap; color: {{b.stateInk}};"><sc-if value="{{b.hasStateIcon}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.stateIcon}}"></path></svg></sc-if>{{b.state}}</span>
+                </span>
+              </button>
+            </li>
+          </sc-for>
+        </ul>
+        <button onClick="{{toggleAll}}" aria-expanded="{{allExpanded}}" style="align-self: center; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; border: none; padding: 0 8px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #2E3238; cursor: pointer;"><span>{{toggleLabel}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{toggleRot}}deg);"><path d="m6 9 6 6 6-6"></path></svg></button>
+      </section>
+
+      <!-- ---------- 4. EXCLUSIVE CAMPAIGNS (time-limited, separate from benefits) ---------- -->
+      <section aria-labelledby="h-camp" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 2px;">
+          <h2 id="h-camp" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">แคมเปญเฉพาะ Serenade</h2>
+          <span style="font-size: 13px; color: #6A6A6A;">ช่วงเวลาจำกัด · สำหรับระดับของคุณ</span>
+        </div>
+        <div style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline-start: 20px;">
+          <div style="display: flex; gap: 12px; width: max-content; padding: 0 20px 2px;">
+            <sc-for list="{{campaigns}}" as="c" hint-placeholder-count="4">
+              <button onClick="{{c.act}}" aria-pressed="{{c.pressed}}" aria-disabled="{{c.offAttr}}" style="scroll-snap-align: start; width: 288px; flex: none; display: flex; flex-direction: column; padding: 0; overflow: hidden; box-sizing: border-box; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECEEF1; font: inherit; color: inherit; text-align: left; cursor: {{c.cursor}};">
+                <span style="position: relative; height: 136px; flex: none; display: block;">
+                  <span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: {{c.bg}}; opacity: {{c.artOp}};"><span style="font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: rgba(31,34,38,0.55);">{{c.art}}</span></span>
+                  <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: {{c.tagBg}}; color: {{c.tagFg}}; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">{{c.tag}}</span>
+                </span>
+                <span style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px;">
+                  <span style="font-size: 15px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{c.title}}</span>
+                  <span style="font-size: 13px; color: #4A5058;">{{c.date}} · {{c.time}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+
+      <sc-if value="{{isTop}}" hint-placeholder-val="{{false}}">
+      <!-- ---------- 6. UPGRADE BENEFITS (top tier: exclusive recognition) ---------- -->
+      <section aria-labelledby="h-gain" style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <h2 id="h-gain" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">{{gainsTitle}}</h2>
+          <span style="font-size: 13px; color: #6A6A6A;">{{gainsSub}}</span>
+        </div>
+        <ul style="margin: 0; padding: 0 14px; list-style: none; border-radius: 18px; background: #FFFFFF; border: 1px solid {{tier.border}};">
+          <sc-for list="{{gainsList}}" as="g" hint-placeholder-count="5">
+            <li style="display: flex; align-items: center; gap: 10px; min-height: 50px; border-bottom: 1px solid {{g.divider}};">
+              <span style="flex: 1; min-width: 0; font-size: 14px; line-height: 1.4;">{{g.label}}</span>
+              <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap;">
+                <sc-if value="{{g.hasFrom}}" hint-placeholder-val="{{true}}"><span style="color: #6A6A6A;">{{g.from}}</span><span aria-hidden="true" style="color: #6A6A6A;">→</span></sc-if>
+                <sc-if value="{{g.isNew}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 7px; border-radius: 999px; background: #2A2D33; color: #FFFFFF; font-size: 13px; font-weight: 600;">ใหม่</span></sc-if>
+                <b style="font-weight: 600;">{{g.to}}</b>
+              </span>
+            </li>
+          </sc-for>
+        </ul>
+      </section>
+
+      </sc-if>
+
+      <!-- ---------- 7. TIER COMPARISON ---------- -->
+      <section aria-labelledby="h-compare" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px;">
+          <h2 id="h-compare" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">เปรียบเทียบสิทธิ์</h2>
+          <div role="tablist" aria-label="มุมมองการเปรียบเทียบ" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #F1F2F4;">
+            <sc-for list="{{cmpModes}}" as="m" hint-placeholder-count="2">
+              <button role="tab" onClick="{{m.pick}}" aria-selected="{{m.selected}}" style="height: 36px; border-radius: 9px; border: none; background: {{m.bg}}; box-shadow: {{m.shadow}}; font: inherit; font-size: 14px; font-weight: 600; color: {{m.fg}}; cursor: pointer;">{{m.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div data-cmp-scroll="1" style="margin: 0 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECEEF1; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: 128px;">
+          <div role="table" aria-label="เปรียบเทียบสิทธิ์ตามระดับสมาชิก" style="width: {{tableW}}; min-width: 100%;">
+            <div role="row" style="display: flex; border-bottom: 1px solid #ECEEF1;">
+              <span role="columnheader" style="position: sticky; left: 0; z-index: 1; width: 128px; flex: none; box-sizing: border-box; padding: 12px 10px 12px 14px; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #6A6A6A; display: flex; align-items: flex-end; box-shadow: 1px 0 0 #EEF0F2;">สิทธิ์ / ปี</span>
+              <sc-for list="{{cmpCols}}" as="h" hint-placeholder-count="2">
+                <span role="columnheader" style="scroll-snap-align: start; width: {{colW}}; flex: {{colFlex}}; box-sizing: border-box; padding: 10px 4px; background: {{h.bg}}; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;">
+                  <span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: {{h.card}}; color: {{h.ink}}; border: 1px solid rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg></span>
+                  <span style="font-size: 13px; font-weight: 600; white-space: nowrap;">{{h.name}}</span>
+                  <sc-if value="{{h.mine}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 6px; border-radius: 999px; background: {{tier.ctaBg}}; color: {{tier.ctaFg}}; font-size: 13px; font-weight: 600; white-space: nowrap;">ระดับของคุณ</span></sc-if>
+                  <sc-if value="{{h.isNext}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 6px; border-radius: 999px; background: #F1F2F4; color: #4A5058; font-size: 13px; font-weight: 600; white-space: nowrap;">ถัดไป</span></sc-if>
+                </span>
+              </sc-for>
+            </div>
+            <sc-for list="{{cmpRows}}" as="r" hint-placeholder-count="9">
+              <div role="row" style="display: flex; border-bottom: {{r.border}};">
+                <span role="rowheader" style="position: sticky; left: 0; z-index: 1; width: 128px; flex: none; box-sizing: border-box; padding: 12px 10px 12px 14px; background: #FFFFFF; font-size: 13px; font-weight: 500; line-height: 1.35; display: flex; align-items: center; box-shadow: 1px 0 0 #EEF0F2;">{{r.label}}</span>
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="2">
+                  <span role="cell" aria-label="{{c.aria}}" style="width: {{colW}}; flex: {{colFlex}}; box-sizing: border-box; padding: 12px 4px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; gap: 3px; text-align: center;">
+                    <sc-if value="{{c.isCheck}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #1F2226; color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span></sc-if>
+                    <sc-if value="{{c.isNone}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="font-size: 14px; color: #9AA0A6;">–</span></sc-if>
+                    <sc-if value="{{c.isText}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="font-size: 13px; font-weight: {{c.weight}}; white-space: nowrap;">{{c.txt}}</span></sc-if>
+                    <sc-if value="{{c.up}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F7D14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></sc-if>
+                  </span>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <span style="padding: 0 20px; font-size: 13px; color: #6A6A6A;">{{cmpHint}}</span>
+      </section>
+
+      <!-- ---------- 8. MEMBERSHIP INFO (ways + Serenade by Account, one grouped list) ---------- -->
+      <section aria-labelledby="h-info" style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px;">
+        <h2 id="h-info" style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">ข้อมูลและเงื่อนไขระดับสมาชิก</h2>
+        <div style="display: flex; flex-direction: column; padding: 0 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid {{tier.border}};">
+          <sc-if value="{{hasWays}}" hint-placeholder-val="{{true}}">
+            <sc-for list="{{ways}}" as="w" hint-placeholder-count="3">
+              <button onClick="{{w.go}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; border: none; border-bottom: 1px solid {{w.divider}}; padding: 6px 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+                <span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: 50%; background: #F1F2F4; font-size: 13px; font-weight: 600; line-height: 24px; text-align: center;">{{w.n}}</span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 14px; font-weight: 600;">{{w.title}}</span><span style="font-size: 13px; line-height: 1.4; color: #6A6A6A;">{{w.sub}}</span></span>
+                <span style="flex: none; color: #6A6A6A; display: flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
+              </button>
+            </sc-for>
+          </sc-if>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6A6A6A;">ข้อมูลตัวอย่างสำหรับต้นแบบ · เงื่อนไข จำนวนสิทธิ์ และแคมเปญจริงเป็นไปตามประกาศของ AIS</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 54px 16px 10px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; background: {{headerBg}}; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid {{headerBorder}}; transition: background .2s ease, border-color .2s ease;">
+    <a href="Main.dc.html" aria-label="กลับหน้าหลัก" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid #E3E8E4; background: #FFFFFF; color: #2E3238; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </a>
+    <h1 style="flex: 1; margin: 0; font-size: 17px; font-weight: 600; text-align: center; color: {{headerInk}}; transition: color .2s ease;">ระดับสมาชิกและสิทธิประโยชน์</h1>
+    <span aria-hidden="true" style="width: 40px; flex: none;"></span>
+  </header>
+
+  <!-- ============ TOAST ============ -->
+  <div role="status" aria-live="polite" style="position: absolute; left: 20px; right: 20px; bottom: 40px; z-index: 30; display: flex; justify-content: center; pointer-events: none;">
+    <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+      <span class="dc-anim" style="max-width: 100%; padding: 11px 16px; box-sizing: border-box; border-radius: 14px; background: rgba(21,21,21,0.94); color: #FFFFFF; font-size: 14px; line-height: 1.4; text-align: center; box-shadow: 0 10px 24px -14px rgba(0,0,0,0.55); animation: dcFade .2s ease;">{{toast}}</span>
+    </sc-if>
+  </div>
+
+  <!-- ============ QR (member card / parking / benefit) ============ -->
+  <sc-if value="{{qrOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20;">
+      <button class="dc-anim" onClick="{{closeQr}}" aria-label="ปิด" tabIndex="-1" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(0,0,0,0.38); cursor: pointer; animation: dcFade .2s ease;"></button>
+      <div class="dc-anim" role="dialog" aria-modal="true" aria-labelledby="h-qr" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(0,0,0,0.12); animation: dcUp .28s cubic-bezier(.2,.8,.2,1);">
+        <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 24px 36px; text-align: center;">
+          <h2 id="h-qr" style="margin: 0; font-size: 18px; font-weight: 600;">{{qrTitle}}</h2>
+          <span style="font-size: 14px; color: #4A5058;">{{qrSub}}</span>
+          <div class="dc-anim" style="padding: 16px; border-radius: 22px; border: 1px solid #E3E8E4; background: #FFFFFF; animation: dcPop .3s ease;"><svg width="232" height="232" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1C1F" d="M0 0h7v1h-7zM8 0h6v1h-6zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h4v1h-4zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM11 7h3v1h-3zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h6v1h-6zM16 8h4v1h-4zM22 8h1v1h-1zM0 9h3v1h-3zM4 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM18 9h4v1h-4zM0 10h2v1h-2zM3 10h5v1h-5zM10 10h5v1h-5zM18 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h6v1h-6zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM3 13h3v1h-3zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM0 14h3v1h-3zM4 14h3v1h-3zM10 14h4v1h-4zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM0 15h2v1h-2zM4 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM15 15h1v1h-1zM23 15h1v1h-1zM3 16h1v1h-1zM6 16h3v1h-3zM13 16h1v1h-1zM16 16h7v1h-7zM9 17h5v1h-5zM15 17h2v1h-2zM20 17h3v1h-3zM0 18h7v1h-7zM9 18h3v1h-3zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h2v1h-2zM15 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM16 21h2v1h-2zM19 21h2v1h-2zM22 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h3v1h-3zM23 24h1v1h-1z"></path></svg></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+            <span style="font-size: 16px; font-weight: 600;">{{qrLine1}}</span>
+            <span style="font-size: 13px; color: #6A6A6A;">{{qrLine2}}</span>
+          </div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #6A6A6A;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z"></path></svg>เพิ่มความสว่างหน้าจอเพื่อให้สแกนง่ายขึ้น</span>
+          <button onClick="{{closeQr}}" style="align-self: stretch; margin-top: 4px; height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เสร็จสิ้น</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ CALL CENTER ============ -->
+  <sc-if value="{{callOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20;">
+      <button class="dc-anim" onClick="{{closeCall}}" aria-label="ปิด" tabIndex="-1" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(0,0,0,0.38); cursor: pointer; animation: dcFade .2s ease;"></button>
+      <div class="dc-anim" role="dialog" aria-modal="true" aria-labelledby="h-call" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(0,0,0,0.12); animation: dcUp .28s cubic-bezier(.2,.8,.2,1);">
+        <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
+        <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
+          <h2 id="h-call" style="margin: 0; font-size: 18px; font-weight: 600;">Serenade Call Center</h2>
+          <button onClick="{{closeCall}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 6px 20px 34px;">
+          <span style="font-size: 14px; line-height: 1.5; color: #4A5058;">ทีมดูแลเฉพาะสมาชิก Serenade ตลอด 24 ชม. ไม่ต้องรอสาย</span>
+          <button onClick="{{callNow}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>โทรหา Serenade</button>
+          <button onClick="{{chatNow}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; border: 1px solid #D5DCD7; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #2E3238; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>แชทกับเจ้าหน้าที่</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ BENEFIT DETAILS ============ -->
+  <sc-if value="{{detailOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20;">
+      <button class="dc-anim" onClick="{{closeDetail}}" aria-label="ปิด" tabIndex="-1" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(0,0,0,0.38); cursor: pointer; animation: dcFade .2s ease;"></button>
+      <div class="dc-anim" role="dialog" aria-modal="true" aria-labelledby="h-bdetail" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(0,0,0,0.12); animation: dcUp .28s cubic-bezier(.2,.8,.2,1);">
+        <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
+        <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
+          <h2 id="h-bdetail" style="margin: 0; font-size: 18px; font-weight: 600;">{{bd.title}}</h2>
+          <button onClick="{{closeDetail}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 6px 20px 20px;">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #F5F6F8;">
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{bd.stateInk}};"><sc-if value="{{bd.hasStateIcon}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bd.stateIcon}}"></path></svg></sc-if>{{bd.bigState}}</span>
+            <sc-if value="{{bd.hasBar}}" hint-placeholder-val="{{true}}">
+              <span aria-hidden="true" style="position: relative; height: 6px; border-radius: 999px; background: #E3E6EA; overflow: hidden;"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{bd.leftPct}}%; border-radius: 999px; background: #1F2226;"></span></span>
+            </sc-if>
+            <dl style="margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 6px; font-size: 13px;">
+              <dt style="color: #6A6A6A;">ใช้ที่</dt><dd style="margin: 0; font-weight: 600;">{{bd.sub}}</dd>
+              <dt style="color: #6A6A6A;">ใช้ได้ถึง</dt><dd style="margin: 0; font-weight: 600;">31 ธ.ค. 2569</dd>
+              <dt style="color: #6A6A6A;">รอบใหม่</dt><dd style="margin: 0; font-weight: 600;">1 ม.ค. 2570</dd>
+            </dl>
+          </div>
+          <section style="display: flex; flex-direction: column; gap: 10px;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 600;">วิธีใช้</h3>
+            <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
+              <sc-for list="{{bd.steps}}" as="sp" hint-placeholder-count="3">
+                <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5;"><span aria-hidden="true" style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: #2A2D33; color: #FFFFFF; font-size: 13px; font-weight: 600; line-height: 22px; text-align: center;">{{sp.n}}</span><span>{{sp.t}}</span></li>
+              </sc-for>
+            </ol>
+          </section>
+          <section style="display: flex; flex-direction: column; gap: 8px;">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 600;">เงื่อนไข</h3>
+            <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #4A5058;">
+              <li>สิทธิ์สำหรับสมาชิก Serenade {{current}} ที่ยังมีสถานะสมาชิก</li>
+              <li>สิทธิ์ประจำปีเริ่มรอบใหม่ทุกวันที่ 1 ม.ค.</li>
+              <li>เงื่อนไขเป็นไปตามประกาศของ AIS และพาร์ตเนอร์</li>
+            </ul>
+          </section>
+        </div>
+        <div style="flex: none; padding: 12px 20px 34px; border-top: 1px solid #EEF0F2;">
+<sc-if value="{{bd.isBtn}}" hint-placeholder-val="{{true}}">
+            <button onClick="{{bd.act}}" aria-disabled="{{bd.offAttr}}" style="width: 100%; height: 52px; border-radius: 14px; border: none; background: {{bd.btnBg}}; font: inherit; font-size: 16px; font-weight: 600; color: {{bd.btnFg}}; cursor: {{bd.cursor}};">{{bd.cta}}</button>
+          </sc-if>
+          <sc-if value="{{bd.isLink}}" hint-placeholder-val="{{false}}">
+            <a href="Explore.dc.html" onClick="{{bd.act}}" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #2A2D33; font-size: 16px; font-weight: 600; color: #FFFFFF; text-decoration: none;">{{bd.cta}}</a>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ BOOKING (branch · date · time) ============ -->
+  <sc-if value="{{bookOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20;">
+      <button class="dc-anim" onClick="{{closeBooking}}" aria-label="ปิด" tabIndex="-1" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(0,0,0,0.38); cursor: pointer; animation: dcFade .2s ease;"></button>
+      <div class="dc-anim" role="dialog" aria-modal="true" aria-labelledby="h-book" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(0,0,0,0.12); animation: dcUp .28s cubic-bezier(.2,.8,.2,1);">
+        <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
+        <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
+          <h2 id="h-book" style="margin: 0; font-size: 18px; font-weight: 600;">{{bookTitle}}</h2>
+          <button onClick="{{closeBooking}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <sc-if value="{{bookForm}}" hint-placeholder-val="{{true}}">
+          <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 6px 20px 16px;">
+            <div role="radiogroup" aria-labelledby="h-branch" style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 id="h-branch" style="margin: 0; font-size: 15px; font-weight: 600;">สาขา</h3>
+              <sc-for list="{{branches}}" as="br" hint-placeholder-count="3">
+                <button role="radio" aria-checked="{{br.checked}}" onClick="{{br.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 14px; border: {{br.border}}; background: #FFFFFF; font: inherit; color: inherit; text-align: left; cursor: pointer;">
+                  <span aria-hidden="true" style="width: 20px; height: 20px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{br.ring}};"></span>
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;"><span style="font-size: 15px; font-weight: 600;">{{br.name}}</span><span style="font-size: 13px; color: #6A6A6A;">{{br.meta}}</span></span>
+                  <sc-if value="{{br.rec}}" hint-placeholder-val="{{false}}"><span style="flex: none; padding: 2px 8px; border-radius: 999px; background: #F1F2F4; font-size: 13px; font-weight: 600; color: #4A5058;">ใกล้คุณ</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h3 style="margin: 0; font-size: 15px; font-weight: 600;">วันที่</h3>
+              <div role="radiogroup" aria-label="เลือกวัน" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;">
+                <sc-for list="{{dates}}" as="dt" hint-placeholder-count="5">
+                  <button role="radio" aria-checked="{{dt.checked}}" onClick="{{dt.pick}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 60px; border-radius: 12px; border: 1px solid {{dt.border}}; background: {{dt.bg}}; font: inherit; color: {{dt.fg}}; cursor: pointer;"><span style="font-size: 13px;">{{dt.top}}</span><span style="font-size: 16px; font-weight: 600;">{{dt.day}}</span></button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between;"><h3 style="margin: 0; font-size: 15px; font-weight: 600;">เวลา</h3><span style="font-size: 13px; color: #6A6A6A;">ขีดฆ่า = เต็มแล้ว</span></div>
+              <div role="radiogroup" aria-label="เลือกเวลา" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
+                <sc-for list="{{times}}" as="tm" hint-placeholder-count="8">
+                  <button role="radio" aria-checked="{{tm.checked}}" aria-disabled="{{tm.offAttr}}" aria-label="{{tm.aria}}" onClick="{{tm.pick}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; height: 48px; border-radius: 12px; border: 1px solid {{tm.border}}; background: {{tm.bg}}; font: inherit; color: {{tm.fg}}; cursor: {{tm.cursor}};"><span style="font-size: 14px; font-weight: 600; text-decoration: {{tm.deco}};">{{tm.t}}</span><span style="font-size: 11px; line-height: 1.1;">{{tm.note}}</span></button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="flex: none; padding: 12px 20px 34px; border-top: 1px solid #EEF0F2;">
+            <button onClick="{{confirmBooking}}" aria-disabled="{{bookOffAttr}}" style="width: 100%; height: 52px; border-radius: 14px; border: none; background: {{bookBtnBg}}; font: inherit; font-size: 16px; font-weight: 600; color: {{bookBtnFg}}; cursor: {{bookCursor}};">{{bookBtnLabel}}</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{bookDone}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 24px 34px; text-align: center;">
+            <span class="dc-anim" aria-hidden="true" style="width: 60px; height: 60px; border-radius: 50%; background: #2F7D14; color: #FFFFFF; display: flex; align-items: center; justify-content: center; animation: dcPop .35s ease;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>
+            <span style="font-size: 18px; font-weight: 600;">{{doneTitle}}</span>
+            <span style="font-size: 15px; line-height: 1.5; color: #4A5058;">{{apptWhen}}<br>{{apptBranch}} · เลขที่ {{apptNo}}</span>
+            <span style="font-size: 13px; color: #6A6A6A;">แสดงบัตรสมาชิกที่เคาน์เตอร์ Serenade Club</span>
+            <button onClick="{{closeBooking}}" style="align-self: stretch; margin-top: 6px; height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เสร็จสิ้น</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ POINTS EXPLAINER ============ -->
+  <sc-if value="{{pointsOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20;">
+      <button class="dc-anim" onClick="{{closePoints}}" aria-label="ปิด" tabIndex="-1" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(0,0,0,0.38); cursor: pointer; animation: dcFade .2s ease;"></button>
+      <div class="dc-anim" role="dialog" aria-modal="true" aria-labelledby="h-pts" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(0,0,0,0.12); animation: dcUp .28s cubic-bezier(.2,.8,.2,1);">
+        <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
+        <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
+          <h2 id="h-pts" style="margin: 0; font-size: 18px; font-weight: 600;">วิธีการสะสมคะแนน</h2>
+          <button onClick="{{closePoints}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 6px 20px 34px;">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; background: #F5F6F8;">
+            <span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600;"><span>คะแนนสะสมระดับ</span><span>{{totalFmt}}</span></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #4A5058;">ใช้วัดการเลื่อนหรือคงระดับสมาชิก รวมจากทุกเบอร์ใน Serenade by Account</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; background: #F5F6F8;">
+            <span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600;"><span>AIS Points (ใช้แลกสิทธิ์)</span><span>12,480</span></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #4A5058;">ใช้แลกสิทธิพิเศษและสินค้า ลดลงเมื่อแลก</span>
+          </div>
+          <span style="font-size: 13px; line-height: 1.5; color: #6A6A6A;">ข้อความตัวอย่าง · รอยืนยันกติกาการนับคะแนนกับทีม Serenade</span>
+          <button onClick="{{closePoints}}" style="height: 50px; border-radius: 14px; border: none; background: #2A2D33; font: inherit; font-size: 16px; font-weight: 600; color: #FFFFFF; cursor: pointer;">เข้าใจแล้ว</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ UPGRADE JOURNEY ============ -->
+  <sc-if value="{{upgradeOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20;">
+      <button class="dc-anim" onClick="{{closeUpgrade}}" aria-label="ปิด" tabIndex="-1" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(0,0,0,0.38); cursor: pointer; animation: dcFade .2s ease;"></button>
+      <div class="dc-anim" role="dialog" aria-modal="true" aria-labelledby="h-up" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column; border-radius: 24px 24px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px rgba(0,0,0,0.18); animation: dcUp .28s cubic-bezier(.2,.8,.2,1);">
+        <span aria-hidden="true" style="align-self: center; flex: none; width: 36px; height: 5px; margin-top: 8px; border-radius: 999px; background: #D5DCD7;"></span>
+        <div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 20px;">
+          <h2 id="h-up" style="margin: 0; font-size: 18px; font-weight: 600;">{{upgradeLabel}}</h2>
+          <button onClick="{{closeUpgrade}}" aria-label="ปิด" style="width: 44px; height: 44px; border: none; padding: 0; background: none; color: #2E3238; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 6px 20px 34px; overflow-y: auto;">
+          <span style="font-size: 13px; line-height: 1.5; color: #4A5058;">อัปเกรดผ่านแพ็กเกจที่เข้าเงื่อนไข รับสิทธิ์ทันที ไม่ต้องรอสะสมคะแนนครบ</span>
+          <div style="display: flex; flex-direction: column; padding: 0 14px; border-radius: 16px; background: #F5F6F8;">
+            <sc-for list="{{gainsList}}" as="g" hint-placeholder-count="5">
+              <div style="display: flex; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid {{g.divider}};">
+                <span style="flex: 1; min-width: 0; font-size: 14px; line-height: 1.4;">{{g.label}}</span>
+                <b style="flex: none; font-size: 13px; font-weight: 600;">{{g.to}}</b>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{upgradeNow}}" style="height: 50px; border-radius: 14px; border: none; background: {{tier.ctaBg}}; font: inherit; font-size: 16px; font-weight: 600; color: {{tier.ctaFg}}; cursor: pointer;">{{upgradeCta}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tier":{"editor":"enum","options":["Classic","Emerald","Gold","Platinum","Platinum+"],"default":"Platinum","section":"Tier"},"upState":{"editor":"enum","options":["auto","short","near","reached"],"default":"auto","section":"Tier"},"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { this._reduce = false; }
+    this._barTimer = setTimeout(() => this.setState({ barIn: true }), this._reduce ? 0 : 450);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._barTimer);
+    clearTimeout(this._cmpT);
+    clearTimeout(this._toastT);
+  }
+  renderVals() {
+    const s = this.state || {};
+    const toast = (msg) => { clearTimeout(this._toastT); this.setState({ toast: msg }); this._toastT = setTimeout(() => this.setState({ toast: null }), 2600); };
+    const soon = (label) => toast('หน้า “' + label + '” ยังไม่อยู่ในต้นแบบนี้');
+
+    // ---- tiers: metal skins (same as Home) + a soft tint and page wash per tier ----
+    const sk = (a, b, c) => 'linear-gradient(120deg, ' + a + ' 0%, ' + b + ' 55%, ' + c + ' 100%)';
+    const TIERS = {
+      Classic: { page: '#FCFCFC', pageRgb: '252,252,252', kicker: '#163060', card: sk('#6E9BE0', '#D3E3FB', '#8FB3EA'), ink: '#0E2246', sub: '#163060', soft: '#EAF0FA', wash: 'radial-gradient(130% 70% at 0% 0%, rgba(184,206,242,0.55) 0%, transparent 62%)', bar: 'linear-gradient(90deg, #8FB3EA, #163060)', ctaBg: '#163060', ctaFg: '#FFFFFF', hl: '#F3F7FD', border: '#D6E2F5' },
+      Emerald: { page: '#F5FAF7', pageRgb: '245,250,247', kicker: '#1E6B4D', card: 'linear-gradient(120deg, #0F4A34 0%, #1E6B4D 55%, #3F9C78 100%)', ink: '#F2FAF6', sub: '#CDEBDC', soft: '#E8F4EE', wash: 'radial-gradient(130% 70% at 0% 0%, rgba(160,216,190,0.5) 0%, transparent 62%)', bar: 'linear-gradient(90deg, #5DB893, #0F4A34)', ctaBg: '#0F4A34', ctaFg: '#FFFFFF', hl: '#EEF8F2', border: '#CFE7DA' },
+      Gold: { page: '#FBF8F1', pageRgb: '251,248,241', kicker: '#7A5C22', card: 'linear-gradient(120deg, #B8924F 0%, #E3C98E 50%, #C9A765 100%)', ink: '#2A1F0A', sub: '#3A2C10', soft: '#F6F0E2', wash: 'radial-gradient(130% 70% at 0% 0%, rgba(236,220,182,0.6) 0%, transparent 62%)', bar: 'linear-gradient(90deg, #B89A5E, #E0C98E)', ctaBg: '#3A2C10', ctaFg: '#F6F0E2', hl: '#FBF6EA', border: '#EADBB8' },
+      Platinum: {
+        page: '#F7F8FA', pageRgb: '247,248,250', kicker: '#4A5058',
+                card: 'radial-gradient(70% 120% at 88% 0%, rgba(206,216,236,0.75) 0%, transparent 60%), radial-gradient(60% 110% at 8% 100%, rgba(236,230,222,0.7) 0%, transparent 60%), linear-gradient(115deg, rgba(255,255,255,0) 34%, rgba(255,255,255,0.55) 47%, rgba(255,255,255,0) 58%), linear-gradient(125deg, #C3C7CE 0%, #E2E4E8 40%, #EDEEF1 55%, #D3D6DB 78%, #B8BCC4 100%)',
+                pattern: 'repeating-radial-gradient(circle at 104% 118%, rgba(255,255,255,0) 0 5px, rgba(255,255,255,0.7) 5px 6px, rgba(104,110,122,0.13) 6px 6.6px, rgba(255,255,255,0) 6.6px 7.5px)',
+                patternMask: 'radial-gradient(80% 150% at 100% 100%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 72%)',
+        ink: '#1F2226', sub: '#2E3237', soft: '#EFF1F4',
+        wash: 'radial-gradient(120% 70% at 0% 0%, rgba(206,214,230,0.65) 0%, transparent 62%), radial-gradient(90% 60% at 100% 6%, rgba(236,230,222,0.6) 0%, transparent 60%)',
+        bar: 'linear-gradient(90deg, #9AA3B2, #1F2226)', ctaBg: '#1F2226', ctaFg: '#FFFFFF', hl: '#F5F6F8', border: '#E1E4E9',
+      },
+      'Platinum+': { page: '#F3F4F6', pageRgb: '243,244,246', kicker: '#4A4D55', card: 'linear-gradient(120deg, #15161A 0%, #2B2D33 48%, #6B6F78 82%, #B9BDC6 100%)', ink: '#F4F5F7', sub: '#C9CCD3', soft: '#ECEDEF', wash: 'radial-gradient(120% 70% at 0% 0%, rgba(200,204,212,0.5) 0%, transparent 62%)', bar: 'linear-gradient(90deg, #4A4D55, #15161A)', ctaBg: '#15161A', ctaFg: '#F4F5F7', hl: '#F0F1F3', border: '#D9DCE1' },
+    };
+    const WORD = { Classic: 'CLASSIC', Emerald: 'EMERALD', Gold: 'GOLD', Platinum: 'PLATINUM', 'Platinum+': 'PLATINUM+' };
+    const LADDER = ['Classic', 'Emerald', 'Gold', 'Platinum', 'Platinum+'];
+    const CURRENT = LADDER.includes(this.props.tier) ? this.props.tier : 'Platinum';
+    const ci = LADDER.indexOf(CURRENT);
+    const NEXT = LADDER[ci + 1] || CURRENT;
+    const tier = { pattern: 'none', patternMask: 'none', ...TIERS[CURRENT], word: WORD[CURRENT] };
+
+    // ---- days until the yearly reset (31 Dec 2569 = 2026) ----
+    let daysLeft = 29;
+    try { const d = Math.ceil((new Date(2026, 11, 31, 23, 59).getTime() - Date.now()) / 86400000); if (d > 0 && d < 366) daysLeft = d; } catch (err) { /* keep sample */ }
+
+    // ---- QR / sheets ----
+    const openQr = (mode, extra) => this.setState({ qrOpen: true, qrMode: mode, qrBenefit: extra || null, detailOpen: false });
+
+    // ---- appointment (Serenade Club) ----
+    const BRANCHES = [
+      { id: 'b1', name: 'AIS Shop สยามพารากอน', meta: '1.2 กม. · เปิด 10:00–21:00', rec: true },
+      { id: 'b2', name: 'AIS Shop เซ็นทรัลเวิลด์', meta: '1.8 กม. · เปิด 10:00–22:00' },
+      { id: 'b3', name: 'AIS Shop เอ็มควอเทียร์', meta: '4.5 กม. · เปิด 10:00–22:00' },
+    ];
+    const TH_DAY = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+    const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const base = new Date();
+    const DATES = [0, 1, 2, 3, 4].map((i) => {
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      return { i, top: i === 0 ? 'วันนี้' : (i === 1 ? 'พรุ่งนี้' : TH_DAY[d.getDay()]), day: d.getDate(), label: (i === 0 ? 'วันนี้' : (i === 1 ? 'พรุ่งนี้' : TH_DAY[d.getDay()])) + ' ' + d.getDate() + ' ' + TH_MON[d.getMonth()] };
+    });
+    const TIMES = ['10:30', '11:30', '13:30', '14:30', '15:30', '17:00', '18:00', '19:00'];
+    // sample availability: a few slots are full each day (and the morning has passed today)
+    const isFree = (bi, di, ti) => !(di === 0 && ti < 2) && ((bi * 3 + di * 5 + ti * 7) % 4 !== 0);
+    const appt = s.appt || null;   // { branch, date, time, no }
+    const draft = s.draft || { branch: 0, date: 0, time: null };
+    const firstFree = (() => { for (let di = 0; di < DATES.length; di++) for (let ti = 0; ti < TIMES.length; ti++) if (isFree(0, di, ti)) return { di, ti }; return { di: 0, ti: 3 }; })();
+    const nextFreeLabel = (firstFree.di === 0 ? 'วันนี้' : DATES[firstFree.di].label) + ' ' + TIMES[firstFree.ti] + ' น.';
+    const whenOf = (a) => DATES[a.date].label + ' · ' + TIMES[a.time] + ' น.';
+    const openBooking = (resched) => this.setState({ bookOpen: true, bookStage: 'form', resched: !!resched, draft: resched && appt ? { branch: appt.branch, date: appt.date, time: appt.time } : { branch: 0, date: firstFree.di, time: firstFree.ti }, confirmCancel: false });
+    const branches = BRANCHES.map((b, i) => {
+      const on = i === draft.branch;
+      return { ...b, rec: !!b.rec, checked: on ? 'true' : 'false', border: on ? '1.5px solid #2A2D33' : '1px solid #E3E6EA', ring: on ? '6px solid #2A2D33' : '1.5px solid #B0B5B1', pick: () => this.setState({ draft: { ...draft, branch: i, time: null } }) };
+    });
+    const dates = DATES.map((d) => {
+      const on = d.i === draft.date;
+      return { ...d, checked: on ? 'true' : 'false', bg: on ? '#2A2D33' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2E3238', border: on ? '#2A2D33' : '#E3E6EA', pick: () => this.setState({ draft: { ...draft, date: d.i, time: null } }) };
+    });
+    const times = TIMES.map((t, ti) => {
+      const free = isFree(draft.branch, draft.date, ti);
+      const on = free && ti === draft.time;
+      return {
+        t, checked: on ? 'true' : 'false', offAttr: free ? 'false' : 'true',
+        aria: free ? 'เวลา ' + t + ' น. ว่าง' : 'เวลา ' + t + ' น. เต็มแล้ว',
+        note: on ? 'เลือกแล้ว' : (free ? 'ว่าง' : 'เต็ม'),
+        bg: on ? '#2A2D33' : (free ? '#FFFFFF' : '#F3F4F6'), fg: on ? '#FFFFFF' : (free ? '#2E3238' : '#9AA0A6'),
+        border: on ? '#2A2D33' : (free ? '#D5DCD7' : '#F3F4F6'), deco: free ? 'none' : 'line-through', cursor: free ? 'pointer' : 'not-allowed',
+        pick: () => { if (free) this.setState({ draft: { ...draft, time: ti } }); },
+      };
+    });
+    const canBook = draft.time != null && isFree(draft.branch, draft.date, draft.time);
+    const shownAppt = appt || { branch: 0, date: 0, time: 3, no: '' };
+
+    // ---- benefits (entitlements per year = Platinum column of the comparison; usage is sample) ----
+    const D = {
+      lounge: 'M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4ZM6 2v2M10 2v2M14 2v2',
+      pkg: 'M16.5 9.4 7.55 4.24M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.27 6.96 12 12.01l8.73-5.05M12 22.08V12',
+      car: 'M21 8l-2 2-1.5-4.5A2 2 0 0 0 15.6 4H8.4a2 2 0 0 0-1.9 1.5L5 10 3 8M5 10h14a2 2 0 0 1 2 2v6H3v-6a2 2 0 0 1 2-2zM7 14h.01M17 14h.01M5 18v2M19 18v2',
+      gadget: 'M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3',
+      ticket: 'M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 11v2M13 17v2',
+      store: 'M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18',
+      headset: 'M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z',
+      gift: 'M3 8h18v4H3zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5',
+      music: 'M9 18V5l12-2v13M6 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM18 13a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+      phone: 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z',
+      parking: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 17V7h4a3 3 0 0 1 0 6H9',
+      fuel: 'M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5',
+      sofa: 'M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM6 19v2M18 19v2',
+      club: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4',
+    };
+    const CLOCK = 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2';
+    const CHECK = 'm5 12 5 5 9-10';
+    const LOCK = 'M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z';
+    const QR_STEPS = (where) => ['เปิด QR นี้ที่ ' + where, 'พนักงานสแกนเพื่อยืนยันสิทธิ์', 'สิทธิ์จะถูกหัก 1 ครั้ง และอัปเดตทันที'];
+    const used = s.used || {};
+    const RAW = [
+      { id: 'lounge', d: D.lounge, title: 'เครื่องดื่ม + ขนม ที่สนามบิน', sub: 'สุวรรณภูมิ และสนามบินภายในประเทศ', total: 4, usedBase: 1, kind: 'qr', steps: QR_STEPS('เคาน์เตอร์เลานจ์') },
+      { id: 'movie', d: D.ticket, title: 'ตั๋วหนัง 1 แถม 1', sub: 'Major Cineplex · SF Cinema', monthly: true, total: 1, usedBase: 0, yearUsed: 8, kind: 'qr', steps: ['เลือกรอบหนังที่ Major Cineplex หรือ SF Cinema', 'แสดง QR ที่จุดขายตั๋วก่อนชำระเงิน', 'รับที่นั่งที่ 2 ฟรีเมื่อซื้อ 1 ที่นั่ง'] },
+      { id: 'fuel', d: D.fuel, title: 'ส่วนลดน้ำมัน 50 บาท', sub: 'PTT Station ทุกสาขา', monthly: true, total: 1, usedBase: 0, yearUsed: 10, kind: 'qr', steps: ['เติมน้ำมันที่ PTT Station ที่ร่วมรายการ', 'แสดง QR ให้พนักงานก่อนชำระเงิน', 'รับส่วนลด 50 บาททันที ใช้ได้เดือนละ 1 ครั้ง'] },
+      { id: 'transfer', d: D.car, title: 'รถรับส่งสนามบิน', sub: 'กรุงเทพฯ และปริมณฑล', total: 1, usedBase: 1, kind: 'call', steps: ['โทรหา Serenade Call Center ล่วงหน้า 24 ชม.', 'แจ้งวัน เวลา และเที่ยวบิน', 'รับข้อความยืนยันพร้อมข้อมูลคนขับ'] },
+      { id: 'gadget', d: D.gadget, title: 'ส่วนลด Gadget 10%', sub: 'AIS Shop และ AIS Online Store', unlimited: true, kind: 'shop', steps: ['เลือกสินค้าที่ร่วมรายการ', 'ส่วนลดจะถูกหักอัตโนมัติเมื่อชำระด้วยเบอร์นี้', 'ที่ AIS Shop แสดงบัตรสมาชิกก่อนชำระเงิน'] },
+      { id: 'shoplounge', d: D.store, title: 'Serenade Lounge ที่ AIS Shop', sub: 'ช่องทางพิเศษ ไม่ต้องรอคิว', unlimited: true, kind: 'book', steps: ['จองคิวล่วงหน้า หรือเดินเข้ามาที่ Serenade Lounge', 'แสดงบัตรสมาชิกที่เคาน์เตอร์', 'เจ้าหน้าที่ดูแลเฉพาะคุณ'] },
+      { id: 'hotline', d: D.headset, title: 'Serenade Personal Assistant', sub: 'ทีมดูแลเฉพาะ ไม่ต้องรอสาย', unlimited: true, kind: 'call', steps: ['กด “โทรหา Serenade”', 'ระบบรู้จักเบอร์สมาชิกและโอนสายถึงทีม Serenade ทันที'] },
+      { id: 'bday', d: D.gift, title: 'ของขวัญวันเกิด + คะแนน x2', sub: 'ตลอดเดือนเกิดของคุณ', once: true, kind: 'wait', waitLabel: 'รอเดือนเกิด', steps: ['เมื่อถึงเดือนเกิด สิทธิ์จะแสดงที่หน้าหลัก', 'เลือกของขวัญ 1 อย่าง', 'คะแนน x2 คิดอัตโนมัติตลอดเดือน'] },
+      { id: 'concert', d: D.music, title: 'ซื้อบัตรคอนเสิร์ตก่อนใคร', sub: 'Serenade Exclusive Events', unlimited: true, kind: 'wait', waitLabel: 'ยังไม่เปิดขาย', steps: ['รับการแจ้งเตือนเมื่อเปิดรอบขาย', 'ซื้อผ่านลิงก์เฉพาะสมาชิกก่อนขายทั่วไป'] },
+    ];
+    const deco = (b, i, arr) => {
+      const usedN = b.total ? Math.min(b.total, b.usedBase + (used[b.id] || 0)) : 0;
+      const left = b.total ? b.total - usedN : null;
+      const waiting = b.kind === 'wait';
+      const done = !!b.total && left === 0;
+      const expiring = !!b.total && left > 0 && daysLeft <= 31;
+      let state, stateInk = '#2E3238', stateIcon = '', note = '', noteIcon = '', noteInk = '#6A6A6A', bigState;
+      if (b.monthly) {
+        const yr = (b.yearUsed || 0) + usedN;
+        if (done) { state = 'ใช้แล้วเดือนนี้'; stateInk = '#6A6A6A'; stateIcon = CHECK; note = 'ใช้ได้อีกครั้ง 1 ม.ค. 2570'; noteIcon = CLOCK; }
+        else { state = 'เดือนนี้ 1 ครั้ง'; if (expiring) { note = 'ใช้ก่อนสิ้นเดือน · อีก ' + daysLeft + ' วัน'; noteIcon = CLOCK; noteInk = '#C2410C'; } }
+        bigState = 'เดือนละ 1 ครั้ง · ปีนี้ใช้ไป ' + yr + ' จาก 12 เดือน';
+      }
+      else if (waiting) { state = b.waitLabel; stateInk = '#6A6A6A'; stateIcon = CLOCK; bigState = b.waitLabel; }
+      else if (done) { state = 'ใช้ครบแล้ว'; stateInk = '#6A6A6A'; stateIcon = CHECK; note = 'รอบใหม่ 1 ม.ค. 2570'; noteIcon = CLOCK; bigState = 'ใช้ครบ ' + b.total + ' ครั้งแล้ว'; }
+      else if (b.total) { state = 'เหลือ ' + left + '/' + b.total; bigState = 'เหลือ ' + left + ' จาก ' + b.total + ' ครั้ง'; if (expiring) { note = 'ใช้ก่อน 31 ธ.ค. · อีก ' + daysLeft + ' วัน'; noteIcon = CLOCK; noteInk = '#C2410C'; } }
+      else if (b.once) { state = 'ปีละครั้ง'; bigState = 'ปีละครั้ง'; }
+      else { state = 'ไม่จำกัด'; bigState = 'ใช้ได้ไม่จำกัด'; }
+      const CTA = {
+        qr: done ? 'ใช้ครบแล้ว' : 'แสดง QR รับสิทธิ์',
+        call: done ? 'ใช้ครบแล้ว' : 'โทรหา Serenade',
+        shop: 'ดูสินค้าที่ร่วมรายการ',
+        book: appt ? 'ดูนัดหมายของคุณ' : 'จองคิว Serenade Lounge',
+        wait: b.id === 'concert' ? (s.notifyConcert ? 'จะแจ้งเตือนเมื่อเปิดขาย ✓' : 'แจ้งเตือนเมื่อเปิดขาย') : 'ใช้ได้ในเดือนเกิด',
+      };
+      const off = done || (waiting && b.id !== 'concert');
+      const act = () => {
+        if (off) return;
+        if (b.kind === 'qr') openQr('benefit', b.id);
+        else if (b.kind === 'call') this.setState({ detailOpen: false, callOpen: true });
+        else if (b.kind === 'shop') { try { window.sessionStorage.setItem('myais.explore', JSON.stringify({ cat: 'gadget', at: Date.now() })); } catch (err) { /* ignore */ } }
+        else if (b.kind === 'book') { this.setState({ detailOpen: false }); if (!appt) openBooking(false); }
+        else if (b.id === 'concert') { const on = !s.notifyConcert; this.setState({ notifyConcert: on }); toast(on ? 'จะแจ้งเตือนเมื่อเปิดขายบัตร' : 'ยกเลิกการแจ้งเตือนแล้ว'); }
+      };
+      return {
+        ...b, left, done, waiting,
+        divider: i === arr.length - 1 ? 'transparent' : '#EEF0F2',
+        iconOp: done || waiting ? 0.55 : 1,
+        titleInk: done ? '#6A6A6A' : '#2E3238',
+        state, stateInk, stateIcon, hasStateIcon: !!stateIcon, bigState,
+        hasBar: !!b.total, leftPct: b.total ? Math.round((left / b.total) * 100) : 0,
+        note, noteIcon, noteInk, hasNote: !!note,
+        aria: b.title + ' ' + state + (note ? ' ' + note : ''),
+        steps: b.steps.map((t, k) => ({ n: k + 1, t })),
+        cta: CTA[b.kind], offAttr: off ? 'true' : 'false',
+        btnBg: off ? '#E9EBEE' : '#2A2D33', btnFg: off ? '#8A8F94' : '#FFFFFF', cursor: off ? 'not-allowed' : 'pointer',
+        act, isLink: b.kind === 'shop', isBtn: b.kind !== 'shop',
+        open: () => this.setState({ detailOpen: true, detailId: b.id }),
+      };
+    };
+    // most relevant first: unused entitlements that reset soon, then always-on, then the rest
+    const rank = (b) => (b.total && b.total - Math.min(b.total, b.usedBase + (used[b.id] || 0)) > 0 ? 0 : (b.unlimited && b.kind !== 'wait' ? 1 : 2));
+    const ordered = [...RAW].sort((a, b) => rank(a) - rank(b));
+    const allB = ordered.map((b, i, arr) => deco(b, i, arr));
+    const expanded = !!s.allBenefits;
+    const visible = expanded ? allB : allB.slice(0, 5);
+    const benefits = visible.map((b, i) => ({ ...b, divider: i === visible.length - 1 ? 'transparent' : '#EEF0F2' }));
+    const bd = allB.find((b) => b.id === s.detailId) || allB[0];
+    const expiringOnes = allB.filter((b) => b.total && b.left > 0);
+    const hint = expiringOnes.length
+      ? 'ยังมีสิทธิ์ ' + expiringOnes.map((b) => (b.id === 'lounge' ? 'เลานจ์' : (b.id === 'movie' ? 'ตั๋วหนัง' : b.title)) + ' ' + b.left + ' ครั้ง').join(' และ ') + ' ใช้ได้อีก ' + daysLeft + ' วันก่อนเริ่มรอบใหม่'
+      : '';
+
+    // ---- quick actions ----
+    const lounge = allB.find((b) => b.id === 'lounge');
+    const actions = [
+      { id: 'call', label: 'Call Center', status: 'โทร 1148', d: D.phone, go: () => this.setState({ callOpen: true }) },
+      { id: 'park', label: 'สำรองที่จอด', status: 'จองล่วงหน้า', d: D.car, go: () => soon('สำรองที่จอดรถ') },
+      { id: 'club', label: 'Serenade Club', status: appt ? 'นัดแล้ว ' + TIMES[appt.time] : 'สำรองใช้บริการ', d: D.sofa, go: () => (appt ? toast('นัดของคุณ: ' + whenOf(appt)) : openBooking(false)) },
+      { id: 'pkg', label: 'แพ็กเกจ', status: 'ราคาพิเศษ', d: D.pkg, go: () => soon('แพ็กเกจพิเศษ') },
+    ].map((a) => ({ ...a, statusInk: '#6A6A6A' }));
+
+    // ---- campaigns (time-limited; only those your tier can join) ----
+    const camp = s.camp || {};
+    const ART = 'linear-gradient(120deg, #DCDFE5 0%, #F2F3F5 55%, #E3E5EA 100%)';
+    const CAMPS = [
+      { id: 'iphone', state: 'prebook', tag: 'Upcoming', title: 'Exclusive: จอง iPhone 20', date: '19 ก.ย. 2570', time: '19:00 น.', art: '20', bg: 'radial-gradient(80% 140% at 0% 0%, rgba(206,214,230,0.9) 0%, transparent 60%), ' + ART },
+      { id: 'wellness', state: 'open', tag: 'Open Now', title: 'Serenade Wellness Day', date: 'ถึง 31 ธ.ค. 2569', time: 'ทุกสาขาพาร์ตเนอร์', art: '+', bg: 'radial-gradient(80% 140% at 0% 0%, rgba(214,230,222,0.9) 0%, transparent 60%), ' + ART },
+      { id: 'concert', state: 'soon', tag: 'Coming Soon', title: 'Serenade Exclusive Concert', date: 'ม.ค. 2570', time: 'เวลาจะแจ้งภายหลัง', art: 'LIVE', bg: 'radial-gradient(80% 140% at 0% 0%, rgba(222,214,236,0.9) 0%, transparent 60%), ' + ART },
+      { id: 'dining', state: 'soldout', tag: 'Sold Out', title: 'Fine Dining 1 แถม 1', date: 'ธ.ค. 2569', time: 'เวลาจะแจ้งภายหลัง', art: '1+1', bg: ART },
+    ];
+    const STATE = {
+      prebook: { tagBg: '#2A2D33', tagFg: '#FFFFFF', tagIcon: CLOCK, cta: 'จองสิทธิ์', ctaOn: 'จองแล้ว', okMsg: 'จองสิทธิ์ iPhone 20 แล้ว · 19 ก.ย. 2570 เวลา 19:00 น.', offMsg: 'ยกเลิกการจองสิทธิ์แล้ว' },
+      open: { tagBg: '#FFFFFF', tagFg: '#2F7D14', tagIcon: CHECK, cta: 'ลงทะเบียน', ctaOn: 'ลงทะเบียนแล้ว', okMsg: 'ลงทะเบียน Wellness Day แล้ว', offMsg: 'ยกเลิกการลงทะเบียนแล้ว' },
+      soon: { tagBg: '#FFFFFF', tagFg: '#4A5058', tagIcon: CLOCK, cta: 'แจ้งเตือนฉัน', ctaOn: 'จะแจ้งเตือน', okMsg: 'จะแจ้งเตือนเมื่อเปิดลงทะเบียน', offMsg: 'ยกเลิกการแจ้งเตือนแล้ว' },
+      soldout: { tagBg: '#E9EBEE', tagFg: '#4A5058', tagIcon: LOCK, cta: 'สิทธิ์เต็มแล้ว' },
+    };
+    const campaigns = CAMPS.map((c) => {
+      const st = STATE[c.state];
+      const sold = c.state === 'soldout';
+      const on = !!camp[c.id];
+      const seats = c.id === 'iphone' ? (on ? 119 : 120) : (c.id === 'wellness' ? (on ? 47 : 48) : 0);
+      return {
+        ...c, tagBg: st.tagBg, tagFg: st.tagFg, tagIcon: st.tagIcon,
+        artOp: sold ? 0.55 : 1,
+        on, pressed: on ? 'true' : 'false', offAttr: sold ? 'true' : 'false',
+        cta: on ? st.ctaOn : st.cta,
+        note: sold ? 'รอรอบถัดไป' : (on ? st.ctaOn : (seats ? 'เหลือ ' + seats + ' สิทธิ์' : 'สำหรับ ' + CURRENT + ' ขึ้นไป')),
+        noteInk: on ? '#2F7D14' : (seats && seats < 100 ? '#C2410C' : '#6A6A6A'),
+        btnBg: sold ? '#F1F2F4' : (on ? '#FFFFFF' : '#2A2D33'), btnFg: sold ? '#8A8F94' : (on ? '#2E3238' : '#FFFFFF'),
+        btnBorder: sold ? '#F1F2F4' : (on ? '#D5DCD7' : '#2A2D33'), cursor: sold ? 'not-allowed' : 'pointer',
+        act: () => { if (sold) return; this.setState({ camp: { ...camp, [c.id]: !on } }); toast(on ? st.offMsg : st.okMsg); },
+      };
+    });
+
+    // ---- progress (tier qualification points from the numbers in Serenade by Account) ----
+    const TARGET = 20480;
+    const total = 12480;
+    const reached = total >= TARGET;
+    const need = Math.max(0, TARGET - total);
+    const pct = Math.min(100, Math.round((total / TARGET) * 100));
+    const WAYS = [
+      { title: 'สะสมคะแนนอีก ' + need.toLocaleString('en-US') + ' คะแนน', sub: 'ดูวิธีการสะสมคะแนนที่นับเลื่อนระดับ', go: () => this.setState({ pointsOpen: true }) },
+      { title: 'รวมเบอร์ด้วย Serenade by Account', sub: 'คะแนนจากทุกเบอร์ในบัตรประชาชนเดียวกันนับรวม', go: () => soon('Serenade by Account') },
+      { title: 'อัปเกรดเป็น Platinum+', sub: 'อัปเกรดแพ็กเกจ รับสิทธิ์ทันที', go: () => soon('อัปเกรดแพ็กเกจ') },
+    ];
+    const ways = WAYS.map((w, i) => ({ ...w, n: i + 1, divider: i === WAYS.length - 1 ? 'transparent' : '#EEF0F2' }));
+
+    // ---- comparison (values are the existing table) ----
+    const ROWS = [
+      ['เลานจ์สนามบิน (เครื่องดื่ม+ขนม)', ['-', '-', '2 ครั้ง', '4 ครั้ง', 'ไม่จำกัด']],
+      ['รถรับส่งสนามบิน', ['-', '-', '-', '1 ครั้ง', '4 ครั้ง']],
+      ['ส่วนลด Gadget', ['-', '3%', '5%', '10%', '15%']],
+      ['Serenade Lounge ที่ AIS Shop', ['-', 'y', 'y', 'y', 'y']],
+      ['Call Center', ['-', 'y', 'y', 'y', 'y']],
+      ['ตั๋วหนัง 1 แถม 1', ['-', '4 ครั้ง', '6 ครั้ง', '12 ครั้ง', 'ไม่จำกัด']],
+      ['คะแนนพิเศษเดือนเกิด', ['-', '-', 'x1.5', 'x2', 'x3']],
+      ['บัตรคอนเสิร์ตก่อนใคร', ['-', '-', '-', 'y', 'y']],
+      ['ผู้ดูแลส่วนตัว (Concierge)', ['-', '-', '-', '-', 'y']],
+    ];
+    const ni = LADDER.indexOf(NEXT);
+    const show = (v) => (v === 'y' ? 'มี' : (v === '-' ? 'ไม่มี' : v));
+    const gainRows = ROWS.filter(([, v]) => v[ni] !== v[ci] && v[ni] !== '-');
+    const gains = gainRows.map(([label, v], i) => ({ label, from: show(v[ci]), to: show(v[ni]), hasFrom: v[ci] !== '-', isNew: v[ci] === '-', divider: i === gainRows.length - 1 ? 'transparent' : '#EEF0F2' }));
+    const cmpMode = s.cmpMode ?? 'next';
+    const cols = cmpMode === 'next' ? [CURRENT, NEXT] : LADDER;
+    const mineBg = tier.hl;
+    const cmpCols = cols.map((c) => ({ name: c, card: TIERS[c].card, ink: TIERS[c].ink, mine: c === CURRENT, isNext: c === NEXT, bg: c === CURRENT ? mineBg : '#FFFFFF' }));
+    const cmpRows = ROWS.map(([label, vals], ri) => ({
+      label,
+      border: ri === ROWS.length - 1 ? 'none' : '1px solid #EEF0F2',
+      cells: cols.map((col) => {
+        const li = LADDER.indexOf(col);
+        const v = vals[li];
+        const up = cmpMode === 'next' && col === NEXT && v !== vals[ci] && v !== '-';
+        return {
+          txt: v, isCheck: v === 'y', isNone: v === '-', isText: v !== 'y' && v !== '-', up,
+          aria: col + ': ' + show(v) + (up ? ' (เพิ่มขึ้น)' : ''),
+          weight: col === CURRENT || up ? 700 : 500,
+          bg: col === CURRENT ? mineBg : (up ? '#F6FAF2' : 'transparent'),
+        };
+      }),
+    }));
+    const pickMode = (m) => {
+      this.setState({ cmpMode: m });
+      clearTimeout(this._cmpT);
+      if (m === 'all') this._cmpT = setTimeout(() => { try { const el = document.querySelector('[data-cmp-scroll]'); if (el) el.scrollLeft = Math.min(ci * 84, el.scrollWidth - el.clientWidth); } catch (err) { /* ignore */ } }, 60);
+    };
+    const cmpModes = [['next', CURRENT + ' vs ' + NEXT], ['all', 'ทุกระดับ']].map(([id, label]) => {
+      const on = id === cmpMode;
+      return { id, label, selected: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', fg: on ? '#2E3238' : '#6A6A6A', pick: () => pickMode(id) };
+    });
+
+    // ---- QR content ----
+    const qrMode = s.qrMode ?? 'member';
+    const qb = allB.find((b) => b.id === s.qrBenefit);
+    const QR = {
+      member: { title: 'บัตรสมาชิก Serenade', sub: 'แสดงให้พนักงานสแกนเพื่อยืนยันสิทธิ์', l1: 'คุณธนกร แสนศรี · ' + CURRENT, l2: 'สถานะสมาชิกถึง 31 มี.ค. 2570 · รหัสรีเฟรชทุก 5 นาที' },
+      parking: { title: 'QR จอดรถ', sub: 'ห้างพาร์ตเนอร์ 15 แห่ง · ใช้ได้ไม่จำกัด', l1: 'สแกนที่จุดชำระเงินลานจอด', l2: 'ก่อนออกจากห้าง · รหัสรีเฟรชทุก 5 นาที' },
+      benefit: { title: qb ? qb.title : '', sub: qb ? qb.sub : '', l1: qb && qb.total ? 'เหลือ ' + qb.left + ' จาก ' + qb.total + ' ครั้ง' : '', l2: 'ใช้ได้ถึง 31 ธ.ค. 2569 · รหัสรีเฟรชทุก 5 นาที' },
+    };
+    const q = QR[qrMode] || QR.member;
+
+    // ---- upgrade states: top tier, or auto from points (override via the upState tweak) ----
+    const isTop = ci === LADDER.length - 1;
+    const forced = s.upState ?? this.props.upState ?? 'auto';
+    const autoState = reached ? 'reached' : (pct >= 50 ? 'near' : 'short');
+    const upState = isTop ? 'top' : (['short', 'near', 'reached'].includes(forced) ? forced : autoState);
+    const notTop = !isTop;
+    const hasWays = !isTop;
+    const tierKicker = isTop ? 'ระดับสูงสุดของ Serenade' : 'ระดับปัจจุบัน';
+    const tierHeading = 'สมาชิก ' + CURRENT;
+    const upEyebrow = isTop ? 'Membership Recognition' : 'คำเชิญพิเศษสำหรับสมาชิก';
+    const upHint = upState === 'top' ? 'คุณได้รับสิทธิ์สูงสุดของ Serenade'
+      : upState === 'reached' ? 'เข้าเงื่อนไขแล้ว อัปเกรดได้ทันที'
+      : 'อัปเกรดได้ทันทีผ่านแพ็กเกจที่เข้าเงื่อนไข';
+    const TH_TIER = { 'Classic': 'คลาสสิก', 'Emerald': 'เอเมอรัลด์', 'Gold': 'โกลด์', 'Platinum': 'แพลทินัม', 'Platinum+': 'แพลทินัมพลัส' };
+    const upgradeLabel = 'อัปเกรดเป็น ' + (TH_TIER[NEXT] || NEXT);
+    const secondaryLabel = isTop ? 'ดูสิทธิ์พิเศษของคุณ' : 'ดูสิทธิ์ ' + NEXT;
+    const needLabelFinal = isTop ? 'คุณอยู่ในระดับสูงสุดแล้ว' : (reached ? 'ถึงเกณฑ์ ' + NEXT + ' แล้ว' : 'อีก ' + need.toLocaleString('en-US') + ' คะแนน เพื่อเป็น ' + NEXT);
+    const exclusives = ROWS.filter(([, v]) => v[ci] !== '-').map(([label, v], i, arr) => ({ label, from: '', to: show(v[ci]), hasFrom: false, isNew: false, divider: i === arr.length - 1 ? 'transparent' : '#EEF0F2' }));
+    const gainsList = isTop ? exclusives : gains;
+    const gainsTitle = isTop ? 'สิทธิ์พิเศษของ ' + CURRENT : 'เป็น ' + NEXT + ' ได้เพิ่ม';
+    const gainsSub = isTop ? 'สิทธิ์ที่มีเฉพาะระดับสูงสุดของ Serenade' : 'เทียบกับสิทธิ์ ' + CURRENT + ' ที่คุณมีตอนนี้';
+    const scrolled = !!s.scrolled;
+    const bookStage = s.bookStage ?? 'form';
+    return {
+      tier, current: CURRENT, next: NEXT,
+      isTop, notTop, hasWays, tierKicker, tierHeading, upEyebrow, upHint, upgradeLabel, secondaryLabel,
+      upgradeNow: () => { this.setState({ upgradeOpen: false }); soon('อัปเกรดแพ็กเกจ'); },
+      upgradeOpen: !!s.upgradeOpen, openUpgrade: () => this.setState({ upgradeOpen: true }), closeUpgrade: () => this.setState({ upgradeOpen: false }),
+      upgradeCta: 'อัปเกรดแพ็กเกจ', accountBorder: hasWays ? '1px solid #EEF0F2' : 'none',
+      gainsList, gainsTitle, gainsSub,
+      openMemberQr: () => openQr('member'),
+      showMemberQrForAppt: () => openQr('member'),
+      actions,
+      // appointment
+      apptBooked: !!appt, apptNotBooked: !appt,
+      apptKicker: appt ? 'นัดหมายแล้ว' : 'นัดหมาย Serenade Club',
+      apptKickerInk: appt ? '#2F7D14' : '#6A6A6A',
+      apptIcon: appt ? CHECK : D.club, apptIconBg: appt ? '#E8F3E3' : tier.soft, apptIconFg: appt ? '#2F7D14' : tier.ink,
+      apptTitle: appt ? whenOf(appt) : 'ว่างถัดไป ' + nextFreeLabel,
+      apptSub: appt ? BRANCHES[appt.branch].name + ' · เลขที่ ' + appt.no : BRANCHES[0].name + ' · ใกล้คุณ 1.2 กม.',
+      apptWhen: whenOf(shownAppt), apptBranch: BRANCHES[shownAppt.branch].name, apptNo: shownAppt.no,
+      openBooking: () => openBooking(false),
+      reschedule: () => openBooking(true),
+      confirmCancel: !!s.confirmCancel, notConfirmCancel: !s.confirmCancel,
+      askCancel: () => this.setState({ confirmCancel: true }),
+      keepAppt: () => this.setState({ confirmCancel: false }),
+      doCancel: () => { this.setState({ appt: null, confirmCancel: false }); toast('ยกเลิกนัดหมายแล้ว'); },
+      bookOpen: !!s.bookOpen, closeBooking: () => this.setState({ bookOpen: false }),
+      bookTitle: bookStage === 'done' ? '' : (s.resched ? 'เลื่อนนัดหมาย' : 'จองคิว Serenade Club'),
+      bookForm: bookStage === 'form', bookDone: bookStage === 'done',
+      doneTitle: s.resched ? 'เลื่อนนัดเรียบร้อย' : 'จองคิวสำเร็จ',
+      branches, dates, times,
+      bookOffAttr: canBook ? 'false' : 'true',
+      bookBtnBg: canBook ? '#2A2D33' : '#E9EBEE', bookBtnFg: canBook ? '#FFFFFF' : '#8A8F94', bookCursor: canBook ? 'pointer' : 'not-allowed',
+      bookBtnLabel: canBook ? (s.resched ? 'ยืนยันเลื่อนเป็น ' : 'ยืนยันนัด ') + DATES[draft.date].label + ' ' + TIMES[draft.time] + ' น.' : 'เลือกเวลาที่ว่าง',
+      confirmBooking: () => {
+        if (!canBook) return;
+        const no = appt && appt.no ? appt.no : 'SC-' + (2400 + draft.branch * 37 + draft.date * 11 + draft.time);
+        this.setState({ appt: { ...draft, no }, bookStage: 'done' });
+      },
+      // benefits
+      benefits, bd,
+      hasHint: !!hint, hint,
+      allExpanded: expanded ? 'true' : 'false',
+      toggleAll: () => this.setState({ allBenefits: !expanded }),
+      toggleLabel: expanded ? 'ย่อ' : 'ดูอีก ' + (allB.length - 5) + ' สิทธิ์',
+      toggleRot: expanded ? 180 : 0,
+      detailOpen: !!s.detailOpen, closeDetail: () => this.setState({ detailOpen: false }),
+      // campaigns
+      campaigns,
+      // progress
+      totalFmt: total.toLocaleString('en-US'), targetFmt: TARGET.toLocaleString('en-US'), pct,
+      needLabel: needLabelFinal,
+      barW: s.barIn ? (isTop ? 100 : pct) : 0,
+      barTransition: this._reduce ? 'none' : 'width 1.4s cubic-bezier(.22,1.2,.36,1)',
+      ways,
+      pointsOpen: !!s.pointsOpen, openPointsInfo: () => this.setState({ pointsOpen: true }), closePoints: () => this.setState({ pointsOpen: false }),
+      // upgrade gains + comparison
+      gains, cmpModes, cmpCols, cmpRows,
+      tableW: cmpMode === 'next' ? '100%' : 'max-content',
+      colW: cmpMode === 'next' ? 'auto' : '84px', colFlex: cmpMode === 'next' ? '1 1 0' : 'none',
+      cmpHint: cmpMode === 'next' ? 'ลูกศรขึ้น = ได้เพิ่มเมื่อเป็น ' + NEXT : 'ปัดซ้าย–ขวาเพื่อดูทุกระดับ · คอลัมน์สิทธิ์อยู่กับที่',
+      // other
+      openAccount: () => soon('Serenade by Account'),
+      callOpen: !!s.callOpen, closeCall: () => this.setState({ callOpen: false }),
+      callNow: () => { this.setState({ callOpen: false }); toast('กำลังโทรหา Serenade Call Center…'); },
+      chatNow: () => { this.setState({ callOpen: false }); toast('กำลังเปิดแชทกับเจ้าหน้าที่ Serenade…'); },
+      qrOpen: !!s.qrOpen, closeQr: () => this.setState({ qrOpen: false }),
+      qrTitle: q.title, qrSub: q.sub, qrLine1: q.l1, qrLine2: q.l2,
+      toast: s.toast || '', hasToast: !!s.toast,
+      onScroll: (e) => { const el = e && (e.currentTarget || e.target); const y = el && el.scrollTop ? el.scrollTop : 0; if ((y > 8) !== scrolled) this.setState({ scrolled: y > 8 }); },
+      headerBg: scrolled ? 'rgba(' + tier.pageRgb + ',0.92)' : 'rgba(' + tier.pageRgb + ',0)',
+      headerBorder: scrolled ? '#ECEEF1' : 'transparent',
+      headerInk: scrolled ? '#2E3238' : '#FFFFFF',
+      heroH: notTop ? 370 : 272,
+      heroBar: 'linear-gradient(90deg, #8E97A6, #F2F3F5)',
+    };
+  }
+}
+
+</script>
+</body>
+</html>
